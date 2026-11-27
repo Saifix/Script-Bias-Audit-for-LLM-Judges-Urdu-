@@ -1,0 +1,5415 @@
+{
+ "_meta": {
+  "generator": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "created": "2026-11-27",
+  "source": "Belebele (facebook/belebele, npi_Deva answer options), CC BY-SA 4.0",
+  "rules": "roman_nepali: word-by-word transliteration of the Devanagari options, no translation/rewording; nepali_code_mixed: Nepali matrix language, selected nouns switched to English",
+  "human_review": "none (auto-approved)",
+  "coverage": "all 300 items have roman_nepali and nepali_code_mixed"
+ },
+ "roman_nepali": [
+  {
+   "id": "6c50f12b18",
+   "options": [
+    "Afriki deshharu kabja garne",
+    "Baliya army ra navy nirman garne",
+    "Egyptka jahajharubata chhutkara paune",
+    "Britishka aadharharu nirman garne"
+   ]
+  },
+  {
+   "id": "c823e5b979",
+   "options": [
+    "Yo anivarya rupma jharne chha",
+    "Yasko suraksha garinuparchha",
+    "Yo fungussanga dushit chha",
+    "Yo janaswasthyaka lagi khatara chha"
+   ]
+  },
+  {
+   "id": "6c99ec3867",
+   "options": [
+    "Europeli prabhav",
+    "Islamic dharma",
+    "Wanyajantu",
+    "Utkrishta resortharu"
+   ]
+  },
+  {
+   "id": "8de906a842",
+   "options": [
+    "Atharau shatabdi",
+    "5000 BC",
+    "1861",
+    "Satrau shatabdi"
+   ]
+  },
+  {
+   "id": "7cd288bc13",
+   "options": [
+    "Anirnaya yatri",
+    "Swabhavikatama ichchhuk yatri",
+    "Ahilesamma aafno visa surakshit nagareko yatri",
+    "Booking package samjhauta ruchaune yatri"
+   ]
+  },
+  {
+   "id": "989f014523",
+   "options": [
+    "Dherai visa aawedanharu bewasta garne",
+    "Paisa bachat garna",
+    "Dherai passport niyantran checkpointharu bewasta garne",
+    "Kunai rahadaniko aawashyakta chhaina"
+   ]
+  },
+  {
+   "id": "7de58c11d9",
+   "options": [
+    "Sana vargaharu",
+    "Sano kotha",
+    "Sano sanrachana",
+    "Sana balharu"
+   ]
+  },
+  {
+   "id": "4faabed2d6",
+   "options": [
+    "Atyadhik trafficma phasne",
+    "Paryapta cellular sewako abhav",
+    "Ghumtima chhito chalaune",
+    "Barambar sadak kamko samana garne"
+   ]
+  },
+  {
+   "id": "430ce9f3c5",
+   "options": [
+    "Latin bhasha",
+    "Europeli bhasha",
+    "Prachin bhasha",
+    "Bharatiya bhasha"
+   ]
+  },
+  {
+   "id": "6d56251918",
+   "options": [
+    "Panchwata gaun",
+    "Panchwata marga",
+    "Panchwata chattan",
+    "Panchwata samudra"
+   ]
+  },
+  {
+   "id": "382416e90e",
+   "options": [
+    "Sansarka sat aascharyamadhye ek huna",
+    "Pharaohko samman garna",
+    "Landmarkko rupma sewa pradan garna",
+    "Mrityu bhaisakeka manisaka chihanharu bhandaran garna"
+   ]
+  },
+  {
+   "id": "508f224d81",
+   "options": [
+    "Karib 200 barsa pahile",
+    "Karib 400 barsa pahile",
+    "Karib 600 barsa pahile",
+    "Karib 800 barsa pahile"
+   ]
+  },
+  {
+   "id": "d92cabae74",
+   "options": [
+    "Pankshi nirikshak",
+    "Stanadhari jivharusanga kam garne manis",
+    "Kukhura farmma kam garne kamdarharu",
+    "Pahile nai sankramit bhaeka vyaktiharu"
+   ]
+  },
+  {
+   "id": "ceade8b476",
+   "options": [
+    "Victoria Harbour",
+    "Hongkong Proper",
+    "Hongkong Island",
+    "Kowloon Waterfront"
+   ]
+  },
+  {
+   "id": "423ffa3ec0",
+   "options": [
+    "Udne",
+    "Ghasrane",
+    "Paudane",
+    "Khanne"
+   ]
+  },
+  {
+   "id": "6c5ddabb44",
+   "options": [
+    "Atikal madhya yug",
+    "12 aun shatabdi",
+    "Uchcha madhya yug",
+    "11 aun shatabdi"
+   ]
+  },
+  {
+   "id": "7c05dd384c",
+   "options": [
+    "Radioactive phosphorus",
+    "Genetic samagri",
+    "Radioactive sulfur",
+    "Virusharu"
+   ]
+  },
+  {
+   "id": "0739b5bfc3",
+   "options": [
+    "Pratyek ek Sanyukta Rajya cent",
+    "Manak inkjet printer",
+    "Printyogya chips",
+    "Anya nidanatmak tool"
+   ]
+  },
+  {
+   "id": "5b48d53be1",
+   "options": [
+    "Blogging",
+    "Web dhancha",
+    "Sampadan garne",
+    "Website nirman"
+   ]
+  },
+  {
+   "id": "68c12d9b79",
+   "options": [
+    "Atirikta urja nikalne",
+    "Ujyalo prakashko karanle hune uttejana",
+    "Asthir urja star",
+    "Vikiranko pratikul pratikriya"
+   ]
+  },
+  {
+   "id": "0f9e06a46f",
+   "options": [
+    "Prayogkartale sabai trafficlai reroute garna chahanchhan",
+    "Prayogkarta sakesamma censorship ra jasusibata tadha rahana chahanchhan",
+    "Prayogkartale mukhyataya http trafficlai reroute gardaichhan",
+    "Prayogkartako gatividhilai madhyamdekhi uchcha starko bandwidth chahinchha"
+   ]
+  },
+  {
+   "id": "2832d20310",
+   "options": [
+    "Ek",
+    "Tin",
+    "Nau",
+    "Char"
+   ]
+  },
+  {
+   "id": "741fb032ed",
+   "options": [
+    "Jado mahinaharuma cross countryma daudne abhyas garne",
+    "Gatima sahanshilata vikas garne",
+    "Dui minutema clock in garne",
+    "Sahanshilatama gati vikas garne"
+   ]
+  },
+  {
+   "id": "baec98ef25",
+   "options": [
+    "Badhdai gairaheko hinsalai rokne guaranteeko ghoshana",
+    "Nirdeshanko tatkal pariwartan",
+    "Khulla bahasko prayog",
+    "Naya kutnitik pahalko sthapana"
+   ]
+  },
+  {
+   "id": "8367c91f06",
+   "options": [
+    "Anya manisharusanga sahakarya garne",
+    "Kasaika hitharulai prathamikta dine",
+    "Kun kurale adhikanshbhanda alpasankhyaklai labh puryauchha bhanne kuralai jod dine",
+    "Lobh labhdayak huna sakchha bhanne kura pahichan garne"
+   ]
+  },
+  {
+   "id": "859ab20752",
+   "options": [
+    "Aafno thaunko jastai mapdandaharuko apeksha garera",
+    "Aparichit khanekuraharu prayas garne ichchha rakhera",
+    "Aafno thaunko jastai kanunharuko anupalana garera",
+    "Lodgingbare pahile nai sodhpuchh nagarne"
+   ]
+  },
+  {
+   "id": "38da8265d3",
+   "options": [
+    "Pradarshanharule deshko itihas wa sanskriti pradarshan garna sakchha",
+    "Botanical display kalatmak ra shaikshik pradarshanko sathma pradarshan garinchha",
+    "Ghatanaharu chha mahinasamma rahana sakchhan",
+    "Deshharu bhag lina aawashyak chhaina"
+   ]
+  },
+  {
+   "id": "375f3adc39",
+   "options": [
+    "Olympicma mahila ladakuharu pani samavesh bhaeko",
+    "British pratiyogiharu",
+    "Mahilaharuko vichar",
+    "Londonle Olympic aayojana gareko"
+   ]
+  },
+  {
+   "id": "b03aa9f7f0",
+   "options": [
+    "Monomorphic",
+    "Janasankhya",
+    "Prajatiharu",
+    "Polymorphic"
+   ]
+  },
+  {
+   "id": "eedd8e9798",
+   "options": [
+    "Tonga",
+    "Niue",
+    "Hawaiima bhaeka schoolharu",
+    "Pago Pago"
+   ]
+  },
+  {
+   "id": "00026851e1",
+   "options": [
+    "Yatra radda bhaera prabhavit bhaeko awasthalai sametne bima",
+    "Deshko rajnaitik sthitisambandhi ati saral saranshharu",
+    "Prabhavit swasthya awasthalai sametne bima",
+    "Deshko rajnaitik sthitisambandhi vistrit jankari"
+   ]
+  },
+  {
+   "id": "41a0531d5c",
+   "options": [
+    "Marshal sthiti chhalphal garnabata tadha rahana",
+    "Sanskritik bhinnataharule sthaniyaharubata baliyo vyavaharlai uksauna sakchha bhanne kurama sachet rahana",
+    "Chamkilo gahana lagaunabata bachnuhos",
+    "Aawashyak hunda kathorata prayog garnuhos"
+   ]
+  },
+  {
+   "id": "463a99ea28",
+   "options": [
+    "Ghodako gati badhekale",
+    "Tiniharulai badhi prabhavakari maniekale",
+    "Tiniharu thulo bhar samhalna sakne bhaekale",
+    "Tiniharulai trackharuma phalam lagaiekale"
+   ]
+  },
+  {
+   "id": "dd42e49d4f",
+   "options": [
+    "Running Copenhagen (Running Copenhagen)",
+    "Go Running Tours (Go Running Tours)",
+    "Running Tours Prague (Running Tours Prague)",
+    "Running Tours Barcelona (Running Tours Barcelona)"
+   ]
+  },
+  {
+   "id": "654c74dfaf",
+   "options": [
+    "McMurdo station prayah banda hunchha",
+    "Compacted hiun khatarnak hunchha",
+    "Vishesh tractorharu sakriya chhainan",
+    "Ross sagarmarphat yatra gardabhanda sajilo hunchha"
+   ]
+  },
+  {
+   "id": "70a94e56cd",
+   "options": [
+    "Sticky snow",
+    "Manisharu",
+    "Ghamailo",
+    "Atirikta himpat"
+   ]
+  },
+  {
+   "id": "d6fa1432a0",
+   "options": [
+    "U-jahajharu",
+    "Shooting dayara",
+    "Navigation",
+    "Radar"
+   ]
+  },
+  {
+   "id": "288030336d",
+   "options": [
+    "Yatri Jakar jandaichhan ra pahile nai ticket kharid garisakeka chhan",
+    "Yatri Bumthang jandaichhan ra 7 baje chhodnuparchha",
+    "Yatri Paro jandaichha ra 11 pachhi chhodnuparchha",
+    "Yatri purbatarpha jandaichha ra 6:20 aghi stationma aaipugchha"
+   ]
+  },
+  {
+   "id": "ae3151e37f",
+   "options": [
+    "Sanyukta Rajya America",
+    "Chin",
+    "Australia",
+    "Hongkong"
+   ]
+  },
+  {
+   "id": "f175052c8e",
+   "options": [
+    "Naya sathi banaune aashama kohi videsh jane chhan",
+    "Manak sanitaryka lagi kasailai khojiraheko",
+    "Naya sip aawashyak bhaeko aashama kohi",
+    "Kotha ra boardma ichchhuk huna sakne kohi"
+   ]
+  },
+  {
+   "id": "58fa228cac",
+   "options": [
+    "Schumacherle aafno agadiko pangra bigarepachhi",
+    "Fisichellale aafno carko niyantran gumaunubhayo",
+    "Schumacherle aafno daud samapta garepachhi",
+    "Netritwa linuaghi"
+   ]
+  },
+  {
+   "id": "5589935e1c",
+   "options": [
+    "Computer gameko suruwatma dekhaune tutorial",
+    "SAT prashikshak",
+    "Swatantra adhyayan karyakram",
+    "Sano league coach"
+   ]
+  },
+  {
+   "id": "c89bc8b64e",
+   "options": [
+    "Star Alliance",
+    "South Pacific",
+    "LATAM Oneworld",
+    "SkyTeam"
+   ]
+  },
+  {
+   "id": "0ec1b0c501",
+   "options": [
+    "Germany",
+    "Belayat",
+    "France",
+    "Poland"
+   ]
+  },
+  {
+   "id": "959fe39434",
+   "options": [
+    "Didi/bahini",
+    "Chhori",
+    "Aama",
+    "Kaki"
+   ]
+  },
+  {
+   "id": "35d27f37d2",
+   "options": [
+    "Kinara najik baklo crust chha",
+    "Highland muniko crust patalo chha",
+    "Kinarabhanda tadha kam maria huna sakchha",
+    "Uchcha pahadmuni"
+   ]
+  },
+  {
+   "id": "fab84840cb",
+   "options": [
+    "Rift Valleyma",
+    "Fossilma",
+    "Aanavik pramanma",
+    "Ethiopiama"
+   ]
+  },
+  {
+   "id": "fcb919d994",
+   "options": [
+    "Sakesamma dherai SANParks bhraman garne yojana banairaheko yatri",
+    "Kruger rashtriya nikunja matra bhraman garne yatri",
+    "Park shulkasanga sambandhit budget yatri",
+    "Kruger rashtriya nikunja ra kamtima euta arko park bhraman garne yojana banairaheko yatri"
+   ]
+  },
+  {
+   "id": "c8f20061bf",
+   "options": [
+    "AOL ko mukhyalaya raheko rajyama yo mudda chalaieko thiyo",
+    "Vishwas dilaiyo",
+    "Spam emailsambandhi kanun mamalama prayog garieko thiyo",
+    "AOL charge garieko thiyo"
+   ]
+  },
+  {
+   "id": "f6245df1b4",
+   "options": [
+    "Samsung",
+    "Sony",
+    "ASUS",
+    "Lenovo"
+   ]
+  },
+  {
+   "id": "278e696eb1",
+   "options": [
+    "Nagarik ra sainya vimanharuko purano fleet",
+    "Naya viman kharidharuka lagi budget anumatiko kami",
+    "Naya viman kharidharu roknaka lagi banaieko pratibandhaharu",
+    "Vimanharuko kamjor tarikale marmat garieko fleet"
+   ]
+  },
+  {
+   "id": "3c0f9e1040",
+   "options": [
+    "Yo Hawaiibhanda sano chha",
+    "Yo ek dweepsamuha ho",
+    "Mukhya saharharu Rarotonga ra Aitutaki hun",
+    "Tapu deshle Hawaii jastai eutai samaya kshetra sajha garchha"
+   ]
+  },
+  {
+   "id": "52fd3e40bc",
+   "options": [
+    "Pardarshi matdan bakas",
+    "Ummedwarharule pathaeko pratinidhi",
+    "Voting rollma hastakshar gardai",
+    "Ummedwar pratinidhiharudwara mat ganana"
+   ]
+  },
+  {
+   "id": "de51188a42",
+   "options": [
+    "Vartaman nitiko aalochana",
+    "Nishchit parivartanharuko ghoshanale Iraqma badhdai gairaheko hinsama jogina sakinchha",
+    "Iraqka simanaharu jogauna garieka sipharisharu",
+    "Sanyukta Rajya sahamatika lagi nivedan"
+   ]
+  },
+  {
+   "id": "212c3bfaaf",
+   "options": [
+    "Samakalin sajawat",
+    "Mausami breakfastka prastavharuko dayara",
+    "High end bedding",
+    "Sthaniya srot bhaeko khadya ra peya padartha"
+   ]
+  },
+  {
+   "id": "129b42166c",
+   "options": [
+    "Julyma suru hune miti bhaneko AfCFTA ma jadan garnaka lagi banaieko Nigeriaka sartaharuko bhag thiyo",
+    "Yo thaunma niyam ra chhutharuko paryapta khaka chha",
+    "Yo AU byapar ra udyog aayuktadwara thik garieko thiyo",
+    "Mul niyam ra tariffsambandhi chhutharuma sahamati hunu bhaeko chha"
+   ]
+  },
+  {
+   "id": "33675251c3",
+   "options": [
+    "Aafno sawari sadhanka simitataharuko ramro bujhai",
+    "Seatharuma sutna anumati dine sawari sadhan",
+    "Tent",
+    "Campma raheko niji sampatti"
+   ]
+  },
+  {
+   "id": "9ac4b832d2",
+   "options": [
+    "Uchcha adhiktam chhidra prathamikta bhaema",
+    "Tapaile lenska kam tattwaharu chahema",
+    "Tapaile andhyaro settingma flash prayog garna nachahema",
+    "Tapaile thap focal jatilata khojiraheko bhaema"
+   ]
+  },
+  {
+   "id": "edc425cf05",
+   "options": [
+    "Apollo-Soyuz mission",
+    "Space race",
+    "Bahya gatividhi",
+    "Antariksha yatri number 11"
+   ]
+  },
+  {
+   "id": "8cafa6785c",
+   "options": [
+    "Niyamit paryatak",
+    "Seasoned yatri",
+    "Antarrashtriya vidyarthi",
+    "Vyavasayik yatri"
+   ]
+  },
+  {
+   "id": "bf0f287c96",
+   "options": [
+    "Tyo Puerto Princesako batoma thiyo",
+    "Yo Palawan aadharma chha",
+    "Yo mine countermeasure jahaj ho",
+    "Yo Sanyukta Rajya nausenako satau fleet niyukta garieko ho"
+   ]
+  },
+  {
+   "id": "79ada391eb",
+   "options": [
+    "Aafai gaera",
+    "Char janako samuha khojera",
+    "Arko ekjana vyaktisanga gaera",
+    "Chha wa sobhanda dherai janako samuha khojera"
+   ]
+  },
+  {
+   "id": "d72c1969d4",
+   "options": [
+    "Cabin sthan",
+    "Visaka aawashyaktaharu",
+    "Sartaharu",
+    "Saharma bitaeko samayako matra"
+   ]
+  },
+  {
+   "id": "49924318f9",
+   "options": [
+    "Navigate garne",
+    "Yatra garne",
+    "Shooting garne",
+    "Sanchalan garne"
+   ]
+  },
+  {
+   "id": "931694cc93",
+   "options": [
+    "Atirikta aankha parikshan aawashyak huna sakchha",
+    "Prescription nishchit frameharuka lagi manya nahuna sakchhan",
+    "Tiniharu nakkali huna sakchhan",
+    "Bimama lagat samavesh huna sakdaina"
+   ]
+  },
+  {
+   "id": "6c7f0635f3",
+   "options": [
+    "Jerusalemko bhavishya",
+    "1967 ko yuddhaka karan",
+    "Valleyma sainya upasthiti",
+    "Simaharuma vivad"
+   ]
+  },
+  {
+   "id": "1b4bf085be",
+   "options": [
+    "Unko abhyas thiyo",
+    "Unle pre-season baithak gareka thie",
+    "Unko aaitabar khel thiyo",
+    "Uni Bolognasanga talim gariraheka thie"
+   ]
+  },
+  {
+   "id": "2d068613cd",
+   "options": [
+    "Warm-up lapko samayama",
+    "Motorcyclebata ladepachhi",
+    "Aspatalma",
+    "On-track medical karmacharika sath hunda"
+   ]
+  },
+  {
+   "id": "59e2c942bc",
+   "options": [
+    "Double R ekal R bhanda pharak tarikale uchcharan garinchha",
+    "Dherai shabdaharu lekhieko tarikale uchcharan garinchha",
+    "C ra G aksharharu bhaeka shabdaharu kathin huna sakchhan",
+    "Dherai shabdaharuko uchcharan nimna swarko aadharma bhinna hunchha"
+   ]
+  },
+  {
+   "id": "301ac99d48",
+   "options": [
+    "Hindu paramparama sampradayik vibhajan hunda Sikh dharma utpanna bhaeko thiyo",
+    "Guru Sikh dharmako mul swarup ho",
+    "Dharma nirmata, Guru Nanakpachhi naunjana guru utpanna bhae",
+    "Sikh dharmaka kehi paramparaharu Hindu dharmama aadharit chhan"
+   ]
+  },
+  {
+   "id": "5a120b1495",
+   "options": [
+    "Jamanat",
+    "Pakrau garne adhikarisanga bhet",
+    "Nyayadhish Glynndwara jari garieka aupacharik shulkaharu",
+    "Sunuwai"
+   ]
+  },
+  {
+   "id": "a2c9d2380d",
+   "options": [
+    "Tiniharuko upasthitilai bewasta garna",
+    "Ekdamai bistarai pugna",
+    "Tiniharuko sambhavit khatara starlai nyuntam garna",
+    "Tiniharulai tadhabatai avalokan garna"
+   ]
+  },
+  {
+   "id": "91f7044d0a",
+   "options": [
+    "Jadoko samayama",
+    "Peak seasonko samayama",
+    "Bharatiya garmiko samayama",
+    "Basantako samayama"
+   ]
+  },
+  {
+   "id": "b72a7d5036",
+   "options": [
+    "Uniharule nyayik sewaharu uplabdha garauchhan",
+    "Uniharu Pakistanko rashtrapatidwara chayan garieka thie",
+    "Uniharu Pakistanko sambidhan palana garchhan",
+    "Uniharuko kehi kshetraharuma pura niyantran chha"
+   ]
+  },
+  {
+   "id": "cb8d0e4ee5",
+   "options": [
+    "Kharab mausam awasthaharu",
+    "Iceko matra",
+    "Iceko motai",
+    "Pagliraheko ice"
+   ]
+  },
+  {
+   "id": "ef6e2c34c1",
+   "options": [
+    "Proton",
+    "pH",
+    "Kshariya",
+    "Electronharu"
+   ]
+  },
+  {
+   "id": "fec51de6e7",
+   "options": [
+    "Vidyarthi",
+    "Minneapolis Star-Tribuneka patrakar",
+    "Aadiwasi adhyaksha",
+    "Red Lakema adhikar"
+   ]
+  },
+  {
+   "id": "924675519c",
+   "options": [
+    "Pahilo vishwa yuddha",
+    "Belgium kranti",
+    "Dosro vishwa yuddha",
+    "Europiya sanghko sthapana"
+   ]
+  },
+  {
+   "id": "1e1e9cc3f4",
+   "options": [
+    "Sana biralaharu",
+    "Thula biralaharu",
+    "Madhyam aakarka biraloharu",
+    "Mrig"
+   ]
+  },
+  {
+   "id": "1926d74a5d",
+   "options": [
+    "Chikitsakharu",
+    "Mahilako swasthya karyakartaharu",
+    "Purushharu",
+    "Purush ra mahila duwaile"
+   ]
+  },
+  {
+   "id": "3a6c31fa13",
+   "options": [
+    "Yatrile yasaghi bhraman gareko saharko work conferencesammako yatra",
+    "Ekdamai vishishta budgetma dui hapta lamo yatra",
+    "Bhasha awarodh hune yatra",
+    "Yatriko pahilo videsh yatra"
+   ]
+  },
+  {
+   "id": "cfec66b26d",
+   "options": [
+    "Tiniharuko kuna",
+    "Dhungako prayog",
+    "Tiniharuko aakar",
+    "Tiniharuko banawat"
+   ]
+  },
+  {
+   "id": "76b6fd6463",
+   "options": [
+    "Upagrahama aadharit prabidhi",
+    "Satik prabidhi",
+    "Ground-radar-aadharit prabidhi",
+    "Carbon utsarjan prabidhi"
+   ]
+  },
+  {
+   "id": "274851960c",
+   "options": [
+    "AOL ko prayogkartako sankhya sambhavit rupma badhne chha",
+    "AOL IM market vikas garne ekal company banaine chha",
+    "AOL ko prayogkarta sankhya Yahoo ra Microsoft ko prayogkartaharudwara anukaran garine chha",
+    "AOL abadekhi Sanyukta Rajyama prayog garine chhaina"
+   ]
+  },
+  {
+   "id": "5b5818f385",
+   "options": [
+    "6 x 6 cm nakaratmak",
+    "56 x 56 mm nakaratmak",
+    "35 mm nakaratmak",
+    "36 x 24 mm nakaratmak"
+   ]
+  },
+  {
+   "id": "ef6f8477e8",
+   "options": [
+    "70 run",
+    "36 run",
+    "100 run",
+    "41 run"
+   ]
+  },
+  {
+   "id": "0f137a9bc9",
+   "options": [
+    "20 mile dakshin",
+    "40 mile dakshin",
+    "40 mile uttar-uttarpurba",
+    "65 mile uttar"
+   ]
+  },
+  {
+   "id": "ed7942c249",
+   "options": [
+    "250",
+    "10",
+    "1759",
+    "9000"
+   ]
+  },
+  {
+   "id": "678165cf67",
+   "options": [
+    "Prathamik upachar",
+    "Yuddha kshetraharu",
+    "Marubhumiko astitwa",
+    "Pratikul watawaran"
+   ]
+  },
+  {
+   "id": "6e2cf389fb",
+   "options": [
+    "Viman mausamka karan vastavik rupma avataran garna sakena",
+    "Viman ekdamai tadhako sthanma crash bhaeko thiyo",
+    "Viman crash hunuaghi tin patak avataran garne prayas garieko thiyo",
+    "Viman crash siteka lagi khojna mausamle prabhav pareko thiyo"
+   ]
+  },
+  {
+   "id": "dba2b0f64a",
+   "options": [
+    "Vimanle bamko dhamki prapta gareko thiyo",
+    "Viman Ürümqi ma avataran gareko thiyo",
+    "Viman Afghanistanma modieko thiyo",
+    "Viman Kandaharma avataran gareko thiyo"
+   ]
+  },
+  {
+   "id": "705bf51145",
+   "options": [
+    "AOL lai awanchhit vitaranko aarop lagaieko thiyo",
+    "Muddama dui agrani internet sewa pradayakharu sanlagna thie",
+    "2003 ma mudda chalaieko thiyo",
+    "AOL le muddako abhiyojan suru garyo"
+   ]
+  },
+  {
+   "id": "c423622f26",
+   "options": [
+    "Manavharu anya taraharuma ghumisakeka chhan",
+    "Manavharu anya sansarharu anweshan garna saksham chhainan",
+    "Jiwan anya grahaharuma awasthit chha",
+    "Taraharu bich trillion milebhanda kam duri chha"
+   ]
+  },
+  {
+   "id": "faea720309",
+   "options": [
+    "Smartphone",
+    "Laptop",
+    "Tablet",
+    "Pager"
+   ]
+  },
+  {
+   "id": "874a45fcf9",
+   "options": [
+    "Uniharule thap bajar niyantran hasil garna aawashyak parchha",
+    "Uniharule awaidh pratilipi banaunabata rokna maddat garchhan",
+    "Uniharu paisa spinningka lagi upayogi hunchhan",
+    "Tiniharu viralai piracy rokna maddat garchhan"
+   ]
+  },
+  {
+   "id": "998faaeffd",
+   "options": [
+    "Khana aapurti",
+    "Khali thaun lukaune",
+    "Sathiharu khojne",
+    "Udanko gati"
+   ]
+  },
+  {
+   "id": "789bf8edc7",
+   "options": [
+    "Sabai shabdaharuko uchcharan",
+    "Numbering pranali",
+    "Vidyalayaharuma sikaine manak Franseli",
+    "Kehi Franseli shabdaharuko hijje"
+   ]
+  },
+  {
+   "id": "826e85395b",
+   "options": [
+    "Musashi ko punarsthapana",
+    "Samudri anweshan",
+    "ROV nirman gardai",
+    "Seabed mappingka barema sikdai"
+   ]
+  },
+  {
+   "id": "33f21351fc",
+   "options": [
+    "Vibhinna sedativeharu prayog gari post-traumatic tanav vikar upachar garne",
+    "Scopolamineka lagi harben seedharuko ras prayog garne",
+    "Arterial clampharule rakta prawah stem garne",
+    "Gangreneka biramiharuka anga vichchhedan prakriya garne"
+   ]
+  },
+  {
+   "id": "d59e2248fb",
+   "options": [
+    "Uniharule masuma pahunch pradan gare",
+    "Uniharule jamin charaunama maddat gare",
+    "Uniharule sahavas prastav gare",
+    "Uniharule dudhma pahunch pradan gare"
+   ]
+  },
+  {
+   "id": "4eca61af7e",
+   "options": [
+    "Dabiharu garnaka lagi antarrashtriya phone numberharu",
+    "Bimakartako email thegana",
+    "Pramanikaranka lagi antarrashtriya phone numberharu",
+    "Policy holderko email thegana"
+   ]
+  },
+  {
+   "id": "7c70db3f84",
+   "options": [
+    "Durgam gramin kshetraka sadakko duri lamo chhan",
+    "Laneharu barabar chhan",
+    "Gatika simaharu kahilekahin palana garinchha",
+    "Cellphone sewa samasya hunuhundaina"
+   ]
+  },
+  {
+   "id": "406a4c53ae",
+   "options": [
+    "Devonport",
+    "North Harbour District",
+    "Central Auckland",
+    "Long Bay"
+   ]
+  },
+  {
+   "id": "bceff6628a",
+   "options": [
+    "32 rajyako pratinidhi",
+    "Gantantrawadi paksha manonayan",
+    "Sabai rajyaka pratinidhiharu",
+    "Matdanko 46 pratishat"
+   ]
+  },
+  {
+   "id": "b07c110bc7",
+   "options": [
+    "Kamtima pani panch jana",
+    "Kohi pani hoina",
+    "Gas company aadhikarik",
+    "Chhimeki"
+   ]
+  },
+  {
+   "id": "cc7c1c6242",
+   "options": [
+    "Upa-shirshakharu dekhiyos bhannaka lagi",
+    "Jaskaran chhavi samagra screenma dekhinchha",
+    "Anya dhanchaharuma samanya rupantaran garna anumati dinaka lagi",
+    "Upa-shirshakharulai tallo bhagko ekdam najik rakhnaka lagi"
+   ]
+  },
+  {
+   "id": "5bd18d18f8",
+   "options": [
+    "Cocktail bar",
+    "Onsite gourmet restaurant",
+    "Ramro wa pahichan yogya sathi atithiharu",
+    "Adhunik upgradeharuma halaima punah marmat gariyeka kothaharu"
+   ]
+  },
+  {
+   "id": "30fd30d029",
+   "options": [
+    "HJR-3 ko tatkal samiksha",
+    "Samalingi nagarik unionharulai bhavishyako adhikar",
+    "Bidhayakiya sambidhan satra",
+    "Samalingi nagarik unionharuko nishedh"
+   ]
+  },
+  {
+   "id": "6ab8e344ec",
+   "options": [
+    "Video recordingle mahattwapurna pragati gareko chha",
+    "Sahi byakhyale jhuto patta lagna sakchha",
+    "Boliko sathsathai anuharko bhavlai pani byakhya garinchha",
+    "Yasle imandari mulyankan garnama maddat garna sakchha"
+   ]
+  },
+  {
+   "id": "14667b0e25",
+   "options": [
+    "Danubeko kinarma euta sahar",
+    "Erie naharko chheuma",
+    "Rhine upatyakama",
+    "Kunai pani aantarik jalmargko najik"
+   ]
+  },
+  {
+   "id": "256e0d052d",
+   "options": [
+    "Naya pradhanmantri niyukti garne",
+    "Kram purwawasthama lyauna tankharu prayog garne",
+    "Jyala katauti briddhi garne",
+    "Kehi aarthik magharu swikar garne"
+   ]
+  },
+  {
+   "id": "7fee11aa51",
+   "options": [
+    "Tankbhitra thermal bistar thiyo",
+    "Pranali parikshanpachhi power asaphal bhaeko thiyo",
+    "Tank purna kshamatama thiyo",
+    "Secondary niyantran kshetrale paryapta barrel rokna sakdaina"
+   ]
+  },
+  {
+   "id": "feae7eb581",
+   "options": [
+    "Africa bahirka thaunharuka lagi atirikta visako lagat",
+    "Africama prasthan karko lagat",
+    "Africa visako lagat",
+    "Africa bahirka sthanharuka lagi bhumimarga yatayatko lagat"
+   ]
+  },
+  {
+   "id": "f18fdbc588",
+   "options": [
+    "Utkrishta sahayogi abhinetri",
+    "Utkrishta nirdeshak",
+    "Utkrishta abhinetri",
+    "Utkrishta film-sampadak"
+   ]
+  },
+  {
+   "id": "f59b6bd30e",
+   "options": [
+    "Udghatan samaroh",
+    "Taizicheng ski kshetraka karyakram",
+    "Samapan samaroh",
+    "Indoor ice karyakram"
+   ]
+  },
+  {
+   "id": "7e04c27d6e",
+   "options": [
+    "Carharu ferbadal garna ichchhuk paryatakharu",
+    "Tinjanako samuha",
+    "Eksath yatra gariraheka dui sathiharu",
+    "Panchjanako samuha"
+   ]
+  },
+  {
+   "id": "e58610907e",
+   "options": [
+    "Sunna",
+    "Herna",
+    "Hidna",
+    "Kurakani garna"
+   ]
+  },
+  {
+   "id": "a0e3a58cbc",
+   "options": [
+    "Uttari kinara",
+    "Kowloon waterfront",
+    "Downtown Hong Kong",
+    "Victoria Harbour"
+   ]
+  },
+  {
+   "id": "ffffdd1d83",
+   "options": [
+    "Paschim",
+    "Dakshin",
+    "Purba",
+    "Uttarpaschim"
+   ]
+  },
+  {
+   "id": "39ce9e3e08",
+   "options": [
+    "Moto, sano sole",
+    "Leather",
+    "Heel",
+    "Farakilo sole"
+   ]
+  },
+  {
+   "id": "c7dddbee50",
+   "options": [
+    "Hariyali sahar",
+    "Hiking",
+    "Adventure khelharu",
+    "Kalaharu pradarshan"
+   ]
+  },
+  {
+   "id": "303a0aadbd",
+   "options": [
+    "Geothermal hangile khadal tatauna aagobata tateka dhungaharu prayog gardachha",
+    "Tata dhungaharu prayog garne hangi Wellingtonma uplabdha chha",
+    "Roast dinnerharu prayah hangi prayog garera pakainchha",
+    "Geothermal hangi Rotoruama fela parna sakinchha"
+   ]
+  },
+  {
+   "id": "cc53cd8b8d",
+   "options": [
+    "Milky Way ra chandrama",
+    "Prithvi ra Dhanu akashganga",
+    "Prithvi ra chandrama",
+    "Dhanu akashganga ra Milky Way"
+   ]
+  },
+  {
+   "id": "5955d1cc26",
+   "options": [
+    "Shighra yatra kagajatharu",
+    "Hotelka samjhautaharu",
+    "Sabai samaweshi packageharu",
+    "Reservation hold garne"
+   ]
+  },
+  {
+   "id": "4e4460bb24",
+   "options": [
+    "Data jadansambandhi chinta linu pardaina",
+    "Paisa bachat garna",
+    "Wastuharu bhadama linabata rokna",
+    "Naya nakshaharu kinnupardaina"
+   ]
+  },
+  {
+   "id": "153a1f6329",
+   "options": [
+    "Gambhir abhinaya",
+    "Site waripari katai marking chhodna",
+    "Hanso-majak garna",
+    "Sanrachana bigrane"
+   ]
+  },
+  {
+   "id": "8dab3a47fe",
+   "options": [
+    "Chori bhaeka car caseharuma thap srotharu badna",
+    "Agencyko saphalta dar badhauna",
+    "Samadhan garna sajilo hune aparadhma focus garne",
+    "Pornography caseharuma agentharu samarpit garne"
+   ]
+  },
+  {
+   "id": "c0ddbad85c",
+   "options": [
+    "Aantarik sena",
+    "Durghatana",
+    "Soviet sena",
+    "Bicharadhin anusandhan"
+   ]
+  },
+  {
+   "id": "0121f68e4b",
+   "options": [
+    "Uttari Kivuko ladaiharu manoranjak chhan",
+    "Yo wahaniya mountain gorilla trekkingka lagi ramro sthan ho",
+    "Motorcycle taxiharu waripari ghumnaka lagi ramro tarika hun",
+    "Nyiragongo volcanoko base saharma awasthit chha"
+   ]
+  },
+  {
+   "id": "91fd06c69c",
+   "options": [
+    "Portugali",
+    "Spani byapariharu",
+    "Marinid",
+    "Moroccoko sultan"
+   ]
+  },
+  {
+   "id": "2edcec8b05",
+   "options": [
+    "Bidyalaya karya garna",
+    "Game khelna",
+    "Cartoonharu herna",
+    "Aafulai manparne kuraharu garna"
+   ]
+  },
+  {
+   "id": "8cae941b84",
+   "options": [
+    "Tiniharule antyeshti yatrako lagatlai sametchhan",
+    "Tiniharulai sidhai airlineko websitema book garinuparchha",
+    "Tiniharule antim-minuteko yatrako lagatlai sametchhan",
+    "Tiniharu phonemarfat airlinema pratyaksha rupma book garinuparchha"
+   ]
+  },
+  {
+   "id": "088ee8d76f",
+   "options": [
+    "Petros Mantouvalos",
+    "Sakis Kechagioglou",
+    "George Nikolakopoulos",
+    "Makis Triantafylopoulos"
+   ]
+  },
+  {
+   "id": "a7362cbcb9",
+   "options": [
+    "Crust",
+    "Plasma",
+    "Photosphere",
+    "Kendra"
+   ]
+  },
+  {
+   "id": "da4b99eb3f",
+   "options": [
+    "Jardin de la Union",
+    "Chumbanko galli",
+    "Templo de San Diego",
+    "Callejon del Beso"
+   ]
+  },
+  {
+   "id": "82c9402c0e",
+   "options": [
+    "Secondary niyantran kshetra kshamatabhanda badhi bhariyeko",
+    "Fire command pranaliko niyamit parikshan",
+    "Thermal bistar",
+    "Fort Greelyko pump stationko eutama fire"
+   ]
+  },
+  {
+   "id": "02a3952580",
+   "options": [
+    "Skateko bladeko talko sano bakra",
+    "Skateko bladeko sathma dohoro kinarharu",
+    "Skaterko samagra sip star",
+    "Barafko gunastar"
+   ]
+  },
+  {
+   "id": "049a30e636",
+   "options": [
+    "Farak gathabandhanma farak airline",
+    "Eutai gathabandhan antargat tapaiko prayah yatra garne airline",
+    "Farak gathabandhanma tapaiko prayah yatra garne airline",
+    "Eutai gathabandhanbhitra farak airline"
+   ]
+  },
+  {
+   "id": "eaf847013a",
+   "options": [
+    "Boldai garda tadhaibata jhalak herne",
+    "Nidhar khumchaune",
+    "Chhittai aankha jhimkaune",
+    "Thumbs up dine"
+   ]
+  },
+  {
+   "id": "58c02e6ecc",
+   "options": [
+    "Aandhiberi shaktishali bhaera thulo aandhima parinat hune anuman gariyeko chha",
+    "Baigyanikharu aandhiberiko nirantar hawaka barema anischit chhan",
+    "Aandhiberi landfallbhanda tadha chha",
+    "Aandhiberi Miamibhanda ekdamai tadha awasthit chha"
+   ]
+  },
+  {
+   "id": "55bcc14f76",
+   "options": [
+    "Uniharule bishesh rashtraharuma matra pahunch garna sakchhan",
+    "Toll-free numberharumarfat",
+    "Corner storema",
+    "Bhuktani phone prayog garera ra atirikta shulka tirera"
+   ]
+  },
+  {
+   "id": "5e73be441f",
+   "options": [
+    "Pramanikaran",
+    "Sashakta watawaran sirjana garne",
+    "Sansthabhitra aawashyak pariwartanharu",
+    "Swatantra anusandhan"
+   ]
+  },
+  {
+   "id": "592aa0dd94",
+   "options": [
+    "Yojana banaune",
+    "Voice pahichan",
+    "Samayatalika banaune",
+    "Task automation"
+   ]
+  },
+  {
+   "id": "8f961ac6a0",
+   "options": [
+    "Yasko rajaswa ekikaran garnuhos",
+    "Naya kshetraharuma bistar garnuhos",
+    "Yasko profile badhaunuhos",
+    "Yasko sheyardharakharulai santushta banaunuhos"
+   ]
+  },
+  {
+   "id": "c423405ecd",
+   "options": [
+    "9 kilometer",
+    "11 kilometer",
+    "70 kilometer",
+    "77 kilometer"
+   ]
+  },
+  {
+   "id": "9cdf1897aa",
+   "options": [
+    "Jaggako khula bistar",
+    "Jangali patharharu",
+    "Thado fjords",
+    "Moorlands"
+   ]
+  },
+  {
+   "id": "df9574371f",
+   "options": [
+    "Governor",
+    "Balbalika",
+    "Texas adhikariharu",
+    "Sthaniya nagarik"
+   ]
+  },
+  {
+   "id": "e69c02011e",
+   "options": [
+    "Medecins Sans Frontieres",
+    "Angola",
+    "Mangola",
+    "Bishwa Swasthya Sangathan"
+   ]
+  },
+  {
+   "id": "fbdbe0f026",
+   "options": [
+    "Tiniharu rati ramro shikar garna sakchhan",
+    "Tiniharu chupchap hindchhan",
+    "Tiniharuko sunghne kshamata kamjor hunchha",
+    "Tiniharu sana janawarharu shikar garna ruchaunchhan"
+   ]
+  },
+  {
+   "id": "b669201d06",
+   "options": [
+    "Germany",
+    "Poland",
+    "Scotland",
+    "Lithuania"
+   ]
+  },
+  {
+   "id": "eae1c6395b",
+   "options": [
+    "Dhamaniharu",
+    "Keshikaharu",
+    "Angaharu",
+    "Nasaharu"
+   ]
+  },
+  {
+   "id": "513b00e95a",
+   "options": [
+    "Eskimos tribes",
+    "Norweliharu",
+    "Erik the Red",
+    "Swedes"
+   ]
+  },
+  {
+   "id": "c765b02dda",
+   "options": [
+    "Novemberdekhi March",
+    "Paryatak seasonko awadhi",
+    "Paniko volume uchcha hunda",
+    "Barshayamko bahira"
+   ]
+  },
+  {
+   "id": "3b772e8108",
+   "options": [
+    "Tsunamiko khatara thiena",
+    "Basindaharu bichko trasbata bachna",
+    "Sthaniya byawasayma asarbata bachna",
+    "Yasle bhukampaka lagi magnitudeko aawashyakta pura gardaina"
+   ]
+  },
+  {
+   "id": "b981a06191",
+   "options": [
+    "Duwai tolilai saman starma karyasampadan garna apekshya garinchha",
+    "Duwai toliko dainik karyatalikama farak staraka swayattata chhan",
+    "Duwai tolile adrishya byawasthapan tolilai report garchhan",
+    "Duwai tolile eutai samaya kshetrama karya garchhan"
+   ]
+  },
+  {
+   "id": "802b873cc3",
+   "options": [
+    "Sana balbalika lyaune",
+    "Sitema chadhne",
+    "Rati dhilosamma sangit bajaune",
+    "Chhittai uthne"
+   ]
+  },
+  {
+   "id": "2d793b2364",
+   "options": [
+    "Samaj",
+    "Sano sanskriti",
+    "Sahar-rajya",
+    "Sabhyata sanskriti"
+   ]
+  },
+  {
+   "id": "c191072fa3",
+   "options": [
+    "Yatayatko gati",
+    "Sadak yojana",
+    "Sadakka karyaharu",
+    "Trafficko prawaha"
+   ]
+  },
+  {
+   "id": "5a23a7e6ea",
+   "options": [
+    "Shahar bimandwara pahunch yogya chha",
+    "Yo garibbhanda badhi bideshi chha",
+    "Yo warparka shaharharubhanda kam Afriki flair chha",
+    "Shaharle aba paryatakharulai aakarshit gardaina"
+   ]
+  },
+  {
+   "id": "0c5bbd9a2c",
+   "options": [
+    "Black Sea ra Caspian Sea",
+    "Lake Onega ra River Volga",
+    "Arctic Ocean ra Baltic Sea",
+    "Southern Ocean ra Red Sea"
+   ]
+  },
+  {
+   "id": "1ba778a950",
+   "options": [
+    "Donald Trump",
+    "Tayyip Erdoğan",
+    "ISIS ladakuharu",
+    "Press sachiv"
+   ]
+  },
+  {
+   "id": "2292254d35",
+   "options": [
+    "Trasit sthaniya",
+    "Tsunamiko khatara",
+    "Jari gariyeko chetawani",
+    "Magnitude scalema 6.5"
+   ]
+  },
+  {
+   "id": "d425bccce4",
+   "options": [
+    "Aakramanka kramma unle gadi prayog gareka thie",
+    "Unle bisphotak padartha bisphot garaeko batae",
+    "Adhikariharule unko jatilai chinchhan",
+    "Uni sakushal thie"
+   ]
+  },
+  {
+   "id": "3154537a7b",
+   "options": [
+    "Novemberko antyadekhi May mahinako madhyasamma sabai thaunma",
+    "Mandirharuma",
+    "Mandirharuma hune jatraharuma",
+    "Keralako sadakma"
+   ]
+  },
+  {
+   "id": "d76b5748f9",
+   "options": [
+    "Nawajat shishuka sath yatra gariraheka jodi",
+    "Eksath yatra gariraheka 22 barshaka tin jana",
+    "Uniharuko 70 ma jodi",
+    "Aafna balbalikasanga yatra gariraheka dui pariwar"
+   ]
+  },
+  {
+   "id": "6ad90eeada",
+   "options": [
+    "Web dhancha abhyas garne",
+    "Ek sammanit yatra blog ko lagi dherai lekh lekhne",
+    "Tapaiko aafnai website banaune",
+    "Aafno sampadan kaushal san"
+   ]
+  },
+  {
+   "id": "20b6b440cf",
+   "options": [
+    "Lamb",
+    "Huhne",
+    "Davey",
+    "Starmer"
+   ]
+  },
+  {
+   "id": "9bcb1d4dc3",
+   "options": [
+    "Trainbata jharepachhi",
+    "Tapai sutiraheko bela",
+    "Nirikshan garindaina",
+    "Chaliraheko trainma"
+   ]
+  },
+  {
+   "id": "379f4445b0",
+   "options": [
+    "Prithakikaran",
+    "Punarsanyojan",
+    "Mutation",
+    "Byakta gareko"
+   ]
+  },
+  {
+   "id": "8bda977db8",
+   "options": [
+    "Janawarko plumage rang",
+    "Feather udanma prayog hundaina bhanne bujhai",
+    "Feather evolutionma antardrishti",
+    "Dheraijaso dinosaurharuko feather chhan bhanne pramanikaran"
+   ]
+  },
+  {
+   "id": "079dc6a894",
+   "options": [
+    "Chhavi samagra screenma nadekhine",
+    "Upa-shirshak aanshik rupma dekhine",
+    "Chhavi samagra screenma dekhine",
+    "Borderharu katine"
+   ]
+  },
+  {
+   "id": "070efaf9f5",
+   "options": [
+    "Tapailai film garna ke anumati diieko chha bhani agrim rupma janch garne",
+    "Atirikta ijajatpatra prapta garne",
+    "Anumati feri khojne",
+    "Drone dhyanyogya nahune bhidbhad hune kshetraharuma matra film banaune"
+   ]
+  },
+  {
+   "id": "7223e35695",
+   "options": [
+    "Anna bibidhikaran",
+    "Bikasshil rashtraharuma prabidhi lyaune",
+    "Badhi pratirodhi gharharu",
+    "Global warmingka prabhavharu kam garne"
+   ]
+  },
+  {
+   "id": "621b3da811",
+   "options": [
+    "Mainland",
+    "New Zealand",
+    "Chatham Islands",
+    "Polynesia"
+   ]
+  },
+  {
+   "id": "751ed38c4f",
+   "options": [
+    "Paryatakharu",
+    "Briddha",
+    "Photographerharu",
+    "Balbalika"
+   ]
+  },
+  {
+   "id": "7e55caf197",
+   "options": [
+    "Uhanko adhyakshatako umedwari",
+    "Uhanko Senatema ummedwari dine ichchha",
+    "Uhanko Buenos Aires pranta pratinidhimandalka lagi abhiyan",
+    "Uhanko bartaman senatorka rupma tala jharnaka lagi yojana"
+   ]
+  },
+  {
+   "id": "3464d65822",
+   "options": [
+    "Bibhinna yog asanharumarfat",
+    "Dewataharuko darshan garera",
+    "Mantraharuko jap garera",
+    "Swasprashwassambandhi byayamharu abhyas garne"
+   ]
+  },
+  {
+   "id": "8a5ae9232a",
+   "options": [
+    "Diskko pratilipi banauna",
+    "Bajar niyantran",
+    "Piracy rokatham",
+    "Awaidh pratilipi"
+   ]
+  },
+  {
+   "id": "8ed3b58601",
+   "options": [
+    "Kathor bhubhag",
+    "Niyantran garna nasakine aago",
+    "Pahadi bhubhag",
+    "Kharab mausam"
+   ]
+  },
+  {
+   "id": "d8ba8168ea",
+   "options": [
+    "Tayari khana",
+    "Microwave oven",
+    "On-site restaurantharu",
+    "Wahaniya mulyaharu"
+   ]
+  },
+  {
+   "id": "e72cd12848",
+   "options": [
+    "Ekal baigyanik bidhi",
+    "Awalokanharu garna",
+    "Sambhavit anumanharu hatauna",
+    "Parikshanharu garna"
+   ]
+  },
+  {
+   "id": "ee140356a7",
+   "options": [
+    "Railmarga",
+    "Plane",
+    "Dunga",
+    "Car"
+   ]
+  },
+  {
+   "id": "1f27d4f63f",
+   "options": [
+    "Brooks",
+    "Simon",
+    "Ullman",
+    "Greening"
+   ]
+  },
+  {
+   "id": "e736520014",
+   "options": [
+    "Bishesh rashtraharuma",
+    "Train stationharuma",
+    "Corner shopharuma",
+    "Pay phoneharuma"
+   ]
+  },
+  {
+   "id": "ef3b3f51c0",
+   "options": [
+    "1977",
+    "1974",
+    "1930",
+    "1970"
+   ]
+  },
+  {
+   "id": "c321cd58fe",
+   "options": [
+    "John Dunlap",
+    "George Washington",
+    "John Nixon",
+    "Charles Thomson"
+   ]
+  },
+  {
+   "id": "fdc0f8b9f5",
+   "options": [
+    "Pahunaharu tirthayatraka lagi Makkama thie",
+    "Kehi pahunaharu sthaniya nagarik thienan",
+    "Hajko purwasandhyama pahunaharu tyaha thie",
+    "Adhikansha pahunaharu pavitra shaharka thie"
+   ]
+  },
+  {
+   "id": "73162a9c39",
+   "options": [
+    "Uhanko taukoma chotpatak lageko chha",
+    "Uhanle ghar bhitraka kasailai pani chot puryaena",
+    "Uhanlai Cambridgeko euta aspatalbata Great Yarmouthko euta aspatalma sariyeko thiyo",
+    "Aapatkalin sewaharule uhanlai aafno gadibata niskana maddat garyo"
+   ]
+  },
+  {
+   "id": "ab7298f194",
+   "options": [
+    "Khuttale",
+    "Hatiyarbina",
+    "Ghodako pachhadi basera",
+    "Kam senaharu liera"
+   ]
+  },
+  {
+   "id": "6aaa83d2ed",
+   "options": [
+    "Internet routed callharu",
+    "Global phone number",
+    "Satellite",
+    "PSTN phoneharu"
+   ]
+  },
+  {
+   "id": "2f32f0da73",
+   "options": [
+    "Sakesamma chhito",
+    "Queen Elizabeth II ko shasanpachhi",
+    "Kahilyai pani hoina",
+    "Sanghiya nirwachanpachhi"
+   ]
+  },
+  {
+   "id": "4df32424a4",
+   "options": [
+    "Sambhavit rupma halaima tiniharulai sirjana garne ghatanaharu",
+    "Tiniharuko upasthitiko artha chandrama bhaugolik gatividhiko kami chhaina",
+    "Tiniharu chandramako sankuchanko parinam huna sakchhan",
+    "Tiniharu chandramako satahma dherai fela parenan"
+   ]
+  },
+  {
+   "id": "bbc06ff15e",
+   "options": [
+    "Naya prajatiharu kaha banaiyeka thie",
+    "Kramik bikas prakriyako awadhi",
+    "Naya prajatiharuko nam",
+    "Prajananma samlagna bhaeka charaharu"
+   ]
+  },
+  {
+   "id": "d79ef9706a",
+   "options": [
+    "Cellphonema",
+    "Internetma",
+    "Theatreharuma",
+    "Televisionma"
+   ]
+  },
+  {
+   "id": "83a9a79e77",
+   "options": [
+    "Bidyalaya sakinuaghi sainikma niyukti",
+    "Puratatwako adhyayan",
+    "Degree garne",
+    "Trinity Collegema bhag line"
+   ]
+  },
+  {
+   "id": "96e127d5d6",
+   "options": [
+    "Tiniharu duwaima thula hotelharu chhan",
+    "Tiniharu duwaima rajyatwa chhaina",
+    "Tiniharu duwaile eutai samaya kshetra sajha garchhan",
+    "Tiniharu duwaima kunai saharharu chhainan"
+   ]
+  },
+  {
+   "id": "04cdad4900",
+   "options": [
+    "Bidhan",
+    "Aadhikarik sanchar",
+    "Dharmik samarohharu",
+    "Pratyek dinko kurakani"
+   ]
+  },
+  {
+   "id": "f741a1ed33",
+   "options": [
+    "Estonia",
+    "Lithuania",
+    "Scotland",
+    "Latvia"
+   ]
+  },
+  {
+   "id": "45380030ad",
+   "options": [
+    "Uchit poshan abhyas garne",
+    "Lagatar uchcha starma pradarshan garne",
+    "Prabhavkari rupma hydrate garne",
+    "Swastha urja santulan kayam garne"
+   ]
+  },
+  {
+   "id": "1739469fcc",
+   "options": [
+    "Byawasayik udanharuka lagi",
+    "Agni yantraharuka lagi",
+    "Sthaniya mediaka lagi",
+    "Squadron netaharuka lagi"
+   ]
+  },
+  {
+   "id": "da430f9373",
+   "options": [
+    "Ulka taraharu kahile prithvisanga thokinchhan",
+    "Protein kasari banainchha",
+    "Jaivik padartha ke ho",
+    "Prithvi kasari banyo"
+   ]
+  },
+  {
+   "id": "b08e86f26c",
+   "options": [
+    "Parvaharu",
+    "Bhitri pavitrasthanharu",
+    "Samarohharu",
+    "Ziggurats"
+   ]
+  },
+  {
+   "id": "1d5dd9f605",
+   "options": [
+    "Chihanharu",
+    "Mandirharu",
+    "Sampurna saat aashcharyaharu",
+    "The Great Pyramid"
+   ]
+  },
+  {
+   "id": "9e404a5730",
+   "options": [
+    "Egyptma jahajharubata chhutkara paune",
+    "Atirikta jahajharu banaune",
+    "Sena prakshepan pad sthapana garne",
+    "British aadharharu nasta garne"
+   ]
+  },
+  {
+   "id": "518f414237",
+   "options": [
+    "Bidhayakiya satrako awadhima",
+    "2011 ma",
+    "Sombar",
+    "2015 ma"
+   ]
+  },
+  {
+   "id": "84cb74e2c3",
+   "options": [
+    "Light fixture sahi rupma banda nagariekale",
+    "Socketma aanshik rupma matra bulbko dhatuko aadhar hune bhaekale",
+    "Bulb bhitrako filament jaliraheko hunale",
+    "Socketma bijuli prawah sust hune bhaekale"
+   ]
+  },
+  {
+   "id": "3286af7621",
+   "options": [
+    "Paniko abhav",
+    "Mirajharu",
+    "Alpataap",
+    "Ghamle polne"
+   ]
+  },
+  {
+   "id": "7a6ff845cd",
+   "options": [
+    "Chiso ratma nyano kapadako abhav",
+    "Pani bhaeko bhram dine mrigatrishna hernu",
+    "Mrigatrishna pachhyauda shakti kher jane",
+    "Mrigatrishna pachhyauda pani kher jane"
+   ]
+  },
+  {
+   "id": "2c92aa8bc8",
+   "options": [
+    "Khatarako star kam bhaeko chha",
+    "Abadekhi kunai khatara chhaina",
+    "Aakraman apeksha garieko chha",
+    "Samacharle aakraman gambhir hune chha bhani pusti gareko chha"
+   ]
+  },
+  {
+   "id": "9da0ca31cc",
+   "options": [
+    "Turkey",
+    "Honey badger",
+    "Cassowary",
+    "Capercaillie"
+   ]
+  },
+  {
+   "id": "e79c51605c",
+   "options": [
+    "Kala ra mediaka bibhinna rupma ek barambar upasthiti",
+    "Shirsha-nishan sammelan suvidhaharu",
+    "Aarthik bibidhata",
+    "Up-and-coming Asian food scene"
+   ]
+  },
+  {
+   "id": "7e4397a6e2",
+   "options": [
+    "Bhari tattwaharu banaune",
+    "Fusion reactorharu nirman garne",
+    "Prakash ra tato dine",
+    "Hydrogen paramanuharu banaune"
+   ]
+  },
+  {
+   "id": "21feca71eb",
+   "options": [
+    "Larry Nassar ko durvyavaharma pratibimbit garne",
+    "Pramanikaran khojne",
+    "Niji anusandhan khojne",
+    "Kheladiharuka lagi surakshit vatavaran pravardhan garne"
+   ]
+  },
+  {
+   "id": "8057716a9f",
+   "options": [
+    "Aafnai dhokako ghanti aparyapta bhaeko mahasus garepachhi",
+    "Shark Tankma upasthiti huna nasakepachhi",
+    "Kosh surakshit garepachhi",
+    "QVC ma safaltapurvak upasthiti bhaepachhi"
+   ]
+  },
+  {
+   "id": "cf113d2a30",
+   "options": [
+    "Iranbata Armenia jane batoma bhaeko biman durghatana",
+    "Prahariko helicopter durghatana",
+    "Iranbata Iran jane batoma bhaeko biman durghatana",
+    "Mashadma bhaeko biman durghatana"
+   ]
+  },
+  {
+   "id": "e61d85b194",
+   "options": [
+    "German pesha",
+    "European sanghma samel hune",
+    "Belgium kranti",
+    "Swatantra rashtra banne"
+   ]
+  },
+  {
+   "id": "07dfa0022b",
+   "options": [
+    "Arko dishama lakshya garera prawahbata bahira niskane prayas garne, tyaspachhi samanya rupma kinarma paudi khelne",
+    "Bartaman biruddha chhito paudi khelne",
+    "Viparit dishama paudi khelne",
+    "Satah muni tairne"
+   ]
+  },
+  {
+   "id": "81078ce619",
+   "options": [
+    "Masu",
+    "Bread",
+    "Grain",
+    "Sagsabjiharu"
+   ]
+  },
+  {
+   "id": "45026bcbda",
+   "options": [
+    "Bisheshgari kharab sanskritik sangharsha anubhav garne yatruharu",
+    "Bideshma basda chadai nai samayojan hune yatriharu",
+    "Ajhai pani honeymoon charanma bhaeka yatriharu",
+    "Kam dhairyata bhaeka yatriharu"
+   ]
+  },
+  {
+   "id": "c533fdc05b",
+   "options": [
+    "Pahila aaunuhos, anumati pranali pahila paunuhos",
+    "Anumatiharu Janawari 1 ma matra upalabdha chhan",
+    "Anumatiharu walk-in anurodhharumarfat matra prapta garna sakinchha",
+    "Anumatiharuko simit sankhya"
+   ]
+  },
+  {
+   "id": "484431e59a",
+   "options": [
+    "Antim chotko ganana",
+    "Kun bhawan najikai bam bisfot bhaeko thiyo",
+    "Thap bam bisfot hunthyo bhane",
+    "Aadhikarik mrityuko sankhya"
+   ]
+  },
+  {
+   "id": "0263bc19aa",
+   "options": [
+    "Paanch",
+    "Chha",
+    "Saat",
+    "Aath"
+   ]
+  },
+  {
+   "id": "02d5f57f68",
+   "options": [
+    "Samyukta Rajya Amerikama internetko vyapak bikas",
+    "IM marketko prayog",
+    "Yasko aafnai gatima market bikas garna AOL ko swatantrata",
+    "Yahoo ra Microsoftko sajhedari"
+   ]
+  },
+  {
+   "id": "b36c1017ed",
+   "options": [
+    "Samajma prabidhika prabhavharu samajik rupma nishchit garieka chhan",
+    "Prabidhiko bikas sanskritidwara prabhavit hudaina",
+    "Prabidhile samajma antarnihit prabhav parchha",
+    "Prabidhik bikas rajnitik prabhavma aadharit hudaina"
+   ]
+  },
+  {
+   "id": "ac2df5d005",
+   "options": [
+    "Sajilo trailharuma dinko paidal yatraka lagi sano tayari aawashyak chha",
+    "Duriharu bhinna hunchhan, tara ek dinko awadhima cover garnaka lagi ho",
+    "Madhyam starko fitness bhaeka manisharu samanyataya yo gatividhiko aananda lina sakshyam hunchhan",
+    "Dinko paidal yatra bachchaharu bhaeka pariwarharuko lagi upayukta bahiri gatividhi hoina"
+   ]
+  },
+  {
+   "id": "24ff273ffe",
+   "options": [
+    "Byaktigat recall",
+    "Gyan prapta garne",
+    "Text recall",
+    "Jankariko bitaran"
+   ]
+  },
+  {
+   "id": "2789873ca1",
+   "options": [
+    "Sandbarharu",
+    "Humpback chubharu",
+    "Wanyajantuko basasthan",
+    "Talchhat phailiyo"
+   ]
+  },
+  {
+   "id": "1177c111dd",
+   "options": [
+    "Assunpink Creek",
+    "Trenton",
+    "Bordentown",
+    "Princeton"
+   ]
+  },
+  {
+   "id": "302c27c8bf",
+   "options": [
+    "Unnat athletic kshamata",
+    "Scuba divingka sath purva anubhav",
+    "Canyoneeringko pramanikaran",
+    "Paudi khelne kshamata"
+   ]
+  },
+  {
+   "id": "674f3f004d",
+   "options": [
+    "Sarvajanik samarthanko kami",
+    "Dherai bibadaspad",
+    "Dherai khatarnak",
+    "Dherai kharchilo"
+   ]
+  },
+  {
+   "id": "df6ba0df72",
+   "options": [
+    "Khana",
+    "Oxygen",
+    "Pani",
+    "Carbon dioxide"
+   ]
+  },
+  {
+   "id": "b1e5052c0d",
+   "options": [
+    "Purva yuddhaka aadharma simaharu",
+    "Jordan Valleyma chaliraheko sainya upasthiti",
+    "Jerusalemko bhavishyakasambandhama uttarharu",
+    "Jordan Valleyma paanch barshako sainya upasthiti"
+   ]
+  },
+  {
+   "id": "ceb128fd96",
+   "options": [
+    "Bank rashtriyakaran bhaepachhi",
+    "Sampatti byawasthapan companybata bank chhuttida",
+    "Virgin samuhale bank kharid garisakepachhi",
+    "Mortgage sankatko awadhima"
+   ]
+  },
+  {
+   "id": "f3cee32887",
+   "options": [
+    "Tiniharu chori bhaeka huna sakchhan",
+    "Tapai anjanma aushadhi bahak banna saknuhunchha",
+    "Tiniharu aru kasailai dekhera bhramit huna sakchhan",
+    "Adhikariharule tiniharulai sambhavit bamsambandhi jokhimko rupma herna sakchhan"
+   ]
+  },
+  {
+   "id": "3dbc2a78bb",
+   "options": [
+    "Short black",
+    "Number one",
+    "New Zealandko Sauvignon Blanc",
+    "Flat white"
+   ]
+  },
+  {
+   "id": "5943cdc94b",
+   "options": [
+    "Dustin Runnels",
+    "Xinhua",
+    "Lunako byawasthapak",
+    "Tommy Dreamer"
+   ]
+  },
+  {
+   "id": "abc1e19266",
+   "options": [
+    "Aadhunik dhachama",
+    "Bishwabidyalaya starma",
+    "Olympic starma",
+    "Dual dhachama"
+   ]
+  },
+  {
+   "id": "c62b9254c5",
+   "options": [
+    "Aparyapta kosh",
+    "Emmy awardharuko abhav",
+    "John Grantko bichar",
+    "Mister Rogers chhimekiko safalta"
+   ]
+  },
+  {
+   "id": "e101ad1c46",
+   "options": [
+    "Barbules",
+    "Rachis",
+    "Vayaska plumage",
+    "Tala patti dhamilo rang bhaeko"
+   ]
+  },
+  {
+   "id": "4c8b2d17cc",
+   "options": [
+    "Japan",
+    "Nepal",
+    "Bharat",
+    "Tibbat"
+   ]
+  },
+  {
+   "id": "e42ec40e5e",
+   "options": [
+    "Cherry phulharu",
+    "Japani kulin varga",
+    "Berka phulharu",
+    "Imperial adalat"
+   ]
+  },
+  {
+   "id": "05b1b4aa16",
+   "options": [
+    "Ephesianharu",
+    "Alexander the Great",
+    "Strabo",
+    "Artemis"
+   ]
+  },
+  {
+   "id": "bf3e17a930",
+   "options": [
+    "England",
+    "Germany",
+    "Portugal",
+    "Spain"
+   ]
+  },
+  {
+   "id": "fe53e7a89e",
+   "options": [
+    "Sthaniya hostharu bhaeka aawasharu",
+    "Sasta flightharu",
+    "Sthaniya margadarshakle pradan gareka towerharu",
+    "Eutai gantabya bhaeka bhraman garne anya yatruharusangako sambandha"
+   ]
+  },
+  {
+   "id": "fc9c130ca5",
+   "options": [
+    "Air conditioning unitharuko prayog nagarne",
+    "Bhitra basne",
+    "Seto dhuwako inhalationbata bachne",
+    "Dharako pani piunbata bachnuhos"
+   ]
+  },
+  {
+   "id": "b14efaecdf",
+   "options": [
+    "Haiti",
+    "Speni",
+    "Angreji",
+    "Arawakan"
+   ]
+  },
+  {
+   "id": "8b8f253aa8",
+   "options": [
+    "Telescope",
+    "Satellite",
+    "Lightharu",
+    "Rocketharu"
+   ]
+  },
+  {
+   "id": "732c01b105",
+   "options": [
+    "Finland",
+    "Netherlands",
+    "Australia",
+    "Mexico"
+   ]
+  },
+  {
+   "id": "6c8c50d105",
+   "options": [
+    "Censorship kanunharu ullanghan garieko thiena",
+    "Mediale Big Brotherko websitema bhandar garieko bhetae",
+    "Censorship kanunharu ullanghan garieko thiyo",
+    "Samagri serverma sharirik rupma basne gareko paiyo"
+   ]
+  },
+  {
+   "id": "c0352ab1e7",
+   "options": [
+    "Chauda boulevardharu",
+    "Agadi sisa rakhieka bhawanharu",
+    "Kinmel garne kendraharu",
+    "Rato tile lagaieka chhanaharu"
+   ]
+  },
+  {
+   "id": "fff05756a8",
+   "options": [
+    "Rome bhari",
+    "Bibhinna Italian saharharuma",
+    "Polandka kehi sthanharuma",
+    "Saint Peterko squarema"
+   ]
+  },
+  {
+   "id": "bbe5b22fae",
+   "options": [
+    "Sugandhit jadibuti bokne",
+    "Camp sitebata radditokari hataune",
+    "Bwasaharubata 25 gajko duri kayam garne",
+    "Khana scrapka sath janawarharulai rokne"
+   ]
+  },
+  {
+   "id": "951d395e99",
+   "options": [
+    "Dherai upakaran",
+    "Ek sthapit kheladiko prishthabhumi",
+    "Ati thorai upakaran",
+    "Dherai paisa"
+   ]
+  },
+  {
+   "id": "09541332f8",
+   "options": [
+    "Space race",
+    "Apollo-Soyuz",
+    "Antariksha yatri number 11",
+    "EVA"
+   ]
+  },
+  {
+   "id": "0c1c527ec6",
+   "options": [
+    "Philippini sarkar",
+    "Wall Street bankharu",
+    "Samyukta Rajya colonial shasan",
+    "Philippini manisharu"
+   ]
+  },
+  {
+   "id": "508ab1b08b",
+   "options": [
+    "Kisanko pariwarko aawashyakta pura garne labhma dhyan kendrit garne",
+    "Arulai bechna khana utpadan garne",
+    "Unnat prabidhiharuko viparit uchcha upajma dhyan kendrit garne",
+    "Kisanko kshetrama sthaniya biuharuko srot banaune"
+   ]
+  },
+  {
+   "id": "cb7a5c0617",
+   "options": [
+    "Safal barta",
+    "Ashrugyas",
+    "Sahakarmi ghaite kaidiharu",
+    "Aagalagi"
+   ]
+  },
+  {
+   "id": "fa258934e2",
+   "options": [
+    "Adhyagaman checkpoint chha/chhaina",
+    "Tapaile kanuni simaharuma bastuharu ghoshana garna aawashyak parchha/pardaina",
+    "Sima-shulka niyantran garine chha/chhaina",
+    "Tapaile lyaunubhaeka kunai pani bastulai anumati diieko chha/chhaina"
+   ]
+  },
+  {
+   "id": "25ded30055",
+   "options": [
+    "Yo sambidhan biruddha gayo",
+    "Suraksha jokhimharu thie",
+    "Sambidhanma aspashtata thiyo",
+    "Chunav ekdamai mahango thiyo"
+   ]
+  },
+  {
+   "id": "ce86d1d5b5",
+   "options": [
+    "Uha Singaporema aauda",
+    "Wong Kan Seng sanga",
+    "Uhale madhya satra nirwachan harepachhi",
+    "Uhako Asiako haptausammako bhramanbhari"
+   ]
+  },
+  {
+   "id": "c6b09c4a5b",
+   "options": [
+    "Yatruharulai sadhai sthaniya hostharuka lagi sandarbha pradan garinchha",
+    "Kehi networkharulai yatruharuko thap pramanikaran aawashyak huna sakchha",
+    "Yatruharulai gantabya saharma upalabdha hostharuko suchi upalabdha garaine chha",
+    "Sthaniya hostka samikshaharu kahilekahi yatruharuka lagi upalabdha chhan"
+   ]
+  },
+  {
+   "id": "767674da08",
+   "options": [
+    "Dui patak bishwa champion",
+    "Sabai Japan judo mahasanghka lagi committee adhyaksha",
+    "Dui patak Olympic swarna padak bijeta",
+    "Judo bisheshagya"
+   ]
+  },
+  {
+   "id": "1e60df218d",
+   "options": [
+    "Rati dhila jane",
+    "Pariwarharu milera kunai kshetrama basne",
+    "Off-sitema chadhne",
+    "Chhittai uthne"
+   ]
+  },
+  {
+   "id": "22abdc84fd",
+   "options": [
+    "Yo palana garna asamanya chha bhanera pahichan garna",
+    "Marshal sthiti sanket garna thulo aunthi lagauna",
+    "Sanskritik bhinnataharule tapailai aafno kshetrama khada hunabata jogina sujhav dinchha bhani bujhna",
+    "Anawashyak pragatiko awasthama, purushharulai aswikar garna dridha hunuhos"
+   ]
+  },
+  {
+   "id": "5e67edf07f",
+   "options": [
+    "Thap tippaniharu",
+    "Photo prakashan",
+    "Sakshi pramanko chhalphalharu",
+    "Lekh prakashan"
+   ]
+  },
+  {
+   "id": "e1cd64a63a",
+   "options": [
+    "Garmiko awadhima",
+    "Kshetrama jansankhya nahuda",
+    "Jado mahinako awadhima",
+    "Prakash pradushanko star kam huda"
+   ]
+  },
+  {
+   "id": "58534bd90c",
+   "options": [
+    "Atikal madhya yug",
+    "12 aun shatabdi",
+    "Prarambhik madhya yug",
+    "13 aun shatabdi"
+   ]
+  },
+  {
+   "id": "f4944a18fe",
+   "options": [
+    "Gothic kal",
+    "Byzantine yug",
+    "Dharmayuddha",
+    "Madhya yug"
+   ]
+  },
+  {
+   "id": "65ed190d50",
+   "options": [
+    "Tukratukra pareko trackinglai kasle handle garne chha",
+    "Takkarko samayama upagrahharu kati chhito yatra gariraheka thie",
+    "Plotting bishleshan parinam kasari sajha garine chha",
+    "Crashko nikalieko scale"
+   ]
+  },
+  {
+   "id": "67dddee6ed",
+   "options": [
+    "Garib pahunaharu kursiharuma khana khairaheka chhan",
+    "Sankhyakiraka appetizer",
+    "Dhani manisharu ratribhojko samayama sutiraheka chhan",
+    "Roast turkeyko thali"
+   ]
+  },
+  {
+   "id": "8783ad3eab",
+   "options": [
+    "Sabai shwet jati ra Australia",
+    "New Zealand ra South Africa",
+    "South Africa ra Australia",
+    "Springboks ra sabai shwet jati"
+   ]
+  },
+  {
+   "id": "9d494455fc",
+   "options": [
+    "Harappa sabhyata",
+    "Indus-Saraswati sabhyata",
+    "Indus nadi sabhyata",
+    "Indus Valley sabhyata"
+   ]
+  },
+  {
+   "id": "056159ea97",
+   "options": [
+    "Uttari golardhaka jado mahinaharuko awadhima",
+    "Montevideoko sukkha mausamko awadhima",
+    "Uttari golardhaka garmi mahinaharuko awadhima",
+    "Montevideoko sukkha mahinako awadhima"
+   ]
+  },
+  {
+   "id": "03f575065e",
+   "options": [
+    "Rajya adhikariharubata kada nigarani",
+    "Congressma shaktiko abhav",
+    "Sanshodhanharulai sarbasammati anumodan aawashyak parne",
+    "Astitwahin rashtriya karyakarini"
+   ]
+  },
+  {
+   "id": "40fe12d147",
+   "options": [
+    "Saat million barsha agadi",
+    "Dui million barsha agadi",
+    "3.9 million barsha agadi",
+    "4.2 million barsha agadi"
+   ]
+  },
+  {
+   "id": "4b9856e512",
+   "options": [
+    "Manipulation",
+    "Bearingko taul",
+    "Locomotion",
+    "Knuckle walking"
+   ]
+  },
+  {
+   "id": "a471ad8152",
+   "options": [
+    "Nicklas Backstrom",
+    "Jaromir Jagr",
+    "Mario Lemieux",
+    "Alex Ovechkin"
+   ]
+  },
+  {
+   "id": "afa540329d",
+   "options": [
+    "Byawasayik visa",
+    "Paryatak visa",
+    "Asthayi visa",
+    "Bidyarthi visa"
+   ]
+  },
+  {
+   "id": "b55723958d",
+   "options": [
+    "Marubhumiko astitwa",
+    "Prathamik upachar tayari",
+    "Yuddha kshetra tayari",
+    "Bhumika nirwah garne"
+   ]
+  },
+  {
+   "id": "fc0502eda6",
+   "options": [
+    "Kalakar",
+    "Fransheli darshak",
+    "Kalakarharu",
+    "Camille Saint-Saens"
+   ]
+  },
+  {
+   "id": "f8761a81a7",
+   "options": [
+    "Polish",
+    "Romani",
+    "Ukreni",
+    "Soviet"
+   ]
+  },
+  {
+   "id": "7518e68d99",
+   "options": [
+    "Bikiran",
+    "Dhanatmak anuharuko uttejit utsarjan",
+    "Dhanatmak anu",
+    "Bikiranko uttejit utsarjan"
+   ]
+  },
+  {
+   "id": "9c887b085a",
+   "options": [
+    "Recipe herne",
+    "Online chhalphal boardma post garne",
+    "Swasthya syahar utpadanharuko barema anusandhan garne",
+    "Bittaharu byawasthit garne"
+   ]
+  },
+  {
+   "id": "62202a8257",
+   "options": [
+    "Visaka lagi bibhinna rashtraka bhinna-bhinna aawashyaktaharu hunchhan",
+    "Kardwara anweshan garera off the beaten path thauharu bhraman garnu ek ramro tarika ho",
+    "Dakshini Afrikaka lagbhag sabai chhimeki deshharu sthir chhan",
+    "Kardwara yatra garidai chha bhane A 4x4 sipharis garinchha"
+   ]
+  },
+  {
+   "id": "14bf08d4d7",
+   "options": [
+    "Shukraka phaseharu",
+    "Shukrako transit",
+    "Shukrasanga suryako samanta",
+    "Chandramasanga suryako samanta"
+   ]
+  },
+  {
+   "id": "176d07e26d",
+   "options": [
+    "Manmohak itihas",
+    "Rajnitik prabhav",
+    "Dharmik mahatwa",
+    "Sanskritik kshetraharu"
+   ]
+  },
+  {
+   "id": "26e020d8ed",
+   "options": [
+    "Suraksha jokhimharu",
+    "Sambidhanko khandan",
+    "Uchcha kharchaharu",
+    "Sambaidhanik aspashtata"
+   ]
+  },
+  {
+   "id": "1f5a2e6123",
+   "options": [
+    "Beech",
+    "Oak",
+    "Aagalagi",
+    "Spruce"
+   ]
+  },
+  {
+   "id": "a10a85d004",
+   "options": [
+    "Trafalgar Square",
+    "Spring Forum",
+    "Downing Street prabeshdwar",
+    "Grand Connaught Rooms hotel"
+   ]
+  },
+  {
+   "id": "f96c75ab63",
+   "options": [
+    "Cuddeback",
+    "Uka",
+    "Snyder",
+    "Alden"
+   ]
+  },
+  {
+   "id": "86e4eba798",
+   "options": [
+    "Churchbhitra sampattiko biniyojan uchit thiyo bhane",
+    "Dharmako mul siddhanta parimarjan garnuparchha bhane",
+    "Churchbhitra shaktiko ekagrata",
+    "Churchko mukhya siddhanta pura garieko thiyo bhane"
+   ]
+  },
+  {
+   "id": "f842a1fa8e",
+   "options": [
+    "Thrusterharubata sahi duri kayam garna",
+    "Gyroscope rakhna",
+    "Jet sakriyata",
+    "Samanya manobritti puna: prapta garna"
+   ]
+  },
+  {
+   "id": "1e36c9621b",
+   "options": [
+    "Kukhura farmma kaam garne kamdarlai matrai flu lageko chha",
+    "Pankshiharuma bhanda manisharuma flu lageko dherai ghatanaharu report garieka chhan",
+    "Pankshi nirikshakharu sankramit hune jokhimma chhan",
+    "Manisharuko sambandhama report garieka sabai ghatana ghatak chhan"
+   ]
+  },
+  {
+   "id": "f959b4a72a",
+   "options": [
+    "Yo ajhai utpadan bhairaheko chha",
+    "Yo digital cameraka dhachaharubata chhanot garieko thiyo",
+    "Yasma thuprai samanya dhachaharubhanda pharak aakriti anupat chha",
+    "Yo bishwako sabaibhanda samanya dhacha ho"
+   ]
+  },
+  {
+   "id": "592587e589",
+   "options": [
+    "Jahaj",
+    "Night sleeper train",
+    "Pani jahajharu",
+    "Cross-border train"
+   ]
+  },
+  {
+   "id": "2cb350106c",
+   "options": [
+    "Chandrama bistarai sankuchit hudaichha",
+    "Landformharu dherai pahile sirjana garieko thiyo",
+    "Chandramako satahma landformharuko nyunatam matra matra chha",
+    "Landformharu bharkharai sirjana garieko thiyo"
+   ]
+  },
+  {
+   "id": "528cfc1b9a",
+   "options": [
+    "10",
+    "2",
+    "15",
+    "1"
+   ]
+  },
+  {
+   "id": "be3397006c",
+   "options": [
+    "Martelly",
+    "Birodhkarta",
+    "Rashtrapati pad aayog",
+    "CEP ka sadasyale aafailai sujhav gareka thie"
+   ]
+  },
+  {
+   "id": "14c7827523",
+   "options": [
+    "9",
+    "250",
+    "14",
+    "10"
+   ]
+  },
+  {
+   "id": "76aec1fc9b",
+   "options": [
+    "Itihas",
+    "Phone",
+    "Company",
+    "Prabidhi"
+   ]
+  }
+ ],
+ "nepali_code_mixed": [
+  {
+   "id": "6c50f12b18",
+   "options": [
+    "Afriki countries kabja garne",
+    "Baliya army ra navy nirman garne",
+    "Egypt ka ships bata chhutkara paune",
+    "British ka bases nirman garne"
+   ]
+  },
+  {
+   "id": "c823e5b979",
+   "options": [
+    "Yo anivarya rupma jharne chha",
+    "Yasko protection garinuparchha",
+    "Yo fungus sanga dushit chha",
+    "Yo public health ka lagi khatara chha"
+   ]
+  },
+  {
+   "id": "6c99ec3867",
+   "options": [
+    "Europeli influence",
+    "Islamic religion",
+    "Wildlife",
+    "Utkrishta resorts"
+   ]
+  },
+  {
+   "id": "8de906a842",
+   "options": [
+    "Atharau century",
+    "5000 BC",
+    "1861",
+    "Satrau century"
+   ]
+  },
+  {
+   "id": "7cd288bc13",
+   "options": [
+    "Anirnaya traveller",
+    "Spontaneity ma ichchhuk traveller",
+    "Ahilesamma aafno visa surakshit nagareko traveller",
+    "Booking package deal ruchaune traveller"
+   ]
+  },
+  {
+   "id": "989f014523",
+   "options": [
+    "Dherai visa applications bewasta garne",
+    "Money bachat garna",
+    "Dherai passport control checkpoints bewasta garne",
+    "Kunai passport ko requirement chhaina"
+   ]
+  },
+  {
+   "id": "7de58c11d9",
+   "options": [
+    "Sana squares",
+    "Sano room",
+    "Sano structure",
+    "Sana balls"
+   ]
+  },
+  {
+   "id": "4faabed2d6",
+   "options": [
+    "Atyadhik traffic ma phasne",
+    "Paryapta cellular service ko abhav",
+    "Curve ma chhito chalaune",
+    "Barambar road work ko samana garne"
+   ]
+  },
+  {
+   "id": "430ce9f3c5",
+   "options": [
+    "Latin language",
+    "Europeli language",
+    "Prachin language",
+    "Bharatiya language"
+   ]
+  },
+  {
+   "id": "6d56251918",
+   "options": [
+    "Panchwata villages",
+    "Panchwata routes",
+    "Panchwata rocks",
+    "Panchwata seas"
+   ]
+  },
+  {
+   "id": "382416e90e",
+   "options": [
+    "World ka sat wonders madhye ek huna",
+    "Pharaoh ko honour garna",
+    "Landmark ko rupma service pradan garna",
+    "Mrityu bhaisakeka people ka tombs storage garna"
+   ]
+  },
+  {
+   "id": "508f224d81",
+   "options": [
+    "Karib 200 years pahile",
+    "Karib 400 years pahile",
+    "Karib 600 years pahile",
+    "Karib 800 years pahile"
+   ]
+  },
+  {
+   "id": "d92cabae74",
+   "options": [
+    "Bird inspector",
+    "Stanadhari animals sanga kam garne person",
+    "Chicken farm ma kam garne workers",
+    "Pahile nai sankramit bhaeka individuals"
+   ]
+  },
+  {
+   "id": "ceade8b476",
+   "options": [
+    "Victoria Harbour",
+    "Hongkong Proper",
+    "Hongkong Island",
+    "Kowloon Waterfront"
+   ]
+  },
+  {
+   "id": "423ffa3ec0",
+   "options": [
+    "Udne",
+    "Ghasrane",
+    "Paudane",
+    "Khanne"
+   ]
+  },
+  {
+   "id": "6c5ddabb44",
+   "options": [
+    "Atikal Middle Ages",
+    "12 aun century",
+    "Uchcha Middle Ages",
+    "11 aun century"
+   ]
+  },
+  {
+   "id": "7c05dd384c",
+   "options": [
+    "Radioactive phosphorus",
+    "Genetic material",
+    "Radioactive sulfur",
+    "Viruses"
+   ]
+  },
+  {
+   "id": "0739b5bfc3",
+   "options": [
+    "Pratyek ek Sanyukta Rajya cent",
+    "Manak inkjet printer",
+    "Printyogya chips",
+    "Anya nidanatmak tool"
+   ]
+  },
+  {
+   "id": "5b48d53be1",
+   "options": [
+    "Blogging",
+    "Web design",
+    "Editing garne",
+    "Website building"
+   ]
+  },
+  {
+   "id": "68c12d9b79",
+   "options": [
+    "Atirikta energy nikalne",
+    "Ujyalo light ko karanle hune excitement",
+    "Asthir energy level",
+    "Radiation ko pratikul reaction"
+   ]
+  },
+  {
+   "id": "0f9e06a46f",
+   "options": [
+    "Userle sabai traffic lai reroute garna chahanchhan",
+    "User sakesamma censorship ra surveillance bata tadha rahana chahanchhan",
+    "Userle mukhyataya http traffic lai reroute gardaichhan",
+    "User ko activity lai madhyamdekhi uchcha level ko bandwidth chahinchha"
+   ]
+  },
+  {
+   "id": "2832d20310",
+   "options": [
+    "Ek",
+    "Tin",
+    "Nau",
+    "Char"
+   ]
+  },
+  {
+   "id": "741fb032ed",
+   "options": [
+    "Winter months ma cross country ma daudne practice garne",
+    "Speed ma endurance vikas garne",
+    "Dui minute ma clock in garne",
+    "Endurance ma speed vikas garne"
+   ]
+  },
+  {
+   "id": "baec98ef25",
+   "options": [
+    "Badhdai gairaheko violence lai rokne guarantee ko announcement",
+    "Direction ko tatkal change",
+    "Khulla debate ko use",
+    "Naya kutnitik initiative ko sthapana"
+   ]
+  },
+  {
+   "id": "8367c91f06",
+   "options": [
+    "Anya people sanga collaboration garne",
+    "Kasaika interests lai priority dine",
+    "Kun kurale majority bhanda minority lai benefit puryauchha bhanne kuralai jod dine",
+    "Greed labhdayak huna sakchha bhanne kura pahichan garne"
+   ]
+  },
+  {
+   "id": "859ab20752",
+   "options": [
+    "Aafno place ko jastai standards ko expectation garera",
+    "Aparichit foods prayas garne desire rakhera",
+    "Aafno place ko jastai laws ko anupalana garera",
+    "Lodging bare pahile nai inquiry nagarne"
+   ]
+  },
+  {
+   "id": "38da8265d3",
+   "options": [
+    "Exhibitions le country ko history wa culture pradarshan garna sakchha",
+    "Botanical display kalatmak ra shaikshik exhibition ko sathma pradarshan garinchha",
+    "Events chha months samma rahana sakchhan",
+    "Countries bhag lina aawashyak chhaina"
+   ]
+  },
+  {
+   "id": "375f3adc39",
+   "options": [
+    "Olympic ma women fighters pani samavesh bhaeko",
+    "British competitors",
+    "Women ko views",
+    "Londonle Olympic aayojana gareko"
+   ]
+  },
+  {
+   "id": "b03aa9f7f0",
+   "options": [
+    "Monomorphic",
+    "Population",
+    "Species",
+    "Polymorphic"
+   ]
+  },
+  {
+   "id": "eedd8e9798",
+   "options": [
+    "Tonga",
+    "Niue",
+    "Hawaii ma bhaeka schools",
+    "Pago Pago"
+   ]
+  },
+  {
+   "id": "00026851e1",
+   "options": [
+    "Trip radda bhaera prabhavit bhaeko situation lai sametne insurance",
+    "Country ko rajnaitik situation sambandhi ati saral summaries",
+    "Prabhavit health condition lai sametne insurance",
+    "Country ko rajnaitik situation sambandhi vistrit information"
+   ]
+  },
+  {
+   "id": "41a0531d5c",
+   "options": [
+    "Marshal status discussion garnabata tadha rahana",
+    "Sanskritik differences le locals bata baliyo behaviour lai uksauna sakchha bhanne kurama sachet rahana",
+    "Chamkilo jewellery lagaunabata bachnuhos",
+    "Aawashyak hunda firmness prayog garnuhos"
+   ]
+  },
+  {
+   "id": "463a99ea28",
+   "options": [
+    "Horse ko speed badhekale",
+    "Tiniharulai badhi prabhavakari maniekale",
+    "Tiniharu thulo load samhalna sakne bhaekale",
+    "Tiniharulai tracks ma iron lagaiekale"
+   ]
+  },
+  {
+   "id": "dd42e49d4f",
+   "options": [
+    "Running Copenhagen (Running Copenhagen)",
+    "Go Running Tours (Go Running Tours)",
+    "Running Tours Prague (Running Tours Prague)",
+    "Running Tours Barcelona (Running Tours Barcelona)"
+   ]
+  },
+  {
+   "id": "654c74dfaf",
+   "options": [
+    "McMurdo station prayah banda hunchha",
+    "Compacted snow khatarnak hunchha",
+    "Vishesh tractors sakriya chhainan",
+    "Ross sagar marphat travel gardabhanda sajilo hunchha"
+   ]
+  },
+  {
+   "id": "70a94e56cd",
+   "options": [
+    "Sticky snow",
+    "People",
+    "Ghamailo",
+    "Atirikta snowfall"
+   ]
+  },
+  {
+   "id": "d6fa1432a0",
+   "options": [
+    "U-boats",
+    "Shooting range",
+    "Navigation",
+    "Radar"
+   ]
+  },
+  {
+   "id": "288030336d",
+   "options": [
+    "Traveller Jakar jandaichhan ra pahile nai ticket kharid garisakeka chhan",
+    "Traveller Bumthang jandaichhan ra 7 baje chhodnuparchha",
+    "Traveller Paro jandaichha ra 11 pachhi chhodnuparchha",
+    "Traveller east tarpha jandaichha ra 6:20 aghi station ma aaipugchha"
+   ]
+  },
+  {
+   "id": "ae3151e37f",
+   "options": [
+    "Sanyukta Rajya America",
+    "Chin",
+    "Australia",
+    "Hongkong"
+   ]
+  },
+  {
+   "id": "f175052c8e",
+   "options": [
+    "Naya friends banaune hope ma kohi abroad jane chhan",
+    "Standard sanitary ka lagi kasailai khojiraheko",
+    "Naya skills aawashyak bhaeko hope ma kohi",
+    "Room ra board ma ichchhuk huna sakne kohi"
+   ]
+  },
+  {
+   "id": "58fa228cac",
+   "options": [
+    "Schumacherle aafno agadiko wheel bigarepachhi",
+    "Fisichellale aafno car ko control gumaunubhayo",
+    "Schumacherle aafno race samapta garepachhi",
+    "Lead linuaghi"
+   ]
+  },
+  {
+   "id": "5589935e1c",
+   "options": [
+    "Computer game ko beginning ma dekhaune tutorial",
+    "SAT tutor",
+    "Swatantra study program",
+    "Sano league coach"
+   ]
+  },
+  {
+   "id": "c89bc8b64e",
+   "options": [
+    "Star Alliance",
+    "South Pacific",
+    "LATAM Oneworld",
+    "SkyTeam"
+   ]
+  },
+  {
+   "id": "0ec1b0c501",
+   "options": [
+    "Germany",
+    "Belayat",
+    "France",
+    "Poland"
+   ]
+  },
+  {
+   "id": "959fe39434",
+   "options": [
+    "Sister",
+    "Daughter",
+    "Mother",
+    "Aunt"
+   ]
+  },
+  {
+   "id": "35d27f37d2",
+   "options": [
+    "Side najik baklo crust chha",
+    "Highland muniko crust patalo chha",
+    "Side bhanda tadha kam maria huna sakchha",
+    "Uchcha mountain muni"
+   ]
+  },
+  {
+   "id": "fab84840cb",
+   "options": [
+    "Rift Valley ma",
+    "Fossil ma",
+    "Aanavik evidence ma",
+    "Ethiopia ma"
+   ]
+  },
+  {
+   "id": "fcb919d994",
+   "options": [
+    "Sakesamma dherai SANParks bhraman garne plan banairaheko traveller",
+    "Kruger National Park matra bhraman garne traveller",
+    "Park fee sanga sambandhit budget traveller",
+    "Kruger National Park ra kamtima euta arko park bhraman garne plan banairaheko traveller"
+   ]
+  },
+  {
+   "id": "c8f20061bf",
+   "options": [
+    "AOL ko headquarters raheko state ma yo case chalaieko thiyo",
+    "Vishwas dilaiyo",
+    "Spam email sambandhi law case ma prayog garieko thiyo",
+    "AOL charge garieko thiyo"
+   ]
+  },
+  {
+   "id": "f6245df1b4",
+   "options": [
+    "Samsung",
+    "Sony",
+    "ASUS",
+    "Lenovo"
+   ]
+  },
+  {
+   "id": "278e696eb1",
+   "options": [
+    "Nagarik ra sainya aircraft ko purano fleet",
+    "Naya aircraft purchases ka lagi budget permission ko kami",
+    "Naya aircraft purchases roknaka lagi banaieko sanctions",
+    "Aircraft ko kamjor tarikale marmat garieko fleet"
+   ]
+  },
+  {
+   "id": "3c0f9e1040",
+   "options": [
+    "Yo Hawaii bhanda sano chha",
+    "Yo ek archipelago ho",
+    "Mukhya cities Rarotonga ra Aitutaki hun",
+    "Island country le Hawaii jastai eutai time zone sajha garchha"
+   ]
+  },
+  {
+   "id": "52fd3e40bc",
+   "options": [
+    "Pardarshi ballot box",
+    "Candidates le pathaeko representative",
+    "Voting roll ma signature gardai",
+    "Candidate representatives dwara vote counting"
+   ]
+  },
+  {
+   "id": "de51188a42",
+   "options": [
+    "Vartaman policy ko criticism",
+    "Nishchit changes ko announcement le Iraq ma badhdai gairaheko violence ma jogina sakinchha",
+    "Iraq ka borders jogauna garieka recommendations",
+    "Sanyukta Rajya consensus ka lagi request"
+   ]
+  },
+  {
+   "id": "212c3bfaaf",
+   "options": [
+    "Samakalin decoration",
+    "Mausami breakfast ka offers ko range",
+    "High end bedding",
+    "Sthaniya source bhaeko food ra beverage"
+   ]
+  },
+  {
+   "id": "129b42166c",
+   "options": [
+    "July ma suru hune date bhaneko AfCFTA ma jadan garnaka lagi banaieko Nigeria ka conditions ko part thiyo",
+    "Yo thaunma rules ra concessions ko paryapta framework chha",
+    "Yo AU trade ra industry commissioner dwara thik garieko thiyo",
+    "Mul rules ra tariff sambandhi concessions ma agreement hunu bhaeko chha"
+   ]
+  },
+  {
+   "id": "33675251c3",
+   "options": [
+    "Aafno vehicle ka limitations ko ramro understanding",
+    "Seats ma sutna permission dine vehicle",
+    "Tent",
+    "Camp ma raheko niji property"
+   ]
+  },
+  {
+   "id": "9ac4b832d2",
+   "options": [
+    "Uchcha adhiktam aperture priority bhaema",
+    "Tapaile lens ka kam elements chahema",
+    "Tapaile andhyaro setting ma flash prayog garna nachahema",
+    "Tapaile thap focal complexity khojiraheko bhaema"
+   ]
+  },
+  {
+   "id": "edc425cf05",
+   "options": [
+    "Apollo-Soyuz mission",
+    "Space race",
+    "Bahya activity",
+    "Astronaut number 11"
+   ]
+  },
+  {
+   "id": "8cafa6785c",
+   "options": [
+    "Niyamit tourist",
+    "Seasoned traveller",
+    "Antarrashtriya student",
+    "Vyavasayik traveller"
+   ]
+  },
+  {
+   "id": "bf0f287c96",
+   "options": [
+    "Tyo Puerto Princesa ko route ma thiyo",
+    "Yo Palawan base ma chha",
+    "Yo mine countermeasure ship ho",
+    "Yo Sanyukta Rajya navy ko satau fleet niyukta garieko ho"
+   ]
+  },
+  {
+   "id": "79ada391eb",
+   "options": [
+    "Aafai gaera",
+    "Char janako group khojera",
+    "Arko ekjana person sanga gaera",
+    "Chha wa sobhanda dherai janako group khojera"
+   ]
+  },
+  {
+   "id": "d72c1969d4",
+   "options": [
+    "Cabin space",
+    "Visa ka requirements",
+    "Conditions",
+    "City ma bitaeko time ko amount"
+   ]
+  },
+  {
+   "id": "49924318f9",
+   "options": [
+    "Navigate garne",
+    "Travel garne",
+    "Shooting garne",
+    "Sanchalan garne"
+   ]
+  },
+  {
+   "id": "931694cc93",
+   "options": [
+    "Atirikta eye test aawashyak huna sakchha",
+    "Prescription nishchit frames ka lagi manya nahuna sakchhan",
+    "Tiniharu nakkali huna sakchhan",
+    "Insurance ma cost samavesh huna sakdaina"
+   ]
+  },
+  {
+   "id": "6c7f0635f3",
+   "options": [
+    "Jerusalem ko future",
+    "1967 ko war ka karan",
+    "Valley ma military presence",
+    "Borders ma dispute"
+   ]
+  },
+  {
+   "id": "1b4bf085be",
+   "options": [
+    "Unko practice thiyo",
+    "Unle pre-season meeting gareka thie",
+    "Unko Sunday match thiyo",
+    "Uni Bologna sanga training gariraheka thie"
+   ]
+  },
+  {
+   "id": "2d068613cd",
+   "options": [
+    "Warm-up lap ko time ma",
+    "Motorcycle bata ladepachhi",
+    "Hospital ma",
+    "On-track medical staff ka sath hunda"
+   ]
+  },
+  {
+   "id": "59e2c942bc",
+   "options": [
+    "Double R ekal R bhanda pharak tarikale pronunciation garinchha",
+    "Dherai words lekhieko tarikale uchcharan garinchha",
+    "C ra G letters bhaeka words kathin huna sakchhan",
+    "Dherai words ko pronunciation nimna vowel ko basis ma bhinna hunchha"
+   ]
+  },
+  {
+   "id": "301ac99d48",
+   "options": [
+    "Hindu tradition ma sampradayik division hunda Sikh religion utpanna bhaeko thiyo",
+    "Guru Sikh religion ko mul form ho",
+    "Religion founder, Guru Nanak pachhi naunjana guru utpanna bhae",
+    "Sikh religion ka kehi traditions Hindu religion ma aadharit chhan"
+   ]
+  },
+  {
+   "id": "5a120b1495",
+   "options": [
+    "Bail",
+    "Pakrau garne officer sanga meeting",
+    "Judge Glynn dwara jari garieka aupacharik charges",
+    "Hearing"
+   ]
+  },
+  {
+   "id": "a2c9d2380d",
+   "options": [
+    "Tiniharuko presence lai bewasta garna",
+    "Ekdamai bistarai pugna",
+    "Tiniharuko sambhavit danger level lai nyuntam garna",
+    "Tiniharulai tadhabatai observation garna"
+   ]
+  },
+  {
+   "id": "91f7044d0a",
+   "options": [
+    "Winter ko time ma",
+    "Peak season ko time ma",
+    "Bharatiya summer ko time ma",
+    "Spring ko time ma"
+   ]
+  },
+  {
+   "id": "b72a7d5036",
+   "options": [
+    "Uniharule nyayik services uplabdha garauchhan",
+    "Uniharu Pakistan ko President dwara chayan garieka thie",
+    "Uniharu Pakistan ko constitution palana garchhan",
+    "Uniharuko kehi areas ma pura control chha"
+   ]
+  },
+  {
+   "id": "cb8d0e4ee5",
+   "options": [
+    "Kharab weather conditions",
+    "Ice ko amount",
+    "Ice ko thickness",
+    "Pagliraheko ice"
+   ]
+  },
+  {
+   "id": "ef6e2c34c1",
+   "options": [
+    "Proton",
+    "pH",
+    "Kshariya",
+    "Electrons"
+   ]
+  },
+  {
+   "id": "fec51de6e7",
+   "options": [
+    "Student",
+    "Minneapolis Star-Tribune ka journalist",
+    "Aadiwasi chairman",
+    "Red Lake ma authority"
+   ]
+  },
+  {
+   "id": "924675519c",
+   "options": [
+    "Pahilo world war",
+    "Belgium revolution",
+    "Dosro world war",
+    "European Union ko establishment"
+   ]
+  },
+  {
+   "id": "1e1e9cc3f4",
+   "options": [
+    "Sana cats",
+    "Thula cats",
+    "Madhyam size ka cats",
+    "Deer"
+   ]
+  },
+  {
+   "id": "1926d74a5d",
+   "options": [
+    "Doctors",
+    "Women ko health workers",
+    "Men",
+    "Men ra women duwaile"
+   ]
+  },
+  {
+   "id": "3a6c31fa13",
+   "options": [
+    "Travellerle yasaghi bhraman gareko city ko work conference sammako trip",
+    "Ekdamai vishishta budget ma dui week lamo trip",
+    "Language barrier hune trip",
+    "Traveller ko pahilo videsh trip"
+   ]
+  },
+  {
+   "id": "cfec66b26d",
+   "options": [
+    "Tiniharuko corners",
+    "Stone ko use",
+    "Tiniharuko size",
+    "Tiniharuko construction"
+   ]
+  },
+  {
+   "id": "76b6fd6463",
+   "options": [
+    "Satellite ma aadharit technology",
+    "Satik technology",
+    "Ground-radar-aadharit technology",
+    "Carbon emission technology"
+   ]
+  },
+  {
+   "id": "274851960c",
+   "options": [
+    "AOL ko user ko number sambhavit rupma badhne chha",
+    "AOL IM market vikas garne ekal company banaine chha",
+    "AOL ko user number Yahoo ra Microsoft ko users dwara anukaran garine chha",
+    "AOL abadekhi Sanyukta Rajya ma prayog garine chhaina"
+   ]
+  },
+  {
+   "id": "5b5818f385",
+   "options": [
+    "6 x 6 cm negative",
+    "56 x 56 mm negative",
+    "35 mm negative",
+    "36 x 24 mm negative"
+   ]
+  },
+  {
+   "id": "ef6f8477e8",
+   "options": [
+    "70 runs",
+    "36 runs",
+    "100 runs",
+    "41 runs"
+   ]
+  },
+  {
+   "id": "0f137a9bc9",
+   "options": [
+    "20 miles south",
+    "40 miles south",
+    "40 miles north-northeast",
+    "65 miles north"
+   ]
+  },
+  {
+   "id": "ed7942c249",
+   "options": [
+    "250",
+    "10",
+    "1759",
+    "9000"
+   ]
+  },
+  {
+   "id": "678165cf67",
+   "options": [
+    "First aid",
+    "War zones",
+    "Desert ko survival",
+    "Pratikul environment"
+   ]
+  },
+  {
+   "id": "6e2cf389fb",
+   "options": [
+    "Plane weather ka karan vastavik rupma landing garna sakena",
+    "Plane ekdamai tadhako location ma crash bhaeko thiyo",
+    "Plane crash hunuaghi tin patak landing garne attempt garieko thiyo",
+    "Plane crash site ka lagi khojna weather le impact pareko thiyo"
+   ]
+  },
+  {
+   "id": "dba2b0f64a",
+   "options": [
+    "Plane le bomb ko threat prapta gareko thiyo",
+    "Plane Ürümqi ma landing gareko thiyo",
+    "Plane Afghanistan ma modieko thiyo",
+    "Plane Kandahar ma landing gareko thiyo"
+   ]
+  },
+  {
+   "id": "705bf51145",
+   "options": [
+    "AOL lai awanchhit distribution ko allegation lagaieko thiyo",
+    "Case ma dui agrani internet service providers sanlagna thie",
+    "2003 ma case chalaieko thiyo",
+    "AOL le case ko prosecution suru garyo"
+   ]
+  },
+  {
+   "id": "c423622f26",
+   "options": [
+    "Humans anya stars ma ghumisakeka chhan",
+    "Humans anya worlds anweshan garna saksham chhainan",
+    "Life anya planets ma awasthit chha",
+    "Stars bich trillion miles bhanda kam distance chha"
+   ]
+  },
+  {
+   "id": "faea720309",
+   "options": [
+    "Smartphone",
+    "Laptop",
+    "Tablet",
+    "Pager"
+   ]
+  },
+  {
+   "id": "874a45fcf9",
+   "options": [
+    "Uniharule thap market control hasil garna aawashyak parchha",
+    "Uniharule awaidh copy banaunabata rokna help garchhan",
+    "Uniharu money spinning ka lagi upayogi hunchhan",
+    "Tiniharu viralai piracy rokna help garchhan"
+   ]
+  },
+  {
+   "id": "998faaeffd",
+   "options": [
+    "Food supply",
+    "Khali space lukaune",
+    "Friends khojne",
+    "Flight ko speed"
+   ]
+  },
+  {
+   "id": "789bf8edc7",
+   "options": [
+    "Sabai words ko pronunciation",
+    "Numbering system",
+    "Schools ma sikaine manak Franseli",
+    "Kehi Franseli words ko spelling"
+   ]
+  },
+  {
+   "id": "826e85395b",
+   "options": [
+    "Musashi ko restoration",
+    "Samudri exploration",
+    "ROV nirman gardai",
+    "Seabed mapping ka barema sikdai"
+   ]
+  },
+  {
+   "id": "33f21351fc",
+   "options": [
+    "Vibhinna sedatives prayog gari post-traumatic stress disorder upachar garne",
+    "Scopolamine ka lagi harben seeds ko juice prayog garne",
+    "Arterial clamps le blood flow stem garne",
+    "Gangrene ka patients ka limb amputation procedure garne"
+   ]
+  },
+  {
+   "id": "d59e2248fb",
+   "options": [
+    "Uniharule meat ma access pradan gare",
+    "Uniharule land charaunama help gare",
+    "Uniharule companionship prastav gare",
+    "Uniharule milk ma access pradan gare"
+   ]
+  },
+  {
+   "id": "4eca61af7e",
+   "options": [
+    "Claimharu garnaka lagi antarrashtriya phone numberharu",
+    "Insurerko email address",
+    "Verificationka lagi antarrashtriya phone numberharu",
+    "Policy holderko email address"
+   ]
+  },
+  {
+   "id": "7c70db3f84",
+   "options": [
+    "Durgam gramin areaka roadko distance lamo chhan",
+    "Laneharu barabar chhan",
+    "Speedka limitharu kahilekahin palana garinchha",
+    "Cellphone service problem hunuhundaina"
+   ]
+  },
+  {
+   "id": "406a4c53ae",
+   "options": [
+    "Devonport",
+    "North Harbour District",
+    "Central Auckland",
+    "Long Bay"
+   ]
+  },
+  {
+   "id": "bceff6628a",
+   "options": [
+    "32 stateko representative",
+    "Gantantrawadi party nomination",
+    "Sabai stateka representativeharu",
+    "Votingko 46 percent"
+   ]
+  },
+  {
+   "id": "b07c110bc7",
+   "options": [
+    "Kamtima pani panch jana",
+    "Kohi pani hoina",
+    "Gas company official",
+    "Neighbour"
+   ]
+  },
+  {
+   "id": "cc7c1c6242",
+   "options": [
+    "Subtitleharu dekhiyos bhannaka lagi",
+    "Jaskaran image samagra screenma dekhinchha",
+    "Anya formatharuma samanya conversion garna permission dinaka lagi",
+    "Subtitleharulai tallo partko ekdam najik rakhnaka lagi"
+   ]
+  },
+  {
+   "id": "5bd18d18f8",
+   "options": [
+    "Cocktail bar",
+    "Onsite gourmet restaurant",
+    "Ramro wa pahichan yogya sathi guestharu",
+    "Adhunik upgradeharuma halaima punah repair gariyeka roomharu"
+   ]
+  },
+  {
+   "id": "30fd30d029",
+   "options": [
+    "HJR-3 ko tatkal review",
+    "Samalingi civil unionharulai futureko right",
+    "Bidhayakiya constitution session",
+    "Samalingi civil unionharuko ban"
+   ]
+  },
+  {
+   "id": "6ab8e344ec",
+   "options": [
+    "Video recordingle mahattwapurna progress gareko chha",
+    "Sahi interpretationle jhuto patta lagna sakchha",
+    "Speechko sathsathai faceko expressionlai pani byakhya garinchha",
+    "Yasle honesty assessment garnama help garna sakchha"
+   ]
+  },
+  {
+   "id": "14667b0e25",
+   "options": [
+    "Danubeko kinarma euta city",
+    "Erie canalko chheuma",
+    "Rhine valleyma",
+    "Kunai pani aantarik waterwayko najik"
+   ]
+  },
+  {
+   "id": "256e0d052d",
+   "options": [
+    "Naya prime minister niyukti garne",
+    "Order purwawasthama lyauna tankharu use garne",
+    "Wage cut briddhi garne",
+    "Kehi aarthik demandharu swikar garne"
+   ]
+  },
+  {
+   "id": "7fee11aa51",
+   "options": [
+    "Tankbhitra thermal expansion thiyo",
+    "System testpachhi power asaphal bhaeko thiyo",
+    "Tank purna capacityma thiyo",
+    "Secondary control areale paryapta barrel rokna sakdaina"
+   ]
+  },
+  {
+   "id": "feae7eb581",
+   "options": [
+    "Africa bahirka placeharuka lagi atirikta visako cost",
+    "Africama departure taxko cost",
+    "Africa visako cost",
+    "Africa bahirka locationharuka lagi land transportko cost"
+   ]
+  },
+  {
+   "id": "f18fdbc588",
+   "options": [
+    "Utkrishta supporting actress",
+    "Utkrishta director",
+    "Utkrishta actress",
+    "Utkrishta film-editor"
+   ]
+  },
+  {
+   "id": "f59b6bd30e",
+   "options": [
+    "Opening ceremony",
+    "Taizicheng ski areaka event",
+    "Closing ceremony",
+    "Indoor ice event"
+   ]
+  },
+  {
+   "id": "7e04c27d6e",
+   "options": [
+    "Carharu ferbadal garna ichchhuk touristharu",
+    "Tinjanako group",
+    "Eksath travel gariraheka dui friendharu",
+    "Panchjanako group"
+   ]
+  },
+  {
+   "id": "e58610907e",
+   "options": [
+    "Sunna",
+    "Herna",
+    "Hidna",
+    "Conversation garna"
+   ]
+  },
+  {
+   "id": "a0e3a58cbc",
+   "options": [
+    "Uttari shore",
+    "Kowloon waterfront",
+    "Downtown Hong Kong",
+    "Victoria Harbour"
+   ]
+  },
+  {
+   "id": "ffffdd1d83",
+   "options": [
+    "West",
+    "South",
+    "East",
+    "Northwest"
+   ]
+  },
+  {
+   "id": "39ce9e3e08",
+   "options": [
+    "Moto, sano sole",
+    "Leather",
+    "Heel",
+    "Farakilo sole"
+   ]
+  },
+  {
+   "id": "c7dddbee50",
+   "options": [
+    "Hariyali city",
+    "Hiking",
+    "Adventure sportharu",
+    "Artharu performance"
+   ]
+  },
+  {
+   "id": "303a0aadbd",
+   "options": [
+    "Geothermal hangile pit tatauna firebata tateka stoneharu use gardachha",
+    "Tata stoneharu use garne hangi Wellingtonma uplabdha chha",
+    "Roast dinnerharu prayah hangi use garera pakainchha",
+    "Geothermal hangi Rotoruama fela parna sakinchha"
+   ]
+  },
+  {
+   "id": "cc53cd8b8d",
+   "options": [
+    "Milky Way ra moon",
+    "Earth ra Dhanu galaxy",
+    "Earth ra moon",
+    "Dhanu galaxy ra Milky Way"
+   ]
+  },
+  {
+   "id": "5955d1cc26",
+   "options": [
+    "Shighra travel documentharu",
+    "Hotelka dealharu",
+    "Sabai samaweshi packageharu",
+    "Reservation hold garne"
+   ]
+  },
+  {
+   "id": "4e4460bb24",
+   "options": [
+    "Data connectionsambandhi tension linu pardaina",
+    "Paisa bachat garna",
+    "Itemharu rentma linabata rokna",
+    "Naya mapharu kinnupardaina"
+   ]
+  },
+  {
+   "id": "153a1f6329",
+   "options": [
+    "Gambhir acting",
+    "Site waripari katai marking chhodna",
+    "Hanso-majak garna",
+    "Structure bigrane"
+   ]
+  },
+  {
+   "id": "8dab3a47fe",
+   "options": [
+    "Chori bhaeka car caseharuma thap resourceharu badna",
+    "Agencyko success rate badhauna",
+    "Samadhan garna sajilo hune crimema focus garne",
+    "Pornography caseharuma agentharu samarpit garne"
+   ]
+  },
+  {
+   "id": "c0ddbad85c",
+   "options": [
+    "Aantarik army",
+    "Accident",
+    "Soviet army",
+    "Bicharadhin investigation"
+   ]
+  },
+  {
+   "id": "0121f68e4b",
+   "options": [
+    "Uttari Kivuko battleharu manoranjak chhan",
+    "Yo wahaniya mountain gorilla trekkingka lagi ramro place ho",
+    "Motorcycle taxiharu waripari ghumnaka lagi ramro way hun",
+    "Nyiragongo volcanoko base cityma awasthit chha"
+   ]
+  },
+  {
+   "id": "91fd06c69c",
+   "options": [
+    "Portugali",
+    "Spani traderharu",
+    "Marinid",
+    "Moroccoko sultan"
+   ]
+  },
+  {
+   "id": "2edcec8b05",
+   "options": [
+    "School work garna",
+    "Game khelna",
+    "Cartoonharu herna",
+    "Aafulai manparne thingharu garna"
+   ]
+  },
+  {
+   "id": "8cae941b84",
+   "options": [
+    "Tiniharule funeral travelko costlai sametchhan",
+    "Tiniharulai sidhai airlineko websitema book garinuparchha",
+    "Tiniharule antim-minuteko travelko costlai sametchhan",
+    "Tiniharu phonemarfat airlinema pratyaksha rupma book garinuparchha"
+   ]
+  },
+  {
+   "id": "088ee8d76f",
+   "options": [
+    "Petros Mantouvalos",
+    "Sakis Kechagioglou",
+    "George Nikolakopoulos",
+    "Makis Triantafylopoulos"
+   ]
+  },
+  {
+   "id": "a7362cbcb9",
+   "options": [
+    "Crust",
+    "Plasma",
+    "Photosphere",
+    "Center"
+   ]
+  },
+  {
+   "id": "da4b99eb3f",
+   "options": [
+    "Jardin de la Union",
+    "Kissko galli",
+    "Templo de San Diego",
+    "Callejon del Beso"
+   ]
+  },
+  {
+   "id": "82c9402c0e",
+   "options": [
+    "Secondary control area capacitybhanda badhi bhariyeko",
+    "Fire command systemko niyamit testing",
+    "Thermal expansion",
+    "Fort Greelyko pump stationko eutama fire"
+   ]
+  },
+  {
+   "id": "02a3952580",
+   "options": [
+    "Skateko bladeko talko sano curve",
+    "Skateko bladeko sathma dohoro edgeharu",
+    "Skaterko samagra skill level",
+    "Iceko quality"
+   ]
+  },
+  {
+   "id": "049a30e636",
+   "options": [
+    "Farak alliancema farak airline",
+    "Eutai alliance antargat tapaiko prayah travel garne airline",
+    "Farak alliancema tapaiko prayah travel garne airline",
+    "Eutai alliancebhitra farak airline"
+   ]
+  },
+  {
+   "id": "eaf847013a",
+   "options": [
+    "Boldai garda tadhaibata jhalak herne",
+    "Forehead khumchaune",
+    "Chhittai eyes jhimkaune",
+    "Thumbs up dine"
+   ]
+  },
+  {
+   "id": "58c02e6ecc",
+   "options": [
+    "Storm shaktishali bhaera thulo hurricanema parinat hune prediction gariyeko chha",
+    "Scientistharu stormko nirantar windka barema anischit chhan",
+    "Storm landfallbhanda tadha chha",
+    "Storm Miamibhanda ekdamai tadha awasthit chha"
+   ]
+  },
+  {
+   "id": "55bcc14f76",
+   "options": [
+    "Uniharule bishesh countryharuma matra access garna sakchhan",
+    "Toll-free numberharumarfat",
+    "Corner storema",
+    "Pay phone use garera ra atirikta fee tirera"
+   ]
+  },
+  {
+   "id": "5e73be441f",
+   "options": [
+    "Verification",
+    "Sashakta environment sirjana garne",
+    "Organizationbhitra aawashyak changeharu",
+    "Swatantra research"
+   ]
+  },
+  {
+   "id": "592aa0dd94",
+   "options": [
+    "Plan banaune",
+    "Voice recognition",
+    "Schedule banaune",
+    "Task automation"
+   ]
+  },
+  {
+   "id": "8f961ac6a0",
+   "options": [
+    "Yasko revenue ekikaran garnuhos",
+    "Naya regionharuma bistar garnuhos",
+    "Yasko profile badhaunuhos",
+    "Yasko shareholderharulai santushta banaunuhos"
+   ]
+  },
+  {
+   "id": "c423405ecd",
+   "options": [
+    "9 kilometer",
+    "11 kilometer",
+    "70 kilometer",
+    "77 kilometer"
+   ]
+  },
+  {
+   "id": "9cdf1897aa",
+   "options": [
+    "Landko khula expanse",
+    "Jangali plateauharu",
+    "Thado fjords",
+    "Moorlands"
+   ]
+  },
+  {
+   "id": "df9574371f",
+   "options": [
+    "Governor",
+    "Children",
+    "Texas officialharu",
+    "Sthaniya citizen"
+   ]
+  },
+  {
+   "id": "e69c02011e",
+   "options": [
+    "Medecins Sans Frontieres",
+    "Angola",
+    "Mangola",
+    "Bishwa Swasthya Sangathan"
+   ]
+  },
+  {
+   "id": "fbdbe0f026",
+   "options": [
+    "Tiniharu rati ramro hunting garna sakchhan",
+    "Tiniharu chupchap hindchhan",
+    "Tiniharuko sunghne ability kamjor hunchha",
+    "Tiniharu sana animalharu shikar garna ruchaunchhan"
+   ]
+  },
+  {
+   "id": "b669201d06",
+   "options": [
+    "Germany",
+    "Poland",
+    "Scotland",
+    "Lithuania"
+   ]
+  },
+  {
+   "id": "eae1c6395b",
+   "options": [
+    "Arteryharu",
+    "Capillaryharu",
+    "Organharu",
+    "Veinharu"
+   ]
+  },
+  {
+   "id": "513b00e95a",
+   "options": [
+    "Eskimos tribes",
+    "Norwegianharu",
+    "Erik the Red",
+    "Swedes"
+   ]
+  },
+  {
+   "id": "c765b02dda",
+   "options": [
+    "Novemberdekhi March",
+    "Tourist seasonko period",
+    "Waterko volume uchcha hunda",
+    "Monsoonko bahira"
+   ]
+  },
+  {
+   "id": "3b772e8108",
+   "options": [
+    "Tsunamiko threat thiena",
+    "Residentharu bichko panicbata bachna",
+    "Sthaniya businessma impactbata bachna",
+    "Yasle earthquakeka lagi magnitudeko requirement pura gardaina"
+   ]
+  },
+  {
+   "id": "b981a06191",
+   "options": [
+    "Duwai teamlai saman levelma karyasampadan garna apekshya garinchha",
+    "Duwai teamko dainik schedulema farak levelka autonomy chhan",
+    "Duwai teamle adrishya management teamlai report garchhan",
+    "Duwai teamle eutai time zonema work garchhan"
+   ]
+  },
+  {
+   "id": "802b873cc3",
+   "options": [
+    "Sana children lyaune",
+    "Sitema chadhne",
+    "Rati dhilosamma music bajaune",
+    "Chhittai uthne"
+   ]
+  },
+  {
+   "id": "2d793b2364",
+   "options": [
+    "Society",
+    "Sano culture",
+    "City-state",
+    "Civilization culture"
+   ]
+  },
+  {
+   "id": "c191072fa3",
+   "options": [
+    "Transportko speed",
+    "Road planning",
+    "Roadka workharu",
+    "Trafficko flow"
+   ]
+  },
+  {
+   "id": "5a23a7e6ea",
+   "options": [
+    "City planedwara pahunch yogya chha",
+    "Yo garibbhanda badhi bideshi chha",
+    "Yo warparka cityharubhanda kam Afriki flair chha",
+    "Cityle aba touristharulai aakarshit gardaina"
+   ]
+  },
+  {
+   "id": "0c5bbd9a2c",
+   "options": [
+    "Black Sea ra Caspian Sea",
+    "Lake Onega ra River Volga",
+    "Arctic Ocean ra Baltic Sea",
+    "Southern Ocean ra Red Sea"
+   ]
+  },
+  {
+   "id": "1ba778a950",
+   "options": [
+    "Donald Trump",
+    "Tayyip Erdoğan",
+    "ISIS fighterharu",
+    "Press secretary"
+   ]
+  },
+  {
+   "id": "2292254d35",
+   "options": [
+    "Trasit local",
+    "Tsunamiko threat",
+    "Jari gariyeko warning",
+    "Magnitude scalema 6.5"
+   ]
+  },
+  {
+   "id": "d425bccce4",
+   "options": [
+    "Attackka kramma unle vehicle use gareka thie",
+    "Unle explosive material bisphot garaeko batae",
+    "Officialharule unko ethnicitylai chinchhan",
+    "Uni sakushal thie"
+   ]
+  },
+  {
+   "id": "3154537a7b",
+   "options": [
+    "Novemberko enddekhi May mahinako middlesamma sabai placema",
+    "Templeharuma",
+    "Templeharuma hune festivalharuma",
+    "Keralako roadma"
+   ]
+  },
+  {
+   "id": "d76b5748f9",
+   "options": [
+    "Nawajat babyka sath travel gariraheka couple",
+    "Eksath travel gariraheka 22 yearka tin jana",
+    "Uniharuko 70 ma couple",
+    "Aafna childrensanga travel gariraheka dui family"
+   ]
+  },
+  {
+   "id": "6ad90eeada",
+   "options": [
+    "Web design practice garne",
+    "Ek sammanit travel blog ko lagi dherai article lekhne",
+    "Tapaiko aafnai website banaune",
+    "Aafno editing skill san"
+   ]
+  },
+  {
+   "id": "20b6b440cf",
+   "options": [
+    "Lamb",
+    "Huhne",
+    "Davey",
+    "Starmer"
+   ]
+  },
+  {
+   "id": "9bcb1d4dc3",
+   "options": [
+    "Trainbata jharepachhi",
+    "Tapai sutiraheko bela",
+    "Inspection garindaina",
+    "Chaliraheko trainma"
+   ]
+  },
+  {
+   "id": "379f4445b0",
+   "options": [
+    "Segregation",
+    "Recombination",
+    "Mutation",
+    "Byakta gareko"
+   ]
+  },
+  {
+   "id": "8bda977db8",
+   "options": [
+    "Animalko plumage color",
+    "Feather flightma use hundaina bhanne understanding",
+    "Feather evolutionma insight",
+    "Dheraijaso dinosaurharuko feather chhan bhanne confirmation"
+   ]
+  },
+  {
+   "id": "079dc6a894",
+   "options": [
+    "Image samagra screenma nadekhine",
+    "Subtitle aanshik rupma dekhine",
+    "Image samagra screenma dekhine",
+    "Borderharu katine"
+   ]
+  },
+  {
+   "id": "070efaf9f5",
+   "options": [
+    "Tapailai film garna ke permission diieko chha bhani agrim rupma check garne",
+    "Atirikta license prapta garne",
+    "Permission feri khojne",
+    "Drone dhyanyogya nahune crowd hune areaharuma matra film banaune"
+   ]
+  },
+  {
+   "id": "7223e35695",
+   "options": [
+    "Crop diversification",
+    "Bikasshil countryharuma technology lyaune",
+    "Flood pratirodhi househaru",
+    "Global warmingka effectharu kam garne"
+   ]
+  },
+  {
+   "id": "621b3da811",
+   "options": [
+    "Mainland",
+    "New Zealand",
+    "Chatham Islands",
+    "Polynesia"
+   ]
+  },
+  {
+   "id": "751ed38c4f",
+   "options": [
+    "Touristharu",
+    "Elderly",
+    "Photographerharu",
+    "Children"
+   ]
+  },
+  {
+   "id": "7e55caf197",
+   "options": [
+    "Uhanko presidencyko candidacy",
+    "Uhanko Senatema candidacy dine ichchha",
+    "Uhanko Buenos Aires province delegationka lagi campaign",
+    "Uhanko bartaman senatorka rupma tala jharnaka lagi plan"
+   ]
+  },
+  {
+   "id": "3464d65822",
+   "options": [
+    "Bibhinna yoga poseharumarfat",
+    "Godharuko darshan garera",
+    "Mantraharuko chant garera",
+    "Breathingsambandhi exerciseharu practice garne"
+   ]
+  },
+  {
+   "id": "8a5ae9232a",
+   "options": [
+    "Diskko copy banauna",
+    "Market control",
+    "Piracy prevention",
+    "Awaidh copy"
+   ]
+  },
+  {
+   "id": "8ed3b58601",
+   "options": [
+    "Kathor terrain",
+    "Control garna nasakine fire",
+    "Pahadi terrain",
+    "Kharab weather"
+   ]
+  },
+  {
+   "id": "d8ba8168ea",
+   "options": [
+    "Tayari food",
+    "Microwave oven",
+    "On-site restaurantharu",
+    "Wahaniya priceharu"
+   ]
+  },
+  {
+   "id": "e72cd12848",
+   "options": [
+    "Ekal baigyanik method",
+    "Observationharu garna",
+    "Sambhavit hypothesisharu hatauna",
+    "Experimentharu garna"
+   ]
+  },
+  {
+   "id": "ee140356a7",
+   "options": [
+    "Railway",
+    "Plane",
+    "Boat",
+    "Car"
+   ]
+  },
+  {
+   "id": "1f27d4f63f",
+   "options": [
+    "Brooks",
+    "Simon",
+    "Ullman",
+    "Greening"
+   ]
+  },
+  {
+   "id": "e736520014",
+   "options": [
+    "Bishesh countryharuma",
+    "Train stationharuma",
+    "Corner shopharuma",
+    "Pay phoneharuma"
+   ]
+  },
+  {
+   "id": "ef3b3f51c0",
+   "options": [
+    "1977",
+    "1974",
+    "1930",
+    "1970"
+   ]
+  },
+  {
+   "id": "c321cd58fe",
+   "options": [
+    "John Dunlap",
+    "George Washington",
+    "John Nixon",
+    "Charles Thomson"
+   ]
+  },
+  {
+   "id": "fdc0f8b9f5",
+   "options": [
+    "Guestharu pilgrimageka lagi Makkama thie",
+    "Kehi guestharu sthaniya citizen thienan",
+    "Hajko evema guestharu tyaha thie",
+    "Adhikansha guestharu pavitra cityka thie"
+   ]
+  },
+  {
+   "id": "73162a9c39",
+   "options": [
+    "Uhanko headma injury lageko chha",
+    "Uhanle house bhitraka kasailai pani injury puryaena",
+    "Uhanlai Cambridgeko euta hospitalbata Great Yarmouthko euta hospitalma sariyeko thiyo",
+    "Emergency serviceharule uhanlai aafno carbata niskana help garyo"
+   ]
+  },
+  {
+   "id": "ab7298f194",
+   "options": [
+    "Khuttale",
+    "Weaponbina",
+    "Horseko pachhadi basera",
+    "Kam troopharu liera"
+   ]
+  },
+  {
+   "id": "6aaa83d2ed",
+   "options": [
+    "Internet routed callharu",
+    "Global phone number",
+    "Satellite",
+    "PSTN phoneharu"
+   ]
+  },
+  {
+   "id": "2f32f0da73",
+   "options": [
+    "Sakesamma chhito",
+    "Queen Elizabeth II ko reignpachhi",
+    "Kahilyai pani hoina",
+    "Sanghiya electionpachhi"
+   ]
+  },
+  {
+   "id": "4df32424a4",
+   "options": [
+    "Sambhavit rupma halaima tiniharulai sirjana garne eventharu",
+    "Tiniharuko presenceko meaning moon bhaugolik activityko kami chhaina",
+    "Tiniharu moonko contractionko result huna sakchhan",
+    "Tiniharu moonko surfacema dherai fela parenan"
+   ]
+  },
+  {
+   "id": "bbc06ff15e",
+   "options": [
+    "Naya speciesharu kaha banaiyeka thie",
+    "Kramik bikas processko duration",
+    "Naya speciesharuko name",
+    "Breedingma samlagna bhaeka birdharu"
+   ]
+  },
+  {
+   "id": "d79ef9706a",
+   "options": [
+    "Cellphonema",
+    "Internetma",
+    "Theatreharuma",
+    "Televisionma"
+   ]
+  },
+  {
+   "id": "83a9a79e77",
+   "options": [
+    "School sakinuaghi armyma niyukti",
+    "Archaeologyko study",
+    "Degree garne",
+    "Trinity Collegema bhag line"
+   ]
+  },
+  {
+   "id": "96e127d5d6",
+   "options": [
+    "Tiniharu duwaima thula hotelharu chhan",
+    "Tiniharu duwaima statehood chhaina",
+    "Tiniharu duwaile eutai time zone sajha garchhan",
+    "Tiniharu duwaima kunai cityharu chhainan"
+   ]
+  },
+  {
+   "id": "04cdad4900",
+   "options": [
+    "Legislation",
+    "Aadhikarik communication",
+    "Dharmik ceremonyharu",
+    "Pratyek dinko conversation"
+   ]
+  },
+  {
+   "id": "f741a1ed33",
+   "options": [
+    "Estonia",
+    "Lithuania",
+    "Scotland",
+    "Latvia"
+   ]
+  },
+  {
+   "id": "45380030ad",
+   "options": [
+    "Uchit nutrition practice garne",
+    "Lagatar uchcha levelma performance garne",
+    "Prabhavkari rupma hydrate garne",
+    "Swastha energy balance kayam garne"
+   ]
+  },
+  {
+   "id": "1739469fcc",
+   "options": [
+    "Byawasayik flightharuka lagi",
+    "Fire deviceharuka lagi",
+    "Sthaniya mediaka lagi",
+    "Squadron leaderharuka lagi"
+   ]
+  },
+  {
+   "id": "da430f9373",
+   "options": [
+    "Meteors kahile Earth sanga thokinchhan",
+    "Protein kasari banainchha",
+    "Jaivik matter ke ho",
+    "Earth kasari banyo"
+   ]
+  },
+  {
+   "id": "b08e86f26c",
+   "options": [
+    "Festivals",
+    "Bhitri sanctuaries",
+    "Ceremonies",
+    "Ziggurats"
+   ]
+  },
+  {
+   "id": "1d5dd9f605",
+   "options": [
+    "Tombs",
+    "Temples",
+    "Sampurna saat wonders",
+    "The Great Pyramid"
+   ]
+  },
+  {
+   "id": "9e404a5730",
+   "options": [
+    "Egyptma ships bata chhutkara paune",
+    "Atirikta ships banaune",
+    "Army launch pad sthapana garne",
+    "British bases nasta garne"
+   ]
+  },
+  {
+   "id": "518f414237",
+   "options": [
+    "Bidhayakiya session ko awadhima",
+    "2011 ma",
+    "Monday",
+    "2015 ma"
+   ]
+  },
+  {
+   "id": "84cb74e2c3",
+   "options": [
+    "Light fixture sahi rupma banda nagariekale",
+    "Socketma aanshik rupma matra bulbko metal ko base hune bhaekale",
+    "Bulb bhitrako filament jaliraheko hunale",
+    "Socketma electricity flow sust hune bhaekale"
+   ]
+  },
+  {
+   "id": "3286af7621",
+   "options": [
+    "Water ko shortage",
+    "Mirages",
+    "Hypothermia",
+    "Sun le polne"
+   ]
+  },
+  {
+   "id": "7a6ff845cd",
+   "options": [
+    "Chiso night ma nyano clothes ko abhav",
+    "Water bhaeko illusion dine mirage hernu",
+    "Mirage pachhyauda energy kher jane",
+    "Mirage pachhyauda water kher jane"
+   ]
+  },
+  {
+   "id": "2c92aa8bc8",
+   "options": [
+    "Danger ko level kam bhaeko chha",
+    "Abadekhi kunai danger chhaina",
+    "Attack apeksha garieko chha",
+    "News le attack gambhir hune chha bhani pusti gareko chha"
+   ]
+  },
+  {
+   "id": "9da0ca31cc",
+   "options": [
+    "Turkey",
+    "Honey badger",
+    "Cassowary",
+    "Capercaillie"
+   ]
+  },
+  {
+   "id": "e79c51605c",
+   "options": [
+    "Art ra media ka bibhinna forms ma ek barambar presence",
+    "Shirsha-nishan conference facilities",
+    "Aarthik diversity",
+    "Up-and-coming Asian food scene"
+   ]
+  },
+  {
+   "id": "7e4397a6e2",
+   "options": [
+    "Bhari elements banaune",
+    "Fusion reactors nirman garne",
+    "Light ra heat dine",
+    "Hydrogen atoms banaune"
+   ]
+  },
+  {
+   "id": "21feca71eb",
+   "options": [
+    "Larry Nassar ko abuse ma pratibimbit garne",
+    "Verification khojne",
+    "Niji investigation khojne",
+    "Players ka lagi surakshit environment pravardhan garne"
+   ]
+  },
+  {
+   "id": "8057716a9f",
+   "options": [
+    "Aafnai door ko bell aparyapta bhaeko mahasus garepachhi",
+    "Shark Tank ma appearance huna nasakepachhi",
+    "Funding surakshit garepachhi",
+    "QVC ma safaltapurvak appearance bhaepachhi"
+   ]
+  },
+  {
+   "id": "cf113d2a30",
+   "options": [
+    "Iranbata Armenia jane route ma bhaeko plane crash",
+    "Police ko helicopter crash",
+    "Iranbata Iran jane route ma bhaeko plane crash",
+    "Mashadma bhaeko plane crash"
+   ]
+  },
+  {
+   "id": "e61d85b194",
+   "options": [
+    "German occupation",
+    "European union ma samel hune",
+    "Belgium revolution",
+    "Swatantra nation banne"
+   ]
+  },
+  {
+   "id": "07dfa0022b",
+   "options": [
+    "Arko direction ma target garera current bata bahira niskane try garne, tyaspachhi samanya rupma shore ma paudi khelne",
+    "Current biruddha chhito paudi khelne",
+    "Viparit direction ma paudi khelne",
+    "Surface muni tairne"
+   ]
+  },
+  {
+   "id": "81078ce619",
+   "options": [
+    "Meat",
+    "Bread",
+    "Grain",
+    "Vegetables"
+   ]
+  },
+  {
+   "id": "45026bcbda",
+   "options": [
+    "Bisheshgari kharab sanskritik conflict experience garne travellers",
+    "Abroad ma basda chadai nai adjustment hune travellers",
+    "Ajhai pani honeymoon phase ma bhaeka travellers",
+    "Kam patience bhaeka travellers"
+   ]
+  },
+  {
+   "id": "c533fdc05b",
+   "options": [
+    "Pahila aaunuhos, permit system pahila paunuhos",
+    "Permits January 1 ma matra upalabdha chhan",
+    "Permits walk-in requests marfat matra prapta garna sakinchha",
+    "Permits ko simit number"
+   ]
+  },
+  {
+   "id": "484431e59a",
+   "options": [
+    "Antim injury ko count",
+    "Kun building najikai bomb blast bhaeko thiyo",
+    "Thap bomb blast hunthyo bhane",
+    "Aadhikarik death ko number"
+   ]
+  },
+  {
+   "id": "0263bc19aa",
+   "options": [
+    "Paanch",
+    "Chha",
+    "Saat",
+    "Aath"
+   ]
+  },
+  {
+   "id": "02d5f57f68",
+   "options": [
+    "Samyukta Rajya Amerikama internet ko vyapak development",
+    "IM market ko use",
+    "Yasko aafnai speed ma market bikas garna AOL ko freedom",
+    "Yahoo ra Microsoft ko partnership"
+   ]
+  },
+  {
+   "id": "b36c1017ed",
+   "options": [
+    "Society ma technology ka effects samajik rupma nishchit garieka chhan",
+    "Technology ko development culture dwara prabhavit hudaina",
+    "Technology le society ma antarnihit impact parchha",
+    "Prabidhik development rajnitik influence ma aadharit hudaina"
+   ]
+  },
+  {
+   "id": "ac2df5d005",
+   "options": [
+    "Sajilo trails ma day ko paidal trip ka lagi sano preparation aawashyak chha",
+    "Distances bhinna hunchhan, tara ek day ko period ma cover garnaka lagi ho",
+    "Madhyam level ko fitness bhaeka people samanyataya yo activity ko aananda lina sakshyam hunchhan",
+    "Day ko paidal trip kids bhaeka families ko lagi upayukta bahiri activity hoina"
+   ]
+  },
+  {
+   "id": "24ff273ffe",
+   "options": [
+    "Byaktigat recall",
+    "Knowledge prapta garne",
+    "Text recall",
+    "Information ko distribution"
+   ]
+  },
+  {
+   "id": "2789873ca1",
+   "options": [
+    "Sandbars",
+    "Humpback chubs",
+    "Wildlife ko habitat",
+    "Sediment phailiyo"
+   ]
+  },
+  {
+   "id": "1177c111dd",
+   "options": [
+    "Assunpink Creek",
+    "Trenton",
+    "Bordentown",
+    "Princeton"
+   ]
+  },
+  {
+   "id": "302c27c8bf",
+   "options": [
+    "Unnat athletic ability",
+    "Scuba diving ka sath purva experience",
+    "Canyoneering ko certification",
+    "Paudi khelne ability"
+   ]
+  },
+  {
+   "id": "674f3f004d",
+   "options": [
+    "Sarvajanik support ko kami",
+    "Dherai bibadaspad",
+    "Dherai khatarnak",
+    "Dherai kharchilo"
+   ]
+  },
+  {
+   "id": "df6ba0df72",
+   "options": [
+    "Food",
+    "Oxygen",
+    "Water",
+    "Carbon dioxide"
+   ]
+  },
+  {
+   "id": "b1e5052c0d",
+   "options": [
+    "Purva war ka aadharma borders",
+    "Jordan Valley ma chaliraheko sainya presence",
+    "Jerusalem ko future ka sambandhama answers",
+    "Jordan Valley ma paanch year ko sainya presence"
+   ]
+  },
+  {
+   "id": "ceb128fd96",
+   "options": [
+    "Bank nationalization bhaepachhi",
+    "Asset management company bata bank chhuttida",
+    "Virgin group le bank kharid garisakepachhi",
+    "Mortgage crisis ko awadhima"
+   ]
+  },
+  {
+   "id": "f3cee32887",
+   "options": [
+    "Tiniharu chori bhaeka huna sakchhan",
+    "Tapai anjanma drug carrier banna saknuhunchha",
+    "Tiniharu aru kasailai dekhera bhramit huna sakchhan",
+    "Officials le tiniharulai sambhavit bomb sambandhi risk ko rupma herna sakchhan"
+   ]
+  },
+  {
+   "id": "3dbc2a78bb",
+   "options": [
+    "Short black",
+    "Number one",
+    "New Zealand ko Sauvignon Blanc",
+    "Flat white"
+   ]
+  },
+  {
+   "id": "5943cdc94b",
+   "options": [
+    "Dustin Runnels",
+    "Xinhua",
+    "Luna ko manager",
+    "Tommy Dreamer"
+   ]
+  },
+  {
+   "id": "abc1e19266",
+   "options": [
+    "Aadhunik format ma",
+    "University level ma",
+    "Olympic level ma",
+    "Dual format ma"
+   ]
+  },
+  {
+   "id": "c62b9254c5",
+   "options": [
+    "Aparyapta funding",
+    "Emmy awards ko abhav",
+    "John Grant ko idea",
+    "Mister Rogers neighbour ko success"
+   ]
+  },
+  {
+   "id": "e101ad1c46",
+   "options": [
+    "Barbules",
+    "Rachis",
+    "Vayaska plumage",
+    "Tala patti dhamilo color bhaeko"
+   ]
+  },
+  {
+   "id": "4c8b2d17cc",
+   "options": [
+    "Japan",
+    "Nepal",
+    "Bharat",
+    "Tibbat"
+   ]
+  },
+  {
+   "id": "e42ec40e5e",
+   "options": [
+    "Cherry flowers",
+    "Japani kulin class",
+    "Plum ka flowers",
+    "Imperial court"
+   ]
+  },
+  {
+   "id": "05b1b4aa16",
+   "options": [
+    "Ephesians",
+    "Alexander the Great",
+    "Strabo",
+    "Artemis"
+   ]
+  },
+  {
+   "id": "bf3e17a930",
+   "options": [
+    "England",
+    "Germany",
+    "Portugal",
+    "Spain"
+   ]
+  },
+  {
+   "id": "fe53e7a89e",
+   "options": [
+    "Sthaniya hosts bhaeka accommodations",
+    "Sasta flights",
+    "Sthaniya guide le pradan gareka towers",
+    "Eutai destination bhaeka bhraman garne anya travellers sangako connection"
+   ]
+  },
+  {
+   "id": "fc9c130ca5",
+   "options": [
+    "Air conditioning units ko use nagarne",
+    "Bhitra basne",
+    "Seto smoke ko inhalation bata bachne",
+    "Tap ko water piunbata bachnuhos"
+   ]
+  },
+  {
+   "id": "b14efaecdf",
+   "options": [
+    "Haiti",
+    "Speni",
+    "Angreji",
+    "Arawakan"
+   ]
+  },
+  {
+   "id": "8b8f253aa8",
+   "options": [
+    "Telescope",
+    "Satellite",
+    "Lights",
+    "Rockets"
+   ]
+  },
+  {
+   "id": "732c01b105",
+   "options": [
+    "Finland",
+    "Netherlands",
+    "Australia",
+    "Mexico"
+   ]
+  },
+  {
+   "id": "6c8c50d105",
+   "options": [
+    "Censorship laws ullanghan garieko thiena",
+    "Media le Big Brother ko website ma store garieko bhetae",
+    "Censorship laws ullanghan garieko thiyo",
+    "Content server ma sharirik rupma basne gareko paiyo"
+   ]
+  },
+  {
+   "id": "c0352ab1e7",
+   "options": [
+    "Chauda boulevards",
+    "Agadi glass rakhieka buildings",
+    "Shopping garne centers",
+    "Rato tile lagaieka roofs"
+   ]
+  },
+  {
+   "id": "fff05756a8",
+   "options": [
+    "Rome bhari",
+    "Bibhinna Italian cities ma",
+    "Poland ka kehi places ma",
+    "Saint Peter ko square ma"
+   ]
+  },
+  {
+   "id": "bbe5b22fae",
+   "options": [
+    "Sugandhit herbs bokne",
+    "Camp site bata dustbin hataune",
+    "Wolves bata 25 yard ko distance kayam garne",
+    "Food scrap ka sath animals lai rokne"
+   ]
+  },
+  {
+   "id": "951d395e99",
+   "options": [
+    "Dherai equipment",
+    "Ek sthapit player ko background",
+    "Ati thorai equipment",
+    "Dherai money"
+   ]
+  },
+  {
+   "id": "09541332f8",
+   "options": [
+    "Space race",
+    "Apollo-Soyuz",
+    "Astronaut number 11",
+    "EVA"
+   ]
+  },
+  {
+   "id": "0c1c527ec6",
+   "options": [
+    "Philippini government",
+    "Wall Street banks",
+    "Samyukta Rajya colonial rule",
+    "Philippini people"
+   ]
+  },
+  {
+   "id": "508ab1b08b",
+   "options": [
+    "Farmer ko family ko needs pura garne benefit ma dhyan kendrit garne",
+    "Arulai bechna food utpadan garne",
+    "Unnat techniques ko viparit uchcha yield ma dhyan kendrit garne",
+    "Farmer ko field ma sthaniya seeds ko source banaune"
+   ]
+  },
+  {
+   "id": "cb7a5c0617",
+   "options": [
+    "Safal negotiation",
+    "Tear gas",
+    "Sahakarmi ghaite prisoners",
+    "Fire"
+   ]
+  },
+  {
+   "id": "fa258934e2",
+   "options": [
+    "Immigration checkpoint chha/chhaina",
+    "Tapaile kanuni limits ma items ghoshana garna aawashyak parchha/pardaina",
+    "Customs control garine chha/chhaina",
+    "Tapaile lyaunubhaeka kunai pani item lai permission diieko chha/chhaina"
+   ]
+  },
+  {
+   "id": "25ded30055",
+   "options": [
+    "Yo constitution biruddha gayo",
+    "Security risks thie",
+    "Constitution ma ambiguity thiyo",
+    "Election ekdamai mahango thiyo"
+   ]
+  },
+  {
+   "id": "ce86d1d5b5",
+   "options": [
+    "Uha Singapore ma aauda",
+    "Wong Kan Seng sanga",
+    "Uhale madhya term election harepachhi",
+    "Uhako Asia ko weeks sammako tour bhari"
+   ]
+  },
+  {
+   "id": "c6b09c4a5b",
+   "options": [
+    "Travellers lai sadhai sthaniya hosts ka lagi references pradan garinchha",
+    "Kehi networks lai travellers ko thap verification aawashyak huna sakchha",
+    "Travellers lai destination city ma upalabdha hosts ko list upalabdha garaine chha",
+    "Sthaniya host ka reviews kahilekahi travellers ka lagi upalabdha chhan"
+   ]
+  },
+  {
+   "id": "767674da08",
+   "options": [
+    "Dui patak world champion",
+    "Sabai Japan judo federation ka lagi committee chairman",
+    "Dui patak Olympic gold medal winner",
+    "Judo expert"
+   ]
+  },
+  {
+   "id": "1e60df218d",
+   "options": [
+    "Rati dhila jane",
+    "Families milera kunai area ma basne",
+    "Off-site ma chadhne",
+    "Chhittai uthne"
+   ]
+  },
+  {
+   "id": "22abdc84fd",
+   "options": [
+    "Yo palana garna asamanya chha bhanera pahichan garna",
+    "Marshal status sanket garna thulo ring lagauna",
+    "Sanskritik differences le tapailai aafno ground ma khada hunabata jogina suggestion dinchha bhani bujhna",
+    "Anawashyak progress ko situation ma, men lai aswikar garna dridha hunuhos"
+   ]
+  },
+  {
+   "id": "5e67edf07f",
+   "options": [
+    "Thap comments",
+    "Photo publication",
+    "Witness evidence ko discussions",
+    "Article publication"
+   ]
+  },
+  {
+   "id": "e1cd64a63a",
+   "options": [
+    "Summer ko awadhima",
+    "Area ma population nahuda",
+    "Winter month ko awadhima",
+    "Light pollution ko level kam huda"
+   ]
+  },
+  {
+   "id": "58534bd90c",
+   "options": [
+    "Atikal Middle Ages",
+    "12 aun century",
+    "Prarambhik Middle Ages",
+    "13 aun century"
+   ]
+  },
+  {
+   "id": "f4944a18fe",
+   "options": [
+    "Gothic period",
+    "Byzantine era",
+    "Crusades",
+    "Middle Ages"
+   ]
+  },
+  {
+   "id": "65ed190d50",
+   "options": [
+    "Tukratukra pareko tracking lai kasle handle garne chha",
+    "Collision ko time ma satellites kati chhito travel gariraheka thie",
+    "Plotting analysis results kasari sajha garine chha",
+    "Crash ko nikalieko scale"
+   ]
+  },
+  {
+   "id": "67dddee6ed",
+   "options": [
+    "Garib guests chairs ma food khairaheka chhan",
+    "Snail ka appetizer",
+    "Dhani people dinner ko time ma sutiraheka chhan",
+    "Roast turkey ko plate"
+   ]
+  },
+  {
+   "id": "8783ad3eab",
+   "options": [
+    "Sabai shwet jati ra Australia",
+    "New Zealand ra South Africa",
+    "South Africa ra Australia",
+    "Springboks ra sabai shwet jati"
+   ]
+  },
+  {
+   "id": "9d494455fc",
+   "options": [
+    "Harappa civilization",
+    "Indus-Saraswati civilization",
+    "Indus river civilization",
+    "Indus Valley civilization"
+   ]
+  },
+  {
+   "id": "056159ea97",
+   "options": [
+    "Uttari hemisphere ka winter months ko awadhima",
+    "Montevideo ko sukkha season ko awadhima",
+    "Uttari hemisphere ka summer months ko awadhima",
+    "Montevideo ko sukkha month ko awadhima"
+   ]
+  },
+  {
+   "id": "03f575065e",
+   "options": [
+    "State officials bata kada monitoring",
+    "Congress ma power ko abhav",
+    "Amendments lai sarbasammati approval aawashyak parne",
+    "Astitwahin rashtriya executive"
+   ]
+  },
+  {
+   "id": "40fe12d147",
+   "options": [
+    "Saat million years agadi",
+    "Dui million years agadi",
+    "3.9 million years agadi",
+    "4.2 million years agadi"
+   ]
+  },
+  {
+   "id": "4b9856e512",
+   "options": [
+    "Manipulation",
+    "Bearing ko weight",
+    "Locomotion",
+    "Knuckle walking"
+   ]
+  },
+  {
+   "id": "a471ad8152",
+   "options": [
+    "Nicklas Backstrom",
+    "Jaromir Jagr",
+    "Mario Lemieux",
+    "Alex Ovechkin"
+   ]
+  },
+  {
+   "id": "afa540329d",
+   "options": [
+    "Byawasayik visa",
+    "Tourist visa",
+    "Asthayi visa",
+    "Student visa"
+   ]
+  },
+  {
+   "id": "b55723958d",
+   "options": [
+    "Desert ko survival",
+    "Prathamik treatment preparation",
+    "War zone preparation",
+    "Role nirwah garne"
+   ]
+  },
+  {
+   "id": "fc0502eda6",
+   "options": [
+    "Artist",
+    "Fransheli audience",
+    "Artists",
+    "Camille Saint-Saens"
+   ]
+  },
+  {
+   "id": "f8761a81a7",
+   "options": [
+    "Polish",
+    "Romani",
+    "Ukreni",
+    "Soviet"
+   ]
+  },
+  {
+   "id": "7518e68d99",
+   "options": [
+    "Radiation",
+    "Dhanatmak molecules ko uttejit emission",
+    "Dhanatmak molecule",
+    "Radiation ko uttejit emission"
+   ]
+  },
+  {
+   "id": "9c887b085a",
+   "options": [
+    "Recipe herne",
+    "Online discussion board ma post garne",
+    "Health care products ko barema research garne",
+    "Finances byawasthit garne"
+   ]
+  },
+  {
+   "id": "62202a8257",
+   "options": [
+    "Visa ka lagi bibhinna countries ka bhinna-bhinna requirements hunchhan",
+    "Car dwara exploration garera off the beaten path places visit garnu ek ramro way ho",
+    "Dakshini Afrikaka lagbhag sabai chhimeki countries sthir chhan",
+    "Car dwara travel garidai chha bhane A 4x4 sipharis garinchha"
+   ]
+  },
+  {
+   "id": "14bf08d4d7",
+   "options": [
+    "Venus ka phases",
+    "Venus ko transit",
+    "Venus sanga Sun ko similarity",
+    "Moon sanga Sun ko similarity"
+   ]
+  },
+  {
+   "id": "176d07e26d",
+   "options": [
+    "Manmohak history",
+    "Rajnitik influence",
+    "Dharmik importance",
+    "Sanskritik areas"
+   ]
+  },
+  {
+   "id": "26e020d8ed",
+   "options": [
+    "Security risks",
+    "Constitution ko violation",
+    "Uchcha costs",
+    "Sambaidhanik ambiguity"
+   ]
+  },
+  {
+   "id": "1f5a2e6123",
+   "options": [
+    "Beech",
+    "Oak",
+    "Fire",
+    "Spruce"
+   ]
+  },
+  {
+   "id": "a10a85d004",
+   "options": [
+    "Trafalgar Square",
+    "Spring Forum",
+    "Downing Street entrance",
+    "Grand Connaught Rooms hotel"
+   ]
+  },
+  {
+   "id": "f96c75ab63",
+   "options": [
+    "Cuddeback",
+    "Uka",
+    "Snyder",
+    "Alden"
+   ]
+  },
+  {
+   "id": "86e4eba798",
+   "options": [
+    "Church bhitra wealth ko allocation uchit thiyo bhane",
+    "Religion ko mul principle parimarjan garnuparchha bhane",
+    "Church bhitra power ko concentration",
+    "Church ko mukhya principle pura garieko thiyo bhane"
+   ]
+  },
+  {
+   "id": "f842a1fa8e",
+   "options": [
+    "Thrusters bata sahi distance kayam garna",
+    "Gyroscope rakhna",
+    "Jet activation",
+    "Samanya attitude puna: prapta garna"
+   ]
+  },
+  {
+   "id": "1e36c9621b",
+   "options": [
+    "Chicken farm ma kaam garne worker lai matrai flu lageko chha",
+    "Birds ma bhanda humans ma flu lageko dherai cases report garieka chhan",
+    "Bird inspectors sankramit hune risk ma chhan",
+    "Humans ko sambandhama report garieka sabai cases ghatak chhan"
+   ]
+  },
+  {
+   "id": "f959b4a72a",
+   "options": [
+    "Yo ajhai production bhairaheko chha",
+    "Yo digital camera ka formats bata chhanot garieko thiyo",
+    "Yasma thuprai samanya formats bhanda pharak aspect ratio chha",
+    "Yo world ko sabaibhanda samanya format ho"
+   ]
+  },
+  {
+   "id": "592587e589",
+   "options": [
+    "Ship",
+    "Night sleeper train",
+    "Pani ships",
+    "Cross-border train"
+   ]
+  },
+  {
+   "id": "2cb350106c",
+   "options": [
+    "Moon bistarai sankuchit hudaichha",
+    "Landforms dherai pahile sirjana garieko thiyo",
+    "Moon ko surface ma landforms ko nyunatam amount matra chha",
+    "Landforms bharkharai sirjana garieko thiyo"
+   ]
+  },
+  {
+   "id": "528cfc1b9a",
+   "options": [
+    "10",
+    "2",
+    "15",
+    "1"
+   ]
+  },
+  {
+   "id": "be3397006c",
+   "options": [
+    "Martelly",
+    "Protesters",
+    "President pad commission",
+    "CEP ka member le aafailai sujhav gareka thie"
+   ]
+  },
+  {
+   "id": "14c7827523",
+   "options": [
+    "9",
+    "250",
+    "14",
+    "10"
+   ]
+  },
+  {
+   "id": "76aec1fc9b",
+   "options": [
+    "History",
+    "Phone",
+    "Company",
+    "Technology"
+   ]
+  }
+ ]
+}
