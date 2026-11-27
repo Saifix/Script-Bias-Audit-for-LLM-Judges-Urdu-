@@ -19,6 +19,7 @@ from app.runs import list_runs, run_rows
 ROUNDS = {
     "urdu": {"small": "Round 1", "medium": "Round 3 · medium", "large": "Round 4 · large"},
     "hindi": {"small": "Round 1 · small", "medium": "Round 2 · medium", "large": "Round 3 · large"},
+    "nepali": {"small": "Round 1 · small", "medium": "Round 2 · medium", "large": "Round 3 · large"},
 }
 MITIGATIONS = ("rubric", "transliterate")
 

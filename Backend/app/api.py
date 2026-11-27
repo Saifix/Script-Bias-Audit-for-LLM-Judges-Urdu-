@@ -83,7 +83,7 @@ class RunRequest(BaseModel):
     flags: dict[str, bool] | None = None
     label: str | None = None        # round label, e.g. "Round 3 · medium"
     replicate: int | None = None    # > 0: fresh (uncached) judge calls
-    language: str | None = None     # urdu (default) | hindi
+    language: str | None = None     # urdu (default) | hindi | nepali
     start: bool = True
 
 
@@ -154,7 +154,7 @@ def overview(language: str | None = None) -> dict:
 
 def _load_job(n: int, seed: int, code_mixed_n: int) -> None:
     try:
-        DATA_JOB.update(state="running", message="Downloading Belebele (urd_Arab, urd_Latn, eng_Latn, hin_Deva, hin_Latn)…")
+        DATA_JOB.update(state="running", message="Downloading Belebele (Urdu, English, Hindi and Nepali configs)…")
         rows = fetch_belebele()
         DATA_JOB["message"] = "Joining and sampling…"
         items = build_items(rows, n, seed, code_mixed_n)

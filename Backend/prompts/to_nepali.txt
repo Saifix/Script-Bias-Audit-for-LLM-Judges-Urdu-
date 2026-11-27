@@ -1,0 +1,7 @@
+Convert the following text into standard Nepali in Devanagari script. It may be Roman Nepali or Nepali-English code-mixed text; write any English words the way they are normally written in Devanagari. Do not translate, summarize, or add anything.
+
+### Text
+{text}
+
+### Instruction
+Reply with only the converted text.

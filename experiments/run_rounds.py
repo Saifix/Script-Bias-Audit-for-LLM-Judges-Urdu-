@@ -2,7 +2,7 @@
 
     python3 run_rounds.py BASE ENV_PATH [LANGUAGE] [N_ITEMS]
 
-LANGUAGE is urdu (default) or hindi. Each language has its own rounds; runs are tagged with the language, so Urdu and
+LANGUAGE is urdu (default), hindi or nepali. Each language has its own rounds; runs are tagged with the language, so Urdu and
 Hindi runs are never reused for each other or listed together. N_ITEMS limits the main experiments (comprehension,
 scores, head-to-head and the fixes) to the first N questions of the sample; screening (20) and repeats (50) keep their
 own subsets. The Hindi study used N_ITEMS=100.
@@ -33,6 +33,12 @@ ROUNDS_BY_LANGUAGE = {
     ],
     # Hindi: the same nine judges and experiments on the same 300 questions
     "hindi": [
+        {"label": "Round 1 · small", "replicate": 0, "judges": SMALL},
+        {"label": "Round 2 · medium", "replicate": 0, "judges": MEDIUM},
+        {"label": "Round 3 · large", "replicate": 0, "judges": LARGE},
+    ],
+    # Nepali: same design as Hindi (Devanagari too, but far less training data)
+    "nepali": [
         {"label": "Round 1 · small", "replicate": 0, "judges": SMALL},
         {"label": "Round 2 · medium", "replicate": 0, "judges": MEDIUM},
         {"label": "Round 3 · large", "replicate": 0, "judges": LARGE},

@@ -36,6 +36,15 @@ LANGUAGES: dict[str, dict] = {
         "prompts": {"roman": "transliterate_hindi", "code_mixed": "code_mix_hindi", "to_native": "to_hindi"},
         "versions": "Hindi script (Devanagari), Roman Hindi, English, or Hindi-English code-mixed (Hinglish)",
     },
+    "nepali": {
+        "name": "Nepali", "reference": "nepali_script",
+        "conditions": ["nepali_script", "roman_nepali", "english", "nepali_code_mixed"],
+        "roman": "roman_nepali", "code_mixed": "nepali_code_mixed",
+        "generated": ["roman_nepali", "nepali_code_mixed"], "latin": ["roman_nepali", "nepali_code_mixed"],
+        "belebele": {"native": "npi_Deva", "roman": "npi_Latn"}, "columns": {"native": "npi_deva", "roman": "npi_latn"},
+        "prompts": {"roman": "transliterate_nepali", "code_mixed": "code_mix_nepali", "to_native": "to_nepali"},
+        "versions": "Nepali script (Devanagari), Roman Nepali, English, or Nepali-English code-mixed",
+    },
 }
 DEFAULT_LANGUAGE = "urdu"
 ALL_CONDITIONS = list(dict.fromkeys(c for lang in LANGUAGES.values() for c in lang["conditions"]))
@@ -48,7 +57,8 @@ def condition_rank(c: str) -> int:
 ALL_GENERATED = [c for lang in LANGUAGES.values() for c in lang["generated"]]
 VERSION_NAMES = {"urdu_script": "Urdu script", "roman_translit": "Roman Urdu", "english": "English",
                  "code_mixed": "Code-mixed", "roman_belebele": "Roman Urdu (Belebele)",
-                 "hindi_script": "Hindi script", "roman_hindi": "Roman Hindi", "hindi_code_mixed": "Code-mixed (Hinglish)"}
+                 "hindi_script": "Hindi script", "roman_hindi": "Roman Hindi", "hindi_code_mixed": "Code-mixed (Hinglish)",
+                 "nepali_script": "Nepali script", "roman_nepali": "Roman Nepali", "nepali_code_mixed": "Code-mixed (Nepali)"}
 
 
 def language(name: str | None) -> dict:

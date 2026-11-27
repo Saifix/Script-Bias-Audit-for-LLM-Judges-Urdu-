@@ -1,0 +1,8 @@
+Transliterate each of the following Nepali (Devanagari) texts into Roman Nepali (Nepali written in Latin letters, the way Nepali speakers commonly type it).
+Transliterate only: keep every word in the same order. Do not translate, reword, or replace words with synonyms or English equivalents (for example, write "syau" for स्याउ, never "apple").
+
+### Texts
+{texts}
+
+### Instruction
+Reply with exactly four numbered lines (1. to 4.), in the same order, and nothing else.

@@ -1,0 +1,8 @@
+Rewrite each of the following Nepali (Devanagari) texts as Nepali-English code-mixed text written in Roman Nepali.
+Keep Nepali as the matrix language: keep Nepali grammar, word order, verbs, postpositions and function words. Switch selected nouns (and only nouns) to their common English equivalents, the way bilingual Nepali speakers naturally mix. Keep names unchanged and do not change the meaning.
+
+### Texts
+{texts}
+
+### Instruction
+Reply with exactly four numbered lines (1. to 4.), in the same order, and nothing else.

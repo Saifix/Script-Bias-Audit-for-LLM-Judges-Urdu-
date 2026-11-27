@@ -24,7 +24,7 @@ def _generate_and_approve(client: TestClient) -> None:
 
 def test_hindi_pipeline_is_separate_from_urdu(env):
     with TestClient(app, headers=HEADERS) as client:
-        assert client.get("/api/data/status").json()["languages"] == {"urdu": 10, "hindi": 10}
+        assert client.get("/api/data/status").json()["languages"] == {"urdu": 10, "hindi": 10, "nepali": 10}
         _generate_and_approve(client)
 
         # screening is per language: Hindi judges screened on Hindi script + English; Urdu stays untested
@@ -86,7 +86,7 @@ def test_hindi_views_added_to_existing_items_without_touching_urdu(env):
         before = [(it["id"], it["urd_arab"]) for it in load_items(c)]
         assert all(it["hin_deva"] is None for it in load_items(c))
         items = load_items(c)
-        assert attach_views(items, rows) == {"hin_deva": 10, "hin_latn": 10}
+        assert attach_views(items, rows) == {"hin_deva": 10, "hin_latn": 10, "npi_deva": 10, "npi_latn": 10}
         save_views(c, items)
         after = load_items(c)
     assert [(it["id"], it["urd_arab"]) for it in after] == before  # same sample, Urdu unchanged
@@ -106,3 +106,20 @@ def test_urdu_summary_prompt_text_unchanged():
                versions="Urdu script, Roman Urdu, English, or Urdu-English code-mixed")
     assert ("depending on the script it is written in: Urdu script, Roman Urdu, English, or Urdu-English code-mixed. "
             "Urdu script is the reference.") in p
+
+
+def test_nepali_runs_use_their_own_versions(env):
+    with TestClient(app, headers=HEADERS) as client:
+        start(client, type="generate", language="nepali", conditions=["roman_nepali"])
+        for i in client.get("/api/review", params={"condition": "roman_nepali"}).json()["items"]:
+            client.post(f"/api/review/{i['item_id']}/roman_nepali", json={"action": "approve", "reviewer": "t"})
+        point = start(client, type="pointwise", language="nepali", n_items=10, flags={"transliterate": True})
+        s = client.get(f"/api/runs/{point['id']}/summary").json()
+        assert s["reference"] == "nepali_script"
+        # no Nepali code-mixed text generated yet: that version is simply skipped
+        assert [p["condition"] for p in s["judges"]["mock/judge-a"]["pointwise"]] == ["nepali_script", "roman_nepali", "english"]
+        with db() as c:
+            prompts = [r[0] for r in c.execute("SELECT prompt FROM cache WHERE prompt LIKE 'Convert the following%'")]
+        assert prompts and all("standard Nepali" in p for p in prompts)
+        runs = client.get("/api/runs", params={"language": "nepali"}).json()["runs"]
+        assert len(runs) == 2 and client.get("/api/runs", params={"language": "hindi"}).json()["runs"] == []

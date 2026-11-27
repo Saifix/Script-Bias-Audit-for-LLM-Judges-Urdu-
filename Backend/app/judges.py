@@ -160,7 +160,7 @@ def mock_reply(model: str, prompt: str, task: str, repeat: int = 0) -> str:
         return str(max(range(len(opts)), key=lambda i: (_overlap(opts[i], passage), -i)) + 1)
     if task in ("transliterate", "code_mix"):
         return _section(prompt, "Texts")  # echoes the source lines
-    if task in ("to_urdu", "to_hindi"):
+    if task in ("to_urdu", "to_hindi", "to_nepali"):
         return _section(prompt, "Text")
     if task == "explain":
         return "Mock summary: the numbers above were computed by code."
