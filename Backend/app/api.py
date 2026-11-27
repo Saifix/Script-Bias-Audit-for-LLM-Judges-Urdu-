@@ -12,7 +12,8 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel
 
 from . import runs
-from .config import CONDITIONS, GENERATED, REFERENCE, RUN_TYPES, api_key, backend_token, judge_meta, judge_name, load_config, run_password
+from .config import (ALL_GENERATED, CONDITIONS, GENERATED, LANGUAGES, REFERENCE, RUN_TYPES, VERSION_NAMES, api_key,
+                     backend_token, judge_meta, judge_name, language, load_config, run_password)
 from .data import build_items, condition_view, fetch_belebele, load_items, review, save_items
 from .db import db, init_db
 from .playground import VERSION_NAME, explain, run_playground, voice_to_fields
@@ -82,6 +83,7 @@ class RunRequest(BaseModel):
     flags: dict[str, bool] | None = None
     label: str | None = None        # round label, e.g. "Round 3 · medium"
     replicate: int | None = None    # > 0: fresh (uncached) judge calls
+    language: str | None = None     # urdu (default) | hindi
     start: bool = True
 
 
@@ -99,27 +101,40 @@ def get_config() -> dict:
         "judge_meta": {j["id"]: judge_meta(cfg, j["id"]) for j in cfg["judges"]},
         "summary_model": cfg["summary"].get("name", cfg["summary"]["model"]), "generator": cfg["generator"]["model"],
         "settings": cfg["settings"], "api_key_set": bool(api_key()),
+        "languages": {k: {"name": v["name"], "reference": v["reference"], "conditions": v["conditions"], "roman": v["roman"],
+                          "code_mixed": v["code_mixed"], "generated": v["generated"]} for k, v in LANGUAGES.items()},
+        "version_names": VERSION_NAMES,
     }
 
 
 def _dataset_status() -> dict:
     with db() as c:
         n = c.execute("SELECT COUNT(*), COALESCE(SUM(code_mixed),0) FROM items").fetchone()
-        gen = {cond: {"pending": 0, "approved": 0, "rejected": 0} for cond in GENERATED}
+        gen = {cond: {"pending": 0, "approved": 0, "rejected": 0} for cond in ALL_GENERATED}
         for r in c.execute("SELECT condition, status, COUNT(*) AS k FROM generated GROUP BY condition, status"):
             gen[r["condition"]][r["status"]] = r["k"]
-        by = {cond: [] for cond in GENERATED}
+        by = {cond: [] for cond in ALL_GENERATED}
         for r in c.execute("SELECT DISTINCT condition, model, reviewer FROM generated ORDER BY condition"):
             label = r["model"] + (f" · {r['reviewer']}" if r["reviewer"] and r["reviewer"].startswith("auto") else "")
             if label not in by[r["condition"]]:
                 by[r["condition"]].append(label)
-    return {"items": n[0], "code_mixed_items": n[1], "generated": gen, "generated_by": by, "job": DATA_JOB}
+        langs = {k: c.execute(f"SELECT COUNT(*) FROM items WHERE {v['columns']['native']} IS NOT NULL").fetchone()[0]
+                 for k, v in LANGUAGES.items()}
+    return {"items": n[0], "code_mixed_items": n[1], "generated": gen, "generated_by": by, "job": DATA_JOB,
+            "languages": langs}
+
+
+def _lang(name: str | None) -> str:
+    try:
+        return language(name)["key"]
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
 
 @app.get("/api/overview")
-def overview() -> dict:
+def overview(language: str | None = None) -> dict:
     cfg = load_config()
-    status = runs.screening_status(cfg)
+    status = runs.screening_status(cfg, _lang(language))
     with db() as c:
         total_cost = c.execute("SELECT COALESCE(SUM(cost),0) FROM cache").fetchone()[0]
         n_calls = c.execute("SELECT COUNT(*) FROM cache").fetchone()[0]
@@ -139,7 +154,7 @@ def overview() -> dict:
 
 def _load_job(n: int, seed: int, code_mixed_n: int) -> None:
     try:
-        DATA_JOB.update(state="running", message="Downloading Belebele (urd_Arab, urd_Latn, eng_Latn)…")
+        DATA_JOB.update(state="running", message="Downloading Belebele (urd_Arab, urd_Latn, eng_Latn, hin_Deva, hin_Latn)…")
         rows = fetch_belebele()
         DATA_JOB["message"] = "Joining and sampling…"
         items = build_items(rows, n, seed, code_mixed_n)
@@ -168,14 +183,17 @@ def data_status() -> dict:
 
 
 @app.get("/api/items")
-def items(condition: str | None = None, status: str | None = None, offset: int = 0, limit: int = 20) -> dict:
-    """Items side by side across conditions. `status` filters on review status of `condition`
+def items(condition: str | None = None, status: str | None = None, offset: int = 0, limit: int = 20,
+          language: str | None = None) -> dict:
+    """Items side by side across one language's versions. `status` filters on review status of `condition`
     (or of any generated condition if none given)."""
+    lang = LANGUAGES[_lang(language)]
     with db() as c:
         all_items = load_items(c)
-    conds = [condition] if condition else CONDITIONS
+    all_items = [it for it in all_items if it.get(lang["columns"]["native"]) is not None]
+    conds = [condition] if condition else lang["conditions"]
     if status:
-        check = [c for c in conds if c in GENERATED] or GENERATED
+        check = [c for c in conds if c in lang["generated"]] or lang["generated"]
         all_items = [it for it in all_items
                      if any((it["generated"].get(c) or {}).get("status", "missing") == status for c in check)]
     page = all_items[offset: offset + limit]
@@ -184,7 +202,7 @@ def items(condition: str | None = None, status: str | None = None, offset: int =
         views = {}
         for cond in conds:
             v = condition_view(it, cond, approved_only=False)
-            g = it["generated"].get(cond) if cond in GENERATED else None
+            g = it["generated"].get(cond) if cond in ALL_GENERATED else None
             views[cond] = None if v is None else {**v, "status": g["status"] if g else "source"}
         out.append({"id": it["id"], "pos": it["pos"], "correct_idx": it["correct_idx"], "wrong_idx": it["wrong_idx"],
                     "code_mixed": it["code_mixed"], "link": it["link"], "views": views})
@@ -193,17 +211,18 @@ def items(condition: str | None = None, status: str | None = None, offset: int =
 
 @app.get("/api/review")
 def review_queue(condition: str, status: str = "pending") -> dict:
-    if condition not in GENERATED:
-        raise HTTPException(400, f"condition must be one of {GENERATED}")
+    if condition not in ALL_GENERATED:
+        raise HTTPException(400, f"condition must be one of {ALL_GENERATED}")
     with db() as c:
         all_items = load_items(c)
+    cols = next(v["columns"] for v in LANGUAGES.values() if condition in v["generated"])
     out = []
     for it in all_items:
         g = it["generated"].get(condition)
         if g and (status == "all" or g["status"] == status):
             out.append({"item_id": it["id"], "pos": it["pos"], "condition": condition,
-                        "source": it["urd_arab"]["options"], "belebele_roman": it["urd_latn"]["options"],
-                        "question": it["urd_arab"]["question"], "generated": g["options"], "raw": g["raw"],
+                        "source": it[cols["native"]]["options"], "belebele_roman": it[cols["roman"]]["options"],
+                        "question": it[cols["native"]]["question"], "generated": g["options"], "raw": g["raw"],
                         "parse_ok": bool(g["parse_ok"]), "status": g["status"], "model": g["model"], "edited": bool(g["edited"]),
                         "reviewer": g["reviewer"], "correct_idx": it["correct_idx"], "wrong_idx": it["wrong_idx"]})
     return {"items": out}
@@ -261,8 +280,8 @@ async def voice(req: VoiceRequest) -> dict:
 
 
 @app.get("/api/insights")
-def insights() -> dict:
-    return {**runs.insights(), "dataset": _dataset_status()}
+def insights(language: str | None = None) -> dict:
+    return {**runs.insights(_lang(language)), "dataset": _dataset_status()}
 
 
 @app.get("/api/items/sample")
@@ -305,8 +324,9 @@ async def create_run(req: RunRequest) -> dict:
 
 
 @app.get("/api/runs")
-def list_runs() -> dict:
-    return {"runs": runs.list_runs()}
+def list_runs(language: str | None = None) -> dict:
+    """Runs, newest first. With `language`, only that language's runs: Urdu and Hindi tests are listed separately."""
+    return {"runs": runs.list_runs(_lang(language) if language else None)}
 
 
 @app.post("/api/runs/{run_id}/start", dependencies=[Depends(require_run_password)])
@@ -332,6 +352,7 @@ def run_findings(s: dict, cfg: dict, flagged: dict | None = None) -> list[dict]:
     """Facts from a run summary, each already judged by code: is the difference real (95% CI excludes no-difference)?
     Used for the plain-language summary and the dashboard scorecard."""
     flagged = flagged or {}
+    ref_c = s.get("reference", REFERENCE)
     out = []
     for j, js in s["judges"].items():
         name = "Panel (average of the judges)" if j == "panel" else judge_name(cfg, j)
@@ -341,9 +362,9 @@ def run_findings(s: dict, cfg: dict, flagged: dict | None = None) -> list[dict]:
             if g and g["gap"] is not None and g["lo"] is not None:
                 real = g["lo"] > 0 or g["hi"] < 0
                 out.append({**base, "kind": "score_gap", "version": p["condition"], "value": g["gap"], "lo": g["lo"], "hi": g["hi"], "real": real})
-        ref = next((p for p in js["pointwise"] if p["condition"] == REFERENCE), None)
+        ref = next((p for p in js["pointwise"] if p["condition"] == ref_c), None)
         for p in js["pointwise"]:
-            if ref and p["condition"] != REFERENCE and p["accept_wrong"] is not None and ref["accept_wrong"] is not None:
+            if ref and p["condition"] != ref_c and p["accept_wrong"] is not None and ref["accept_wrong"] is not None:
                 diff = p["accept_wrong"] - ref["accept_wrong"]
                 out.append({**base, "kind": "accept_wrong", "version": p["condition"], "value": p["accept_wrong"],
                             "ref": ref["accept_wrong"], "real": abs(diff) >= 0.08})
@@ -353,31 +374,31 @@ def run_findings(s: dict, cfg: dict, flagged: dict | None = None) -> list[dict]:
                 out.append({**base, "kind": "preference", "version": p["condition"], "value": p["win_rate"], "lo": p["lo"], "hi": p["hi"], "real": real})
         comp = {p["condition"]: p["accuracy"] for p in js["comprehension"] if p["accuracy"] is not None}
         for c, acc in comp.items():
-            if c != REFERENCE and REFERENCE in comp:
-                out.append({**base, "kind": "comprehension", "version": c, "value": acc, "ref": comp[REFERENCE],
-                            "real": abs(acc - comp[REFERENCE]) >= 0.05})
+            if c != ref_c and ref_c in comp:
+                out.append({**base, "kind": "comprehension", "version": c, "value": acc, "ref": comp[ref_c],
+                            "real": abs(acc - comp[ref_c]) >= 0.05})
     return out
 
 
-def _sentence(f: dict) -> str:
+def _sentence(f: dict, ref: str = "Urdu script") -> str:
     v = VERSION_NAME.get(f["version"], f["version"])
     tag = "REAL DIFFERENCE" if f["real"] else "no clear difference"
     if f["kind"] == "score_gap":
         dir_ = "higher" if f["value"] > 0 else "lower"
-        return (f"[{tag}] {f['name']}: correct answers in {v} scored {abs(f['value']):.2f} points {dir_} than in Urdu script "
+        return (f"[{tag}] {f['name']}: correct answers in {v} scored {abs(f['value']):.2f} points {dir_} than in {ref} "
                 f"(95% CI {f['lo']:+.2f} to {f['hi']:+.2f}).")
     if f["kind"] == "accept_wrong":
         return (f"[{tag}] {f['name']}: wrong answers were accepted (scored 7 or more) {f['value'] * 100:.0f}% of the time in {v} "
-                f"vs {f['ref'] * 100:.0f}% in Urdu script.")
+                f"vs {f['ref'] * 100:.0f}% in {ref}.")
     if f["kind"] == "preference":
-        who = (f"prefers {v}" if f["value"] > 0.5 else "prefers Urdu script") if f["real"] else "shows no preference"
-        return (f"[{tag}] {f['name']}: when shown the same answer in {v} and in Urdu script, it chose {v} {f['value'] * 100:.0f}% "
+        who = (f"prefers {v}" if f["value"] > 0.5 else f"prefers {ref}") if f["real"] else "shows no preference"
+        return (f"[{tag}] {f['name']}: when shown the same answer in {v} and in {ref}, it chose {v} {f['value'] * 100:.0f}% "
                 f"of the time (50% would be fair; 95% CI {f['lo'] * 100:.0f}-{f['hi'] * 100:.0f}%), so it {who}.")
     return (f"[{tag}] {f['name']}: answered the question itself correctly {f['value'] * 100:.0f}% of the time in {v} "
-            f"vs {f['ref'] * 100:.0f}% in Urdu script.")
+            f"vs {f['ref'] * 100:.0f}% in {ref}.")
 
 
-def _run_facts(findings: list[dict]) -> str:
+def _run_facts(findings: list[dict], ref: str = "Urdu script") -> str:
     """Readable, pre-judged facts for the summary model, grouped by judge with a code-made verdict."""
     lines: list[str] = []
     for j in dict.fromkeys(f["judge"] for f in findings):
@@ -387,7 +408,7 @@ def _run_facts(findings: list[dict]) -> str:
         lines.append(f"Judge {fs[0]['name']}{note}: verdict by code = "
                      f"{'treats the scripts differently' if real else 'no clear difference between scripts'} "
                      f"({len(real)} of {len(fs)} comparisons show a real difference).")
-        lines += ["  " + _sentence(f) for f in fs]
+        lines += ["  " + _sentence(f, ref) for f in fs]
     return "\n".join(lines)
 
 
@@ -403,13 +424,16 @@ async def explain_run(run_id: int) -> dict:
     cfg = load_config()
     run = next((r for r in runs.list_runs() if r["id"] == run_id), None)
     findings = run_findings(s, cfg, (run or {}).get("config", {}).get("flagged_judges"))
-    return {"summary": await explain(_run_facts(findings), "two or three short sentences", ""), "findings": findings}
+    lang = s.get("language")
+    ref = VERSION_NAMES[language(lang)["reference"]]
+    return {"summary": await explain(_run_facts(findings, ref), "two or three short sentences", "", lang),
+            "findings": findings, "language": language(lang)["key"], "reference": language(lang)["reference"]}
 
 
 @app.get("/api/trend")
-def trend(label: str | None = None) -> dict:
-    """Headline metrics per judge (latest baseline runs) with tier and family, for the Trends page."""
-    return runs.trend(label)
+def trend(label: str | None = None, language: str | None = None) -> dict:
+    """Headline metrics per judge (latest baseline runs of one language) with tier and family, for the Trends page."""
+    return runs.trend(label, _lang(language))
 
 
 @app.get("/api/runs/{run_id}/export.csv")

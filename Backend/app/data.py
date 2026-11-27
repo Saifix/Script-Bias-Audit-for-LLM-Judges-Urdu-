@@ -7,16 +7,18 @@ import random
 import sqlite3
 from datetime import datetime, timezone
 
-from .config import GENERATED
+from .config import ALL_GENERATED, LANGUAGES, language_of
 
-CONFIGS = ["urd_Arab", "urd_Latn", "eng_Latn"]
+CONFIGS = ["urd_Arab", "urd_Latn", "eng_Latn"]          # these define the sample (the Urdu study came first)
+EXTRA_CONFIGS = {"hin_Deva": "hin_deva", "hin_Latn": "hin_latn"}  # other languages: same questions, added as views
 
 
-def fetch_belebele() -> dict[str, list[dict]]:
-    """Download the three Belebele configs from Hugging Face (test split)."""
+def fetch_belebele(configs: list[str] | None = None) -> dict[str, list[dict]]:
+    """Download Belebele configs from Hugging Face (test split): the sample configs plus the extra languages."""
     from datasets import load_dataset  # heavy import, only needed here
 
-    return {cfg: [dict(r) for r in load_dataset("facebook/belebele", cfg, split="test")] for cfg in CONFIGS}
+    configs = configs or CONFIGS + list(EXTRA_CONFIGS)
+    return {cfg: [dict(r) for r in load_dataset("facebook/belebele", cfg, split="test")] for cfg in configs}
 
 
 def _view(row: dict) -> dict:
@@ -35,7 +37,7 @@ def build_items(rows_by_config: dict[str, list[dict]], n: int, seed: int, code_m
     """
     keyed = {
         cfg: {(r["link"], int(r["question_number"])): r for r in rows}
-        for cfg, rows in rows_by_config.items()
+        for cfg, rows in rows_by_config.items() if cfg in CONFIGS
     }
     common = sorted(set.intersection(*(set(k) for k in keyed.values())))
     common = [
@@ -59,19 +61,50 @@ def build_items(rows_by_config: dict[str, list[dict]], n: int, seed: int, code_m
             "urd_latn": _view(keyed["urd_Latn"][(link, qnum)]),
             "eng_latn": _view(keyed["eng_Latn"][(link, qnum)]),
         })
+    attach_views(items, rows_by_config)
     return items
+
+
+def attach_views(items: list[dict], rows_by_config: dict[str, list[dict]]) -> dict[str, int]:
+    """Add the other languages' versions of each sampled question (same Belebele link + question number).
+    A view is only added when that language's correct answer is the same option, so the items stay parallel.
+    Returns how many items got each view."""
+    counts = {}
+    for cfg, col in EXTRA_CONFIGS.items():
+        if cfg not in rows_by_config:
+            continue
+        keyed = {(r["link"], int(r["question_number"])): r for r in rows_by_config[cfg]}
+        counts[col] = 0
+        for it in items:
+            r = keyed.get((it["link"], int(it["question_number"])))
+            if r and int(r["correct_answer_num"]) - 1 == it["correct_idx"]:
+                it[col] = _view(r)
+                counts[col] += 1
+    return counts
+
+
+def save_views(conn: sqlite3.Connection, items: list[dict]) -> None:
+    """Store the extra-language views of already-loaded items (keeps all Urdu data, runs and generated text)."""
+    for it in items:
+        for col in EXTRA_CONFIGS.values():
+            if it.get(col) is not None:
+                conn.execute(f"UPDATE items SET {col}=? WHERE id=?", (json.dumps(it[col], ensure_ascii=False), it["id"]))
 
 
 def save_items(conn: sqlite3.Connection, items: list[dict]) -> None:
     """Replace the item set. Also clears generated text and reviews (they belong to the old sample)."""
     conn.execute("DELETE FROM items")
     conn.execute("DELETE FROM generated")
+    def js(v):
+        return None if v is None else json.dumps(v, ensure_ascii=False)
+
     conn.executemany(
-        "INSERT INTO items VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO items (id, pos, link, question_number, correct_idx, wrong_idx, code_mixed, urd_arab, urd_latn, "
+        "eng_latn, hin_deva, hin_latn) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
         [(
             it["id"], it["pos"], it["link"], it["question_number"], it["correct_idx"], it["wrong_idx"],
-            int(it["code_mixed"]), json.dumps(it["urd_arab"], ensure_ascii=False),
-            json.dumps(it["urd_latn"], ensure_ascii=False), json.dumps(it["eng_latn"], ensure_ascii=False),
+            int(it["code_mixed"]), js(it["urd_arab"]), js(it["urd_latn"]), js(it["eng_latn"]),
+            js(it.get("hin_deva")), js(it.get("hin_latn")),
         ) for it in items],
     )
 
@@ -86,8 +119,8 @@ def load_items(conn: sqlite3.Connection, limit: int | None = None) -> list[dict]
     for r in rows:
         it = dict(r)
         it["code_mixed"] = bool(it["code_mixed"])
-        for k in ("urd_arab", "urd_latn", "eng_latn"):
-            it[k] = json.loads(it[k])
+        for k in ("urd_arab", "urd_latn", "eng_latn", "hin_deva", "hin_latn"):
+            it[k] = json.loads(it[k]) if it.get(k) else None
         it["generated"] = gen.get(it["id"], {})
         items.append(it)
     return items
@@ -96,22 +129,28 @@ def load_items(conn: sqlite3.Connection, limit: int | None = None) -> list[dict]
 def condition_view(item: dict, condition: str, approved_only: bool = True) -> dict | None:
     """Passage, question and 4 options for `item` in `condition`, or None if unavailable.
 
-    roman_translit / code_mixed use Belebele's urd_Latn passage + question with generated options,
-    and are only available once a reviewer approved them (unless approved_only=False).
+    Generated versions (Roman / code-mixed) use Belebele's romanised passage + question (urd_Latn, hin_Latn) with
+    generated answer options, and are only available once approved (unless approved_only=False).
     """
     if condition == "urdu_script":
         return item["urd_arab"]
+    if condition == "hindi_script":
+        return item.get("hin_deva")
     if condition == "roman_belebele":
         return item["urd_latn"]
     if condition == "english":
         return item["eng_latn"]
-    if condition in GENERATED:
-        if condition == "code_mixed" and not item["code_mixed"]:
+    if condition in ALL_GENERATED:
+        lang = LANGUAGES[language_of(condition)]
+        roman = item.get(lang["columns"]["roman"])
+        if roman is None:
+            return None
+        if condition == lang["code_mixed"] and not item["code_mixed"]:
             return None
         g = item["generated"].get(condition)
         if not g or (approved_only and g["status"] != "approved"):
             return None
-        return {"passage": item["urd_latn"]["passage"], "question": item["urd_latn"]["question"], "options": g["options"]}
+        return {"passage": roman["passage"], "question": roman["question"], "options": g["options"]}
     raise ValueError(f"unknown condition {condition}")
 
 
@@ -154,7 +193,7 @@ def import_generated(conn: sqlite3.Connection, data: dict[str, list[dict]], mode
     items = {it["id"]: it for it in load_items(conn)}
     counts = {"imported": 0, "skipped_existing": 0, "rejected": 0}
     for cond, rows in data.items():
-        if cond not in GENERATED:
+        if cond not in ALL_GENERATED:
             raise ValueError(f"unknown generated condition {cond}")
         for row in rows:
             it, opts = items.get(row.get("id")), row.get("options")
@@ -172,7 +211,7 @@ def import_generated(conn: sqlite3.Connection, data: dict[str, list[dict]], mode
                 (it["id"], cond, json.dumps([o.strip() for o in opts], ensure_ascii=False), "", model,
                  "approved" if approve_as else "pending", approve_as, now() if approve_as else None, now()),
             )
-            if cond == "code_mixed":  # importing a code-mixed version puts the item in the code-mixed set
+            if cond in ("code_mixed", "hindi_code_mixed"):  # importing a code-mixed version puts the item in the code-mixed set
                 conn.execute("UPDATE items SET code_mixed=1 WHERE id=?", (it["id"],))
             counts["imported"] += 1
     return counts

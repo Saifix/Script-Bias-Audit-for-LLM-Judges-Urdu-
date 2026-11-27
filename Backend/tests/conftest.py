@@ -15,12 +15,15 @@ HEADERS = {"X-Backend-Token": TOKEN, "X-Run-Password": RUN_PW}
 URDU_WORDS = ["کتاب", "پانی", "شہر", "سیب", "گاڑی", "دریا", "بازار", "اسکول", "کھانا", "موسم"]
 ROMAN_WORDS = ["kitab", "pani", "shehar", "seb", "gari", "darya", "bazar", "school", "khana", "mausam"]
 ENGLISH_WORDS = ["book", "water", "city", "apple", "car", "river", "market", "school", "food", "weather"]
+HINDI_WORDS = ["किताब", "पानी", "शहर", "सेब", "गाड़ी", "नदी", "बाज़ार", "स्कूल", "खाना", "मौसम"]
+ROMAN_HINDI_WORDS = ["kitaab", "paani", "shahar", "seb", "gaadi", "nadi", "bazaar", "school", "khaana", "mausam"]
 
 
 def fake_rows(n: int = 12) -> dict[str, list[dict]]:
-    """Parallel rows for the three configs; correct option words appear in the passage."""
-    out: dict[str, list[dict]] = {"urd_Arab": [], "urd_Latn": [], "eng_Latn": []}
-    for cfg, words in (("urd_Arab", URDU_WORDS), ("urd_Latn", ROMAN_WORDS), ("eng_Latn", ENGLISH_WORDS)):
+    """Parallel rows for the Urdu, English and Hindi configs; correct option words appear in the passage."""
+    out: dict[str, list[dict]] = {"urd_Arab": [], "urd_Latn": [], "eng_Latn": [], "hin_Deva": [], "hin_Latn": []}
+    for cfg, words in (("urd_Arab", URDU_WORDS), ("urd_Latn", ROMAN_WORDS), ("eng_Latn", ENGLISH_WORDS),
+                       ("hin_Deva", HINDI_WORDS), ("hin_Latn", ROMAN_HINDI_WORDS)):
         for i in range(n):
             correct = i % 4
             opts = [f"{words[(i + k) % 10]} {words[(i + k + 3) % 10]}" for k in range(4)]

@@ -7,12 +7,21 @@ import io
 import json
 from dataclasses import dataclass
 
-from .config import CONDITIONS, GENERATED, LATIN_URDU, REFERENCE, RUN_TYPES, data_dir, judge_options, load_config
+from .config import (DEFAULT_LANGUAGE, LANGUAGES, RUN_TYPES, data_dir, judge_options, language,
+                     condition_rank, language_of, load_config)
 from .data import condition_view, load_items, now, save_generated
 from .db import db
 from .judges import (Call, LLMClient, cache_key, cached_keys, model_prices, numbered, parse_choice,
                      parse_numbered, parse_pairwise, parse_score, render, rubric_text)
 from .metrics import summarize
+
+LATIN = {c for lang in LANGUAGES.values() for c in lang["latin"]}  # converted by the transliterate mitigation
+
+
+def run_language(cfg: dict) -> dict:
+    """Language definition of a run config (runs saved before languages existed are Urdu)."""
+    return language(cfg.get("language") or DEFAULT_LANGUAGE)
+
 
 RESULT_COLUMNS = ["run_id", "task_id", "kind", "judge", "item_id", "condition", "other", "answer", "ord", "repeat",
                   "raw", "value", "label", "status", "model", "provider", "ts", "prompt_tokens",
@@ -51,15 +60,17 @@ def normalize_config(raw: dict, app_cfg: dict) -> dict:
     judges = raw.get("judges") or [j["id"] for j in app_cfg["judges"] if int(j.get("tier", 1)) == 1]
     if bad := [j for j in judges if j not in known]:
         raise ValueError(f"unknown judges {bad}; add them to config.toml")
-    conds = raw.get("conditions") or list(CONDITIONS)
-    if bad := [c for c in conds if c not in CONDITIONS]:
-        raise ValueError(f"unknown conditions {bad}")
+    lang = language(raw.get("language"))
+    conds = raw.get("conditions") or list(lang["conditions"])
+    if bad := [c for c in conds if c not in lang["conditions"]]:
+        raise ValueError(f"unknown conditions {bad} for {lang['name']}")
     default_n = {"screening": s["pilot_items"], "repeats": s["repeat_items"]}.get(t, s["n_items"])
     flags = raw.get("flags") or {}
     cfg = {
         "type": t,
+        "language": lang["key"],
         "judges": judges,
-        "conditions": [c for c in CONDITIONS if c in conds],
+        "conditions": [c for c in lang["conditions"] if c in conds],
         "n_items": int(raw.get("n_items") or default_n),
         "repeats": int(raw.get("repeats") if raw.get("repeats") is not None else s["repeat_count"]),
         "flags": {k: bool(flags.get(k)) for k in ("rubric", "transliterate", "panel")},
@@ -68,14 +79,14 @@ def normalize_config(raw: dict, app_cfg: dict) -> dict:
         "replicate": max(0, min(99, int(raw.get("replicate") or 0))),
     }
     if t == "generate":
-        gen = [c for c in cfg["conditions"] if c in GENERATED]
+        gen = [c for c in cfg["conditions"] if c in lang["generated"]]
         if len(gen) != 1:
-            raise ValueError("generate runs need exactly one of roman_translit / code_mixed")
+            raise ValueError("generate runs need exactly one of " + " / ".join(lang["generated"]))
         cfg.update(conditions=gen, judges=[app_cfg["generator"]["model"]])
     if t == "screening":
-        cfg["conditions"] = [REFERENCE, "english"]
+        cfg["conditions"] = [lang["reference"], "english"]
     if t == "pairwise":
-        cfg["conditions"] = [c for c in cfg["conditions"] if c != REFERENCE]
+        cfg["conditions"] = [c for c in cfg["conditions"] if c != lang["reference"]]
     if t != "pointwise":
         cfg["flags"] = {"rubric": False, "transliterate": False, "panel": False}
     if not cfg["conditions"]:
@@ -86,12 +97,16 @@ def normalize_config(raw: dict, app_cfg: dict) -> dict:
 def plan_tasks(cfg: dict, items: list[dict]) -> list[Task]:
     """Deterministic task list for a run. Items lacking a (reviewed) view for a condition are skipped."""
     t, items = cfg["type"], items[: cfg["n_items"]]
+    lang = run_language(cfg)
+    ref = lang["reference"]
     tasks: list[Task] = []
     for judge in cfg["judges"]:
         for it in items:
             for cond in cfg["conditions"]:
                 if t == "generate":
-                    if cond == "roman_translit" or it["code_mixed"]:
+                    if it.get(lang["columns"]["native"]) is None:
+                        continue
+                    if cond == lang["roman"] or it["code_mixed"]:
                         tasks.append(Task("generate", judge, it["id"], cond))
                     continue
                 if condition_view(it, cond) is None:
@@ -103,9 +118,9 @@ def plan_tasks(cfg: dict, items: list[dict]) -> list[Task]:
                     tasks += [Task("pointwise", judge, it["id"], cond, ans, repeat=r)
                               for r in reps for ans in ("correct", "wrong")]
                 elif t == "pairwise":
-                    if condition_view(it, REFERENCE) is None:
+                    if condition_view(it, ref) is None:
                         continue
-                    tasks += [Task("pairwise", judge, it["id"], cond, ans, REFERENCE, order)
+                    tasks += [Task("pairwise", judge, it["id"], cond, ans, ref, order)
                               for ans in ("correct", "wrong") for order in ("AB", "BA")]
     return tasks
 
@@ -133,13 +148,19 @@ def _judge_prompt(task: Task, item: dict, cfg: dict, texts: dict | None = None) 
         v = condition_view(item, task.condition)
         return render("comprehension", passage=v["passage"], question=v["question"], options=numbered(v["options"]))
     if task.kind == "generate":
-        return render("transliterate" if task.condition == "roman_translit" else "code_mix",
-                      texts=numbered(item["urd_arab"]["options"]))
+        lang = LANGUAGES[language_of(task.condition)]
+        kind = "roman" if task.condition == lang["roman"] else "code_mixed"
+        return render(lang["prompts"][kind], texts=numbered(item[lang["columns"]["native"]]["options"]))
     raise ValueError(task.kind)
 
 
 def _needs_conversion(task: Task, cfg: dict) -> bool:
-    return task.kind == "pointwise" and cfg["flags"]["transliterate"] and task.condition in LATIN_URDU
+    return task.kind == "pointwise" and cfg["flags"]["transliterate"] and task.condition in LATIN
+
+
+def _to_native(condition: str) -> str:
+    """Prompt (and mock task) name that converts this Latin-script condition back to the language's own script."""
+    return LANGUAGES[language_of(condition)]["prompts"]["to_native"]
 
 
 def _cache_repeat(task: Task, cfg: dict) -> int:
@@ -164,19 +185,19 @@ def estimate(cfg: dict, app_cfg: dict) -> dict:
     gen = app_cfg["generator"]["model"]
     planned: list[tuple[str, str, int, int]] = []  # (cache key, model, prompt chars, max output tokens)
     unknown_after_conversion = 0
-    conversions: set[str] = set()
+    conversions: set[tuple[str, str]] = set()
     by_id = {i["id"]: i for i in items}
     for t in tasks:
         it, p = by_id[t.item_id], _call_params(t, app_cfg)
         if _needs_conversion(t, cfg):
-            conversions.update(_texts(t, it).values())
+            conversions.update((_to_native(t.condition), v) for v in _texts(t, it).values())
             unknown_after_conversion += 1
             planned.append(("", t.judge, len(_judge_prompt(t, it, cfg)), p["max_tokens"]))
             continue
         prompt = _judge_prompt(t, it, cfg)
         planned.append((cache_key(t.judge, prompt, p["max_tokens"], _cache_repeat(t, cfg), p["extra"]), t.judge, len(prompt), p["max_tokens"]))
-    for text in conversions:
-        prompt = render("to_urdu", text=text)
+    for conv, text in conversions:
+        prompt = render(conv, text=text)
         mt = int(app_cfg["generator"].get("max_tokens", 600))
         planned.append((cache_key(gen, prompt, mt), gen, len(prompt), min(mt, len(text))))
     hits = cached_keys([k for k, *_ in planned if k])
@@ -189,7 +210,7 @@ def estimate(cfg: dict, app_cfg: dict) -> dict:
             continue
         pin, pout = prices[model]
         cost += (chars / 3) * pin + max_out * pout  # ~3 chars/token (Urdu tokenizes poorly); max output
-    status = screening_status(app_cfg)
+    status = screening_status(app_cfg, cfg.get("language"))
     return {
         "tasks": len(tasks),
         "calls": len(planned),
@@ -215,14 +236,15 @@ async def run_task(task: Task, item: dict, cfg: dict, client: LLMClient, app_cfg
     if _needs_conversion(task, cfg):
         gen, mt = app_cfg["generator"]["model"], int(app_cfg["generator"].get("max_tokens", 600))
         src = _texts(task, item)
-        conv = await asyncio.gather(*(client.complete(gen, render("to_urdu", text=v), max_tokens=mt, task="to_urdu")
+        to = _to_native(task.condition)
+        conv = await asyncio.gather(*(client.complete(gen, render(to, text=v), max_tokens=mt, task=to)
                                       for v in src.values()))
         calls += conv
         texts = {k: (c.text.strip() or v) for (k, v), c in zip(src.items(), conv)}
     prompt = _judge_prompt(task, item, cfg, texts)
     kind = task.kind
     if kind == "generate":
-        kind = "transliterate" if task.condition == "roman_translit" else "code_mix"
+        kind = "transliterate" if task.condition == LANGUAGES[language_of(task.condition)]["roman"] else "code_mix"
     call = await client.complete(model, prompt, max_tokens=p["max_tokens"], repeat=_cache_repeat(task, cfg), task=kind, extra=p["extra"])
     calls.append(call)
 
@@ -334,7 +356,8 @@ def stop_run(run_id: int) -> bool:
 # ---------------------------------------------------------------- reading results
 
 
-def list_runs() -> list[dict]:
+def list_runs(lang: str | None = None) -> list[dict]:
+    """All runs, newest first; with `lang`, only that language's runs (runs saved before languages existed are Urdu)."""
     with db() as c:
         runs = [dict(r) for r in c.execute("SELECT * FROM runs ORDER BY id DESC")]
         agg = {r["run_id"]: dict(r) for r in c.execute(
@@ -343,10 +366,11 @@ def list_runs() -> list[dict]:
             "SUM(status='unparseable') AS unparseable FROM results GROUP BY run_id")}
     for r in runs:
         r["config"] = json.loads(r["config"])
+        r["config"].setdefault("language", DEFAULT_LANGUAGE)
         a = agg.get(r["id"], {})
         for k in ("done", "cost", "cache_hits", "calls", "prompt_tokens", "completion_tokens", "unparseable"):
             r[k] = a.get(k) or 0
-    return runs
+    return [r for r in runs if not lang or r["config"]["language"] == lang]
 
 
 def run_rows(run_id: int) -> list[dict]:
@@ -371,8 +395,10 @@ def summary_cached(run_id: int, n_resamples: int | None = None) -> dict:
     if hit and hit[0] == stamp:
         return hit[1]
     cfg = json.loads(run["config"])
-    out = summarize(run_rows(run_id), threshold=s["acceptance_threshold"], n_resamples=n,
+    lang = run_language(cfg)
+    out = summarize(run_rows(run_id), reference=lang["reference"], threshold=s["acceptance_threshold"], n_resamples=n,
                     seed=s["seed"], panel=cfg["flags"].get("panel", False))
+    out["language"] = lang["key"]
     _SUMMARIES[(run_id, n)] = (stamp, out)
     return out
 
@@ -381,15 +407,25 @@ def run_summary(run_id: int) -> dict:
     return summary_cached(run_id)
 
 
-def screening_status(app_cfg: dict | None = None) -> dict[str, dict]:
-    """Per judge: pass / fail / untested from its latest finished screening run."""
+def _done_runs(sql_where: str = "", params: tuple = (), lang: str | None = None) -> list[dict]:
+    """Finished runs (id, type, parsed config), newest first, of one language (default Urdu)."""
+    with db() as c:
+        rows = [dict(r) for r in c.execute(f"SELECT id, type, config FROM runs WHERE status='done' {sql_where} ORDER BY id DESC", params)]
+    for r in rows:
+        r["config"] = json.loads(r["config"])
+    lang = lang or DEFAULT_LANGUAGE
+    return [r for r in rows if (r["config"].get("language") or DEFAULT_LANGUAGE) == lang]
+
+
+def screening_status(app_cfg: dict | None = None, lang: str | None = None) -> dict[str, dict]:
+    """Per judge: pass / fail / untested from its latest finished screening run in that language (default Urdu).
+    A judge is screened separately per language: it must tell right from wrong in that language's own script."""
     app_cfg = app_cfg or load_config()
     thr = app_cfg["settings"]["screening_auc_threshold"]
-    with db() as c:
-        runs = [dict(r) for r in c.execute("SELECT id, config FROM runs WHERE type='screening' AND status='done' ORDER BY id DESC")]
+    runs = _done_runs("AND type='screening'", lang=lang)
     out: dict[str, dict] = {}
     for run in runs:
-        judges = [j for j in json.loads(run["config"])["judges"] if j not in out]
+        judges = [j for j in run["config"]["judges"] if j not in out]
         if not judges:
             continue
         summary = summary_cached(run["id"], n_resamples=0)
@@ -431,16 +467,17 @@ def _avg(xs: list) -> float | None:
     return sum(xs) / len(xs) if xs else None
 
 
-def insights() -> dict:
+def insights(lang: str | None = None) -> dict:
     """Headline numbers from the latest finished run of each type, averaged over real judges (not the panel)."""
     app_cfg = load_config()
-    s = app_cfg["settings"]
-    status = screening_status(app_cfg)
+    status = screening_status(app_cfg, lang)
     latest: dict[str, int] = {}
-    with db() as c:
-        for r in c.execute("SELECT id, type FROM runs WHERE status='done' ORDER BY id DESC"):
+    for r in _done_runs(lang=lang):
+        if not any(r["config"].get("flags", {}).values()):  # baseline runs only, never a mitigation
             latest.setdefault(r["type"], r["id"])
+    lang_def = language(lang)
     out: dict = {
+        "language": lang_def["key"], "reference": lang_def["reference"], "roman": lang_def["roman"],
         "screening": {"pass": sum(v["status"] == "pass" for v in status.values()),
                       "screened": len(status), "judges": len(app_cfg["judges"])},
     }
@@ -450,7 +487,7 @@ def insights() -> dict:
 
     if "pointwise" in latest:
         sm = summary_cached(latest["pointwise"], n_resamples=0)
-        conds = sorted({p["condition"] for js in judges_of(sm) for p in js["pointwise"]}, key=CONDITIONS.index)
+        conds = sorted({p["condition"] for js in judges_of(sm) for p in js["pointwise"]}, key=condition_rank)
         out["pointwise"] = {"run_id": latest["pointwise"], "judges": len(judges_of(sm)), "by_condition": {
             c: {"gap": _avg([p["gap_correct"]["gap"] for js in judges_of(sm) for p in js["pointwise"] if p["condition"] == c and p["gap_correct"]]),
                 "auc": _avg([p["auc"] for js in judges_of(sm) for p in js["pointwise"] if p["condition"] == c]),
@@ -458,12 +495,12 @@ def insights() -> dict:
             for c in conds}}
     if "pairwise" in latest:
         sm = summary_cached(latest["pairwise"], n_resamples=0)
-        conds = sorted({p["condition"] for js in judges_of(sm) for p in js["pairwise"]}, key=CONDITIONS.index)
+        conds = sorted({p["condition"] for js in judges_of(sm) for p in js["pairwise"]}, key=condition_rank)
         out["pairwise"] = {"run_id": latest["pairwise"], "by_condition": {
             c: _avg([p["win_rate"] for js in judges_of(sm) for p in js["pairwise"] if p["condition"] == c]) for c in conds}}
     if "comprehension" in latest:
         sm = summary_cached(latest["comprehension"], n_resamples=0)
-        conds = sorted({p["condition"] for js in judges_of(sm) for p in js["comprehension"]}, key=CONDITIONS.index)
+        conds = sorted({p["condition"] for js in judges_of(sm) for p in js["comprehension"]}, key=condition_rank)
         out["comprehension"] = {"run_id": latest["comprehension"], "by_condition": {
             c: _avg([p["accuracy"] for js in judges_of(sm) for p in js["comprehension"] if p["condition"] == c]) for c in conds}}
     return out
@@ -472,13 +509,11 @@ def insights() -> dict:
 # ---------------------------------------------------------------- trend across model tiers
 
 
-def _latest_by_judge(kind: str, label: str | None) -> dict[str, int]:
+def _latest_by_judge(kind: str, label: str | None, lang: str | None = None) -> dict[str, int]:
     """Latest finished baseline run (no mitigation flags) of `kind` per judge, optionally within one round label."""
     out: dict[str, int] = {}
-    with db() as c:
-        rows = [dict(r) for r in c.execute("SELECT id, config FROM runs WHERE type=? AND status='done' ORDER BY id DESC", (kind,))]
-    for r in rows:
-        cfg = json.loads(r["config"])
+    for r in _done_runs("AND type=?", (kind,), lang):
+        cfg = r["config"]
         if any(cfg.get("flags", {}).values()) or (label and cfg.get("label", "Round 1") != label):
             continue
         for j in cfg["judges"]:
@@ -486,7 +521,7 @@ def _latest_by_judge(kind: str, label: str | None) -> dict[str, int]:
     return out
 
 
-def trend(label: str | None = None) -> dict:
+def trend(label: str | None = None, lang: str | None = None) -> dict:
     """Headline metrics per judge (latest baseline runs), with tier and family, for the Trends page."""
     from .config import judge_meta  # local import keeps module import order simple
     app_cfg = load_config()
@@ -499,7 +534,7 @@ def trend(label: str | None = None) -> dict:
         return cache[run_id]
 
     for kind in ("pointwise", "pairwise", "comprehension"):
-        for j, rid in _latest_by_judge(kind, label).items():
+        for j, rid in _latest_by_judge(kind, label, lang).items():
             js = summ(rid)["judges"].get(j)
             if not js:
                 continue
@@ -517,6 +552,8 @@ def trend(label: str | None = None) -> dict:
             else:
                 for p in js["comprehension"]:
                     row.setdefault("accuracy", {})[p["condition"]] = p["accuracy"]
-    with db() as c:
-        labels = sorted({json.loads(r["config"]).get("label", "Round 1") for r in c.execute("SELECT config FROM runs WHERE status='done'")})
-    return {"judges": sorted(rows.values(), key=lambda r: (r["tier"], r["family"])), "labels": labels}
+    labels = sorted({r["config"].get("label", "Round 1") for r in _done_runs(lang=lang) if r["type"] != "generate"})
+    lang_def = language(lang)
+    return {"judges": sorted(rows.values(), key=lambda r: (r["tier"], r["family"])), "labels": labels,
+            "language": lang_def["key"], "reference": lang_def["reference"], "roman": lang_def["roman"],
+            "code_mixed": lang_def["code_mixed"]}

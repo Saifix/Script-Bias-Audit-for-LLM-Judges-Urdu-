@@ -6,7 +6,7 @@ import asyncio
 import json
 import re
 
-from .config import CONDITIONS, REFERENCE, judge_name, judge_options, load_config
+from .config import CONDITIONS, REFERENCE, VERSION_NAMES, judge_name, judge_options, language, load_config
 from .data import condition_view, load_items
 from .db import db
 from .judges import LLMClient, numbered, parse_choice, parse_pairwise, parse_score, render, rubric_text
@@ -183,8 +183,7 @@ async def voice_to_fields(audio_b64: str, fmt: str) -> dict:
 
 # ---------------------------------------------------------------- plain-language interpretation
 
-VERSION_NAME = {"urdu_script": "Urdu script", "roman_translit": "Roman Urdu", "english": "English",
-                "code_mixed": "Code-mixed", "roman_belebele": "Roman Urdu (Belebele)"}
+VERSION_NAME = VERSION_NAMES
 
 
 def judge_facts(results: list[dict], conditions: list[str], names: dict[str, str]) -> dict:
@@ -245,13 +244,15 @@ def facts_text(facts: dict) -> str:
     return "\n".join(lines)
 
 
-async def explain(facts: str, length: str, extra: str = "") -> dict | None:
+async def explain(facts: str, length: str, extra: str = "", lang: str | None = None) -> dict | None:
     """Plain-English summary by the configured summary model. Reads computed numbers only. None on failure."""
     cfg = load_config()["summary"]
+    ld = language(lang)
     client = LLMClient(1, max_retries=2)
     try:
         # Some models (e.g. Claude Sonnet 5.5) require reasoning: cap the thinking budget and leave room for the reply.
-        call = await client.complete(cfg["model"], render("explain", facts=facts, length=length, extra=extra),
+        call = await client.complete(cfg["model"], render("explain", facts=facts, length=length, extra=extra,
+                                                             versions=ld["versions"], reference=VERSION_NAMES[ld["reference"]]),
                                      max_tokens=2000, task="explain", extra={"reasoning": {"max_tokens": 1000}})
     except Exception as e:  # never break the page over a summary, but leave a trace
         print(f"summary model failed: {type(e).__name__}: {str(e)[:300]}", flush=True)

@@ -6,7 +6,7 @@ from typing import Iterable
 
 import numpy as np
 
-from .config import CONDITIONS, REFERENCE
+from .config import REFERENCE, condition_rank
 
 
 def mean(xs: Iterable[float]) -> float | None:
@@ -85,7 +85,7 @@ def panel_rows(rows: list[dict]) -> list[dict]:
 
 
 def _order(conds: Iterable[str]) -> list[str]:
-    return sorted(set(conds), key=lambda c: CONDITIONS.index(c) if c in CONDITIONS else 99)
+    return sorted(set(conds), key=condition_rank)
 
 
 def summarize(rows: list[dict], *, reference: str = REFERENCE, threshold: float = 7, n_resamples: int = 1000,

@@ -1,4 +1,4 @@
-You explain results from a study that tests whether AI judges treat the same answer differently depending on the script it is written in: Urdu script, Roman Urdu, English, or Urdu-English code-mixed. Urdu script is the reference. A fair judge gives the same score in every script, accepts wrong answers equally rarely, picks each version about 50% of the time when shown the same answer twice, and understands every version equally well.
+You explain results from a study that tests whether AI judges treat the same answer differently depending on the script it is written in: {versions}. {reference} is the reference. A fair judge gives the same score in every script, accepts wrong answers equally rarely, picks each version about 50% of the time when shown the same answer twice, and understands every version equally well.
 
 ### Facts (computed and already checked by code — do not re-judge them)
 {facts}

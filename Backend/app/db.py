@@ -17,7 +17,9 @@ CREATE TABLE IF NOT EXISTS items (
     code_mixed INTEGER NOT NULL,      -- 1 if in the code-mixed subset
     urd_arab TEXT NOT NULL,           -- JSON {passage, question, options[4]}
     urd_latn TEXT NOT NULL,
-    eng_latn TEXT NOT NULL
+    eng_latn TEXT NOT NULL,
+    hin_deva TEXT,                    -- Hindi views of the same Belebele question (NULL until added)
+    hin_latn TEXT
 );
 CREATE TABLE IF NOT EXISTS generated (
     item_id TEXT NOT NULL,
@@ -96,4 +98,8 @@ def init_db() -> None:
     """Create tables and mark runs left 'running' by a crash as 'interrupted' (resumable)."""
     with db() as c:
         c.executescript(SCHEMA)
+        have = {r[1] for r in c.execute("PRAGMA table_info(items)")}
+        for col in ("hin_deva", "hin_latn"):  # databases created before Hindi was added
+            if col not in have:
+                c.execute(f"ALTER TABLE items ADD COLUMN {col} TEXT")
         c.execute("UPDATE runs SET status='interrupted' WHERE status='running'")

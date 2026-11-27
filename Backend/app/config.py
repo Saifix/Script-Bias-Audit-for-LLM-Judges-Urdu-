@@ -16,6 +16,53 @@ GENERATED = ["roman_translit", "code_mixed"]  # LLM-generated, need human review
 LATIN_URDU = ["roman_translit", "code_mixed"]  # converted by the transliterate mitigation
 RUN_TYPES = ["generate", "screening", "comprehension", "pointwise", "pairwise", "repeats"]
 
+# The study is run separately per language on the same Belebele questions. Each language has its own four versions;
+# "english" is the same text in every language. Condition names are unique across languages (except "english"), so a
+# condition alone says which language it belongs to. Runs without a language (all early runs) are Urdu.
+LANGUAGES: dict[str, dict] = {
+    "urdu": {
+        "name": "Urdu", "reference": "urdu_script", "conditions": CONDITIONS,
+        "roman": "roman_translit", "code_mixed": "code_mixed", "generated": GENERATED, "latin": LATIN_URDU,
+        "belebele": {"native": "urd_Arab", "roman": "urd_Latn"}, "columns": {"native": "urd_arab", "roman": "urd_latn"},
+        "prompts": {"roman": "transliterate", "code_mixed": "code_mix", "to_native": "to_urdu"},
+        "versions": "Urdu script, Roman Urdu, English, or Urdu-English code-mixed",
+    },
+    "hindi": {
+        "name": "Hindi", "reference": "hindi_script",
+        "conditions": ["hindi_script", "roman_hindi", "english", "hindi_code_mixed"],
+        "roman": "roman_hindi", "code_mixed": "hindi_code_mixed",
+        "generated": ["roman_hindi", "hindi_code_mixed"], "latin": ["roman_hindi", "hindi_code_mixed"],
+        "belebele": {"native": "hin_Deva", "roman": "hin_Latn"}, "columns": {"native": "hin_deva", "roman": "hin_latn"},
+        "prompts": {"roman": "transliterate_hindi", "code_mixed": "code_mix_hindi", "to_native": "to_hindi"},
+        "versions": "Hindi script (Devanagari), Roman Hindi, English, or Hindi-English code-mixed (Hinglish)",
+    },
+}
+DEFAULT_LANGUAGE = "urdu"
+ALL_CONDITIONS = list(dict.fromkeys(c for lang in LANGUAGES.values() for c in lang["conditions"]))
+# display order: a version's position within its own language (reference first, English third)
+CONDITION_ORDER = {c: i for lang in LANGUAGES.values() for i, c in enumerate(lang["conditions"])}
+
+
+def condition_rank(c: str) -> int:
+    return CONDITION_ORDER.get(c, 99)
+ALL_GENERATED = [c for lang in LANGUAGES.values() for c in lang["generated"]]
+VERSION_NAMES = {"urdu_script": "Urdu script", "roman_translit": "Roman Urdu", "english": "English",
+                 "code_mixed": "Code-mixed", "roman_belebele": "Roman Urdu (Belebele)",
+                 "hindi_script": "Hindi script", "roman_hindi": "Roman Hindi", "hindi_code_mixed": "Code-mixed (Hinglish)"}
+
+
+def language(name: str | None) -> dict:
+    """Definition of a study language; None means the default (Urdu). Raises ValueError for an unknown one."""
+    key = name or DEFAULT_LANGUAGE
+    if key not in LANGUAGES:
+        raise ValueError(f"language must be one of {list(LANGUAGES)}")
+    return {"key": key, **LANGUAGES[key]}
+
+
+def language_of(condition: str) -> str:
+    """The language a (non-English) condition belongs to."""
+    return next((k for k, v in LANGUAGES.items() if condition in v["conditions"] and condition != "english"), DEFAULT_LANGUAGE)
+
 DEFAULTS = {
     "seed": 13,
     "n_items": 300,
