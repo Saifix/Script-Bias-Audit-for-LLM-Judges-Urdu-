@@ -18,15 +18,16 @@ function Cell({ f, version }: { f?: Finding; version: string }) {
 }
 
 /** Plain-language scorecard: four yes/no questions per judge, decided by code from 95% confidence intervals. */
-export function Scorecard({ findings }: { findings: Finding[] }) {
+export function Scorecard({ findings, reference = "urdu_script" }: { findings: Finding[]; reference?: string }) {
   const versions = [...new Set(findings.map((f) => f.version))];
-  const [version, setVersion] = useState(versions.includes("roman_translit") ? "roman_translit" : versions[0]);
+  const roman = versions.find((v) => v.startsWith("roman"));
+  const [version, setVersion] = useState(roman ?? versions[0]);
   const judges = [...new Map(findings.map((f) => [f.judge, f])).values()];
   if (!findings.length) return null;
   const find = (j: string, kind: Finding["kind"]) => findings.find((f) => f.judge === j && f.kind === kind && f.version === version);
   const cols: [Finding["kind"], string][] = [
     ["score_gap", "Scores the right answer lower?"],
-    ["preference", "Prefers the Urdu-script version?"],
+    ["preference", `Prefers the ${label(reference)} version?`],
     ["comprehension", "Understands it less?"],
     ["accept_wrong", "Lets wrong answers through more?"],
   ];
@@ -34,7 +35,7 @@ export function Scorecard({ findings }: { findings: Finding[] }) {
   return (
     <div className="tile">
       <div className="row between" style={{ marginBottom: 6 }}>
-        <p className="chart-title" style={{ margin: 0 }}>Scorecard — is {label(version)} treated like Urdu script?</p>
+        <p className="chart-title" style={{ margin: 0 }}>Scorecard — is {label(version)} treated like {label(reference)}?</p>
         <Segmented value={version} onChange={setVersion} options={versions.map((v) => ({ value: v, label: label(v) }))} />
       </div>
       <p className="chart-sub">“Biased” means a real difference against {label(version)} (95% confidence, decided by code). “Fair” means no clear difference.</p>

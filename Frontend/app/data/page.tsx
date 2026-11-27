@@ -1,21 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { ErrorNote, Header } from "../../components/ui";
-import { label, RTL, useApi } from "../../lib/api";
+import { label, LANGS, RTL, scriptClass, useApi, useLang, type LangInfo } from "../../lib/api";
 
 type View = { passage: string; question: string; options: string[]; status: string } | null;
 type Item = { id: string; pos: number; correct_idx: number; wrong_idx: number; link: string; views: Record<string, View> };
 
-const VERSIONS = ["urdu_script", "roman_translit", "english", "code_mixed"] as const;
-const SOURCE: Record<string, string> = {
-  urdu_script: "Belebele",
-  roman_translit: "Question: Belebele · answers: Claude Opus 5.5",
-  english: "Belebele",
-  code_mixed: "Question: Belebele · answers: Claude Opus 5.5",
-};
+const GENERATED_SOURCE = "Question: Belebele · answers: Claude Opus 5.5";
+const source = (c: string, L: LangInfo) => (c === L.roman || c === L.codeMixed ? GENERATED_SOURCE : "Belebele");
 const PAGE = 10;
 
-function Question({ it }: { it: Item }) {
+function Question({ it, L }: { it: Item; L: LangInfo }) {
+  const VERSIONS = L.conditions;
   return (
     <div className="tile">
       <div className="row between" style={{ marginBottom: 14 }}>
@@ -31,10 +28,10 @@ function Question({ it }: { it: Item }) {
             {VERSIONS.map((c) => {
               const v = it.views[c];
               const rtl = RTL.has(c);
-              const cls = rtl ? "urdu" : "";
+              const cls = scriptClass(c);
               return (
                 <tr key={c}>
-                  <td><b>{label(c)}</b><div className="faint">{SOURCE[c]}</div></td>
+                  <td><b>{label(c)}</b><div className="faint">{source(c, L)}</div></td>
                   {v ? (
                     <>
                       <td className={cls} dir={rtl ? "rtl" : "ltr"}>{v.question}</td>
@@ -60,7 +57,7 @@ function Question({ it }: { it: Item }) {
             return (
               <div key={c} className="cond-cell">
                 <span className="eyebrow" style={{ margin: 0 }}>{label(c)}</span>
-                <p className={rtl ? "urdu" : ""} dir={rtl ? "rtl" : "ltr"} style={{ margin: "6px 0 0" }}>{v?.passage ?? "–"}</p>
+                <p className={scriptClass(c)} dir={rtl ? "rtl" : "ltr"} style={{ margin: "6px 0 0" }}>{v?.passage ?? "–"}</p>
               </div>
             );
           })}
@@ -71,24 +68,29 @@ function Question({ it }: { it: Item }) {
 }
 
 export default function DataPage() {
+  const [lang, setLang] = useLang();
+  const L = LANGS[lang];
   const [offset, setOffset] = useState(0);
   const [jump, setJump] = useState("");
-  const items = useApi<{ total: number; items: Item[] }>(`/items?offset=${offset}&limit=${PAGE}`);
+  const items = useApi<{ total: number; items: Item[] }>(`/items?language=${lang}&offset=${offset}&limit=${PAGE}`);
+  useEffect(() => setOffset(0), [lang]);
   const total = items.data?.total ?? 0;
 
   return (
     <>
       <Header eyebrow="Data" title="The questions"
-        lede="300 reading-comprehension questions. Each one exists in four versions — Urdu script, Roman Urdu, English and code-mixed — with the same four answer options. The correct answer is marked ✓." />
+        lede={`300 reading-comprehension questions, the same in both studies. In the ${L.name} study each one exists in four versions — ${L.conditions.map(label).join(", ")} — with the same four answer options. The correct answer is marked ✓.`} />
+
+      <LanguageSwitch value={lang} onChange={setLang} />
 
       <div className="tile flat" style={{ marginBottom: 20 }}>
         <div className="row" style={{ gap: 28, alignItems: "flex-start" }}>
           <div style={{ flex: "1 1 300px" }}>
             <b>Where each version comes from</b>
             <p className="muted" style={{ margin: "4px 0 0" }}>
-              Urdu script and English: the Belebele benchmark. Roman Urdu and code-mixed: the passage and question are
-              Belebele&apos;s Roman Urdu text; the four answers were written by Claude Opus 5.5 (high effort) — a faithful
-              word-by-word transliteration, and a version with some nouns switched to English.
+              {label(L.reference)} and English: the Belebele benchmark. {label(L.roman)} and code-mixed: the passage and
+              question are Belebele&apos;s {label(L.roman)} text; the four answers were written by Claude Opus 5.5 (high
+              effort) — a faithful word-by-word transliteration, and a version with some nouns switched to English.
             </p>
           </div>
           <div style={{ flex: "1 1 260px" }}>
@@ -118,7 +120,7 @@ export default function DataPage() {
       )}
 
       <div className="stack" style={{ gap: 20 }}>
-        {items.data?.items.map((it) => <Question key={it.id} it={it} />)}
+        {items.data?.items.map((it) => <Question key={it.id} it={it} L={L} />)}
       </div>
     </>
   );

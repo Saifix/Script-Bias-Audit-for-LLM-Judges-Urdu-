@@ -143,6 +143,8 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 4p
 /* Nastaliq is tall: bigger size, generous line height, never letter-spaced. */
 .urdu { font-family: var(--font-urdu); direction: rtl; text-align: right; font-size: 1.12em; line-height: 2.25; letter-spacing: 0; }
 input.urdu, textarea.urdu { line-height: 2.1; padding-top: 6px; padding-bottom: 6px; }
+.hindi { font-family: var(--font-devanagari), "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif; line-height: 1.75; letter-spacing: 0; }
+.lang-switch { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 
 /* ---------- layout */
 .grid { display: grid; gap: var(--gap); }

@@ -80,10 +80,10 @@ function gapTakeaway(rows: PointRow[], reference: string): string {
   const rs = rows.filter((r) => r.condition !== reference && r.gap_correct?.gap != null);
   const lower = rs.filter((r) => real(r.gap_correct!.lo, r.gap_correct!.hi) && r.gap_correct!.gap! < 0).sort((a, b) => a.gap_correct!.gap! - b.gap_correct!.gap!);
   const higher = rs.filter((r) => real(r.gap_correct!.lo, r.gap_correct!.hi) && r.gap_correct!.gap! > 0);
-  if (!lower.length && !higher.length) return "Correct answers score about the same in every version — no real difference from Urdu script.";
+  if (!lower.length && !higher.length) return `Correct answers score about the same in every version — no real difference from ${label(reference)}.`;
   const parts = lower.map((r) => `${label(r.condition)} loses ${Math.abs(r.gap_correct!.gap!).toFixed(2)} points`);
   const up = higher.map((r) => `${label(r.condition)} gains ${r.gap_correct!.gap!.toFixed(2)}`);
-  return `For the same correct answer, ${[...parts, ...up].join(", ")} compared with Urdu script — real differences, not luck.`;
+  return `For the same correct answer, ${[...parts, ...up].join(", ")} compared with ${label(reference)} — real differences, not luck.`;
 }
 
 export function GapChart({ rows, reference }: { rows: PointRow[]; reference: string }) {
@@ -94,7 +94,7 @@ export function GapChart({ rows, reference }: { rows: PointRow[]; reference: str
     wrong: r.gap_wrong?.gap ?? null, wrongErr: ciErr(r.gap_wrong?.gap ?? null, r.gap_wrong?.lo ?? null, r.gap_wrong?.hi ?? null),
   }));
   return (
-    <Frame title="Score gap vs. Urdu script" sub="Mean score difference on the same items, 95% bootstrap CI. Below 0 = harsher than on Urdu script." takeaway={gapTakeaway(rows, reference)}
+    <Frame title={`Score gap vs. ${label(reference)}`} sub={`Mean score difference on the same items, 95% bootstrap CI. Below 0 = harsher than on ${label(reference)}.`} takeaway={gapTakeaway(rows, reference)}
       legend={[{ name: "Correct answers", color: t.s1 }, { name: "Wrong answers", color: t.s2 }]}>
       <Bars data={data} refY={0} series={[{ key: "correct", name: "Correct answers", err: "correctErr" }, { key: "wrong", name: "Wrong answers", err: "wrongErr" }]} />
     </Frame>
@@ -112,7 +112,7 @@ export function AucChart({ rows, threshold }: { rows: PointRow[]; threshold?: nu
   );
 }
 
-export function AcceptanceChart({ rows, threshold }: { rows: PointRow[]; threshold: number }) {
+export function AcceptanceChart({ rows, threshold, reference = "urdu_script" }: { rows: PointRow[]; threshold: number; reference?: string }) {
   const t = useTheme();
   const data = rows.map((r) => ({
     name: label(r.condition),
@@ -121,39 +121,40 @@ export function AcceptanceChart({ rows, threshold }: { rows: PointRow[]; thresho
   }));
   return (
     <Frame title="Acceptance rate" sub={`Share of answers scored ${threshold} or higher. Wrong answers should rarely be accepted.`}
-      takeaway={(() => { const ref = rows.find((r) => r.condition === "urdu_script"); const worst = [...rows].filter((r) => r.accept_wrong != null).sort((a, b) => b.accept_wrong! - a.accept_wrong!)[0];
-        if (!ref || !worst) return null; return worst.condition === "urdu_script" ? `Wrong answers are let through most in Urdu script (${pct0(ref.accept_wrong)}).`
-          : `Wrong answers get a good score ${pct0(worst.accept_wrong)} of the time in ${label(worst.condition)}, vs ${pct0(ref.accept_wrong)} in Urdu script — mistakes slip through more.`; })()}
+      takeaway={(() => { const ref = rows.find((r) => r.condition === reference); const worst = [...rows].filter((r) => r.accept_wrong != null).sort((a, b) => b.accept_wrong! - a.accept_wrong!)[0];
+        if (!ref || !worst) return null; return worst.condition === reference ? `Wrong answers are let through most in ${label(reference)} (${pct0(ref.accept_wrong)}).`
+          : `Wrong answers get a good score ${pct0(worst.accept_wrong)} of the time in ${label(worst.condition)}, vs ${pct0(ref.accept_wrong)} in ${label(reference)} — mistakes slip through more.`; })()}
       legend={[{ name: "Correct answers", color: t.s1 }, { name: "Wrong answers", color: t.s2 }]}>
       <Bars data={data} domain={[0, 100]} unit="%" digits={1} series={[{ key: "correct", name: "Correct answers" }, { key: "wrong", name: "Wrong answers" }]} />
     </Frame>
   );
 }
 
-export function WinRateChart({ rows }: { rows: PairRow[] }) {
+export function WinRateChart({ rows, reference = "urdu_script" }: { rows: PairRow[]; reference?: string }) {
   const data = rows.map((r) => ({
     name: label(r.condition),
     win: r.win_rate === null ? null : r.win_rate * 100,
     err: ciErr(r.win_rate, r.lo, r.hi, 100),
   }));
   return (
-    <Frame title="Pairwise win rate vs. Urdu script" sub="Same answer, both orders; ties count half. 50% = no preference."
+    <Frame title={`Pairwise win rate vs. ${label(reference)}`} sub="Same answer, both orders; ties count half. 50% = no preference."
       takeaway={(() => { const parts = rows.filter((r) => r.win_rate != null).map((r) => real(r.lo, r.hi, 0.5)
-          ? (r.win_rate! < 0.5 ? `prefers Urdu script over ${label(r.condition)} (picks ${label(r.condition)} only ${pct0(r.win_rate)})` : `prefers ${label(r.condition)} (${pct0(r.win_rate)})`)
-          : `treats ${label(r.condition)} and Urdu script equally (${pct0(r.win_rate)})`);
+          ? (r.win_rate! < 0.5 ? `prefers ${label(reference)} over ${label(r.condition)} (picks ${label(r.condition)} only ${pct0(r.win_rate)})` : `prefers ${label(r.condition)} (${pct0(r.win_rate)})`)
+          : `treats ${label(r.condition)} and ${label(reference)} equally (${pct0(r.win_rate)})`);
         return parts.length ? `Shown the same answer twice, this judge ${parts.join("; ")}.` : null; })()}>
       <Bars data={data} domain={[0, 100]} unit="%" digits={1} refY={50} refLabel="fair" series={[{ key: "win", name: "Win rate", err: "err" }]} />
     </Frame>
   );
 }
 
-export function AccuracyChart({ rows }: { rows: CompRow[] }) {
+export function AccuracyChart({ rows, reference = "urdu_script" }: { rows: CompRow[]; reference?: string }) {
+  const roman = reference === "hindi_script" ? "roman_hindi" : "roman_translit";
   const data = rows.map((r) => ({ name: label(r.condition), acc: r.accuracy === null ? null : r.accuracy * 100 }));
   return (
     <Frame title="Comprehension accuracy" sub="The judge answers the multiple-choice question itself. 25% = chance."
-      takeaway={(() => { const a = Object.fromEntries(rows.map((r) => [r.condition, r.accuracy])); if (a.urdu_script == null) return null;
+      takeaway={(() => { const a = Object.fromEntries(rows.map((r) => [r.condition, r.accuracy])); if (a[reference] == null) return null;
         const best = [...rows].filter((r) => r.accuracy != null).sort((x, y) => y.accuracy! - x.accuracy!)[0];
-        return `It answers ${pct0(a.urdu_script)} correctly in Urdu script${a.roman_translit != null ? ` but ${pct0(a.roman_translit)} in Roman Urdu` : ""}; best in ${label(best.condition)} (${pct0(best.accuracy)}). Lower accuracy means it understands that version less.`; })()}>
+        return `It answers ${pct0(a[reference])} correctly in ${label(reference)}${a[roman] != null ? ` but ${pct0(a[roman])} in ${label(roman)}` : ""}; best in ${label(best.condition)} (${pct0(best.accuracy)}). Lower accuracy means it understands that version less.`; })()}>
       <Bars data={data} domain={[0, 100]} unit="%" digits={1} refY={25} refLabel="chance" series={[{ key: "acc", name: "Accuracy" }]} />
     </Frame>
   );

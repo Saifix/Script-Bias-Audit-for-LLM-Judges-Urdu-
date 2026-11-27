@@ -1,25 +1,26 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AccuracyChart, AcceptanceChart, AucChart, GapChart, WinRateChart } from "../../components/Charts";
 import { judgeName } from "../../components/JudgePicker";
 import { PlainWords } from "../../components/TestYourself";
 import { Glossary } from "../../components/Glossary";
+import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { Scorecard } from "../../components/Scorecard";
 import { Badge, ErrorNote, Header, Segmented } from "../../components/ui";
-import { fmt, label, useApi, type AppConfig, type Finding, type Gap, type Run, type Summary } from "../../lib/api";
+import { fmt, label, langOf, LANGS, useApi, useLang, type AppConfig, type Finding, type Gap, type LangInfo, type Run, type Summary } from "../../lib/api";
 
 const ci = (g: Gap | null) => (g && g.gap !== null ? `${g.gap.toFixed(2)} [${fmt.num(g.lo)}, ${fmt.num(g.hi)}]` : "–");
 
 // One tab per experiment; a round normally has one run of each.
-const TABS: { key: string; label: string; help: string }[] = [
+const tabsFor = (L: LangInfo): { key: string; label: string; help: string }[] => [
   { key: "pointwise", label: "Scores", help: "Each answer scored 1–10 in every version. Fair = the same score whatever the script." },
   { key: "pairwise", label: "Head-to-head", help: "The same answer shown in two scripts side by side, in both orders. Fair = picks each version 50% of the time." },
   { key: "comprehension", label: "Understanding", help: "The judge answers the multiple-choice question itself. Fair = equally accurate in every version." },
   { key: "repeats", label: "Consistency", help: "The same answers scored again (50 questions). Shows how stable a judge's scores are." },
   { key: "pointwise+rubric", label: "Fix: rubric", help: "Scores again, with the instruction “ignore script, spelling and formality”." },
-  { key: "pointwise+transliterate", label: "Fix: transliterate first", help: "Roman Urdu and code-mixed text converted to Urdu script before judging." },
+  { key: "pointwise+transliterate", label: "Fix: transliterate first", help: `${label(L.roman)} and code-mixed text converted to ${label(L.reference)} before judging.` },
   { key: "pointwise+panel", label: "Fix: judge panel", help: "The average score of all judges in the round, treated as one judge." },
-  { key: "screening", label: "Screening", help: "20 questions: can the judge tell right from wrong answers at all?" },
+  { key: "screening", label: "Screening", help: `20 questions in ${label(L.reference)} and English: can the judge tell right from wrong answers at all?` },
 ];
 const kindOf = (r: Run) => r.type + Object.entries(r.config.flags ?? {}).filter(([, v]) => v).map(([k]) => `+${k}`).join("");
 const roundOf = (r: Run) => r.config.label ?? "Round 1";
@@ -30,23 +31,38 @@ export default function ResultsPage() {
   const [round, setRound] = useState<string>("");
   const [tab, setTab] = useState<string>("");
   const [judge, setJudge] = useState<string>("");
+  const [lang, setLang] = useLang();
+  const L = LANGS[lang];
+  const TABS = tabsFor(L);
+  const opened = useRef(false);
 
-  const done = useMemo(() => (runs.data?.runs ?? []).filter((r) => r.type !== "generate" && r.done > 0), [runs.data]);
+  // Urdu and Hindi tests are never shown in one list: only the selected language's runs are offered
+  const all = useMemo(() => (runs.data?.runs ?? []).filter((r) => r.type !== "generate" && r.done > 0), [runs.data]);
+  const done = useMemo(() => all.filter((r) => langOf(r) === lang), [all, lang]);
   const rounds = useMemo(() => [...new Set([...done].sort((a, b) => a.id - b.id).map(roundOf))], [done]);
   const inRound = done.filter((r) => roundOf(r) === round);
   const tabs = TABS.filter((t) => inRound.some((r) => kindOf(r) === t.key));
   const run = inRound.filter((r) => kindOf(r) === tab).sort((a, b) => b.id - a.id)[0];
   const runId = run?.id ?? null;
 
-  // initial selection: ?run=N, else the latest round and its Scores tab
+  // selection: ?run=N once (switching to that run's language), else the latest round of the selected language
   useEffect(() => {
-    if (round || !done.length) return;
-    const q = Number(new URLSearchParams(window.location.search).get("run"));
-    const r = done.find((x) => x.id === q) ?? [...done].sort((a, b) => b.id - a.id)[0];
-    setRound(roundOf(r));
-    setTab(q && r.id === q ? kindOf(r) : "pointwise");
-  }, [done.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (round && tabs.length && !tabs.some((t) => t.key === tab)) setTab(tabs[0].key); }, [round, tabs.length]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!all.length) return;
+    if (!opened.current) {
+      opened.current = true;
+      const q = Number(new URLSearchParams(window.location.search).get("run"));
+      const r = all.find((x) => x.id === q);
+      if (r) {
+        if (langOf(r) !== lang) setLang(langOf(r));
+        setRound(roundOf(r)); setTab(kindOf(r));
+        return;
+      }
+    }
+    if (!done.length) { if (round) setRound(""); return; }
+    if (round && done.some((r) => roundOf(r) === round)) return;
+    setRound(roundOf([...done].sort((a, b) => b.id - a.id)[0])); setTab("pointwise");
+  }, [all, done, round, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (round && tabs.length && !tabs.some((t) => t.key === tab)) setTab(tabs[0].key); }, [round, tabs.length, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const summary = useApi<Summary>(runId ? `/runs/${runId}/summary` : null, run?.status === "running" ? 10000 : undefined);
   const words = useApi<{ summary: { text: string; name: string } | null; findings?: Finding[] }>(runId && run?.status === "done" ? `/runs/${runId}/explain` : null);
@@ -54,7 +70,7 @@ export default function ResultsPage() {
   const judges = Object.keys(summary.data?.judges ?? {});
   useEffect(() => { if (judges.length && !judges.includes(judge)) setJudge(judges[0]); }, [judges.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const js = summary.data?.judges[judge];
-  const ref = summary.data?.reference ?? "urdu_script";
+  const ref = summary.data?.reference ?? L.reference;
   const threshold = summary.data?.threshold ?? 7;
   const help = TABS.find((t) => t.key === tab)?.help;
   const wordsLoading = !!runId && run?.status === "done" && !words.data && !words.error;
@@ -62,9 +78,12 @@ export default function ResultsPage() {
   return (
     <>
       <Header eyebrow="Results" title="What the judges did"
-        lede="Pick a round, then an experiment. Urdu script is the reference: a fair judge treats every version the same." />
+        lede={`Pick a language, a round, then an experiment. ${label(L.reference)} is the reference: a fair judge treats every version the same.`} />
 
-      {done.length === 0 && runs.data && <div className="tile"><p className="muted" style={{ margin: 0 }}>No results yet. Start an experiment on the Experiments page.</p></div>}
+      <LanguageSwitch value={lang} onChange={(l) => { setLang(l); setJudge(""); }}
+        note={`${L.name} tests only: ${L.conditions.map(label).join(", ")}.`} />
+
+      {done.length === 0 && runs.data && <div className="tile"><p className="muted" style={{ margin: 0 }}>No {L.name} results yet. Start an experiment on the Experiments page.</p></div>}
       {!runs.data && !runs.error && <p className="muted">Loading…</p>}
 
       {rounds.length > 0 && (
@@ -93,7 +112,7 @@ export default function ResultsPage() {
       <div style={{ marginBottom: 20 }}><Glossary /></div>
       {wordsLoading && <div className="tile plain" style={{ marginBottom: 20 }}><p className="eyebrow">Summary</p><p className="muted" style={{ margin: 0 }}>Preparing the summary…</p></div>}
       {words.data?.summary && <div style={{ marginBottom: 20 }}><PlainWords summary={words.data.summary} /></div>}
-      {words.data?.findings && words.data.findings.length > 0 && <div style={{ marginBottom: 24 }}><Scorecard findings={words.data.findings} /></div>}
+      {words.data?.findings && words.data.findings.length > 0 && <div style={{ marginBottom: 24 }}><Scorecard key={runId} findings={words.data.findings} reference={ref} /></div>}
       {runId && !summary.data && !summary.error && <p className="muted">Loading results…</p>}
 
       {judges.length > 0 && (
@@ -111,7 +130,7 @@ export default function ResultsPage() {
               <div className="grid cols-2">
                 {js.pointwise.some((r) => r.condition !== ref) && <GapChart rows={js.pointwise} reference={ref} />}
                 <AucChart rows={js.pointwise} />
-                <AcceptanceChart rows={js.pointwise} threshold={threshold} />
+                <AcceptanceChart rows={js.pointwise} threshold={threshold} reference={ref} />
               </div>
               <div className="tile">
                 <p className="chart-title">Pointwise scores</p>
@@ -143,7 +162,7 @@ export default function ResultsPage() {
 
           {js.pairwise.length > 0 && (
             <div className="grid cols-2">
-              <WinRateChart rows={js.pairwise} />
+              <WinRateChart rows={js.pairwise} reference={ref} />
               <div className="tile">
                 <p className="chart-title">Pairwise comparisons</p>
                 <div className="table-wrap">
@@ -167,7 +186,7 @@ export default function ResultsPage() {
 
           {js.comprehension.length > 0 && (
             <div className="grid cols-2">
-              <AccuracyChart rows={js.comprehension} />
+              <AccuracyChart rows={js.comprehension} reference={ref} />
               <div className="tile">
                 <p className="chart-title">Comprehension</p>
                 <div className="table-wrap">

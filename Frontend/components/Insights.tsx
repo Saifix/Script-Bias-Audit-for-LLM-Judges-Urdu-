@@ -23,19 +23,23 @@ const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).
 
 /** Brief headline cards from the latest finished runs. Presentational, so it renders in the smoke test. */
 export function InsightsView({ data }: { data: Insights }) {
+  const ref = data.reference ?? "urdu_script";
+  const lang = data.language === "hindi" ? "hindi" : "urdu";
   const pw = data.pointwise;
-  const gaps = pw ? Object.entries(pw.by_condition).filter(([c]) => c !== "urdu_script").map(([c, v]) => [c, v.gap] as [string, number | null]) : [];
+  const gaps = pw ? Object.entries(pw.by_condition).filter(([c]) => c !== ref).map(([c, v]) => [c, v.gap] as [string, number | null]) : [];
   const worst = gaps.filter(([, v]) => v != null).sort((a, b) => Math.abs(b[1]!) - Math.abs(a[1]!))[0];
   const pair = data.pairwise ? Object.entries(data.pairwise.by_condition) : [];
   const roman = pair.find(([c]) => c.startsWith("roman")) ?? pair[0];
   const comp = data.comprehension ? Object.entries(data.comprehension.by_condition) : [];
   const ds = data.dataset;
-  const reviewed = (ds.generated.roman_translit?.approved ?? 0) + (ds.generated.code_mixed?.approved ?? 0);
+  const gen = lang === "hindi" ? ["roman_hindi", "hindi_code_mixed"] : ["roman_translit", "code_mixed"];
+  const reviewed = gen.reduce((a, c) => a + (ds.generated[c]?.approved ?? 0), 0);
+  const items = ds.languages?.[lang] ?? ds.items;
 
   return (
     <div className="grid cols-4">
       <div className="tile insight">
-        <span className="k">Score gap vs. Urdu script</span>
+        <span className="k">Score gap vs. {label(ref)}</span>
         {worst ? (
           <>
             <span className="v">{signed(worst[1]!)} <small>pts</small></span>
@@ -50,7 +54,7 @@ export function InsightsView({ data }: { data: Insights }) {
         {roman ? (
           <>
             <span className="v">{fmt.pct(roman[1], 0)} <small>{label(roman[0])}</small></span>
-            <span className="d">How often judges pick it over Urdu script. 50% means no preference.</span>
+            <span className="d">How often judges pick it over {label(ref)}. 50% means no preference.</span>
             <Bars rows={pair} max={1} show={(v) => fmt.pct(v, 0)} />
           </>
         ) : <><span className="v">–</span><Empty text="No pairwise results yet." /></>}
@@ -71,7 +75,7 @@ export function InsightsView({ data }: { data: Insights }) {
         <span className="k">Readiness</span>
         <span className="v">{data.screening.pass}/{data.screening.judges} <small>judges pass</small></span>
         <span className="d">Screening gate: judges must tell right from wrong answers.</span>
-        <span className="d">{fmt.int(ds.items)} questions loaded · {fmt.int(reviewed)} generated versions reviewed.</span>
+        <span className="d">{fmt.int(items)} questions loaded · {fmt.int(reviewed)} generated versions ready.</span>
       </div>
     </div>
   );

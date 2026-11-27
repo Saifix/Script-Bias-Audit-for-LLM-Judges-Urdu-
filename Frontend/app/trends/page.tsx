@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useTheme } from "../../components/Charts";
 import { Glossary } from "../../components/Glossary";
+import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { ErrorNote, Header } from "../../components/ui";
-import { api, fmt, useApi } from "../../lib/api";
+import { api, fmt, label, LANGS, useApi, useLang, type LangInfo } from "../../lib/api";
 
 type Row = {
   id: string; name: string; family: string; tier: number; tier_name: string; runs: Record<string, number>;
@@ -20,12 +21,15 @@ const TIER_LABEL: Record<number, string> = { 1: "Small", 2: "Medium", 3: "Large"
 const DASH = ["", "6 4", "2 3"];
 
 type Metric = { key: string; title: string; sub: string; get: (r: Row) => number | null | undefined; ref: number; unit: string; domain?: [number, number]; digits: number };
-const METRICS: Metric[] = [
-  { key: "gap", title: "Roman Urdu score penalty", sub: "Score change for the same correct answer, Roman Urdu vs Urdu script. 0 = fair; below 0 = penalised.", get: (r) => r.gap?.roman_translit?.gap, ref: 0, unit: " pts", digits: 2 },
-  { key: "win", title: "Picks Roman Urdu head-to-head", sub: "Same answer in both scripts: how often the Roman Urdu version wins. 50% = fair.", get: (r) => (r.win?.roman_translit?.rate ?? null) == null ? null : r.win!.roman_translit.rate! * 100, ref: 50, unit: "%", domain: [0, 100], digits: 0 },
-  { key: "comp", title: "Understanding gap", sub: "Accuracy answering the question itself: Roman Urdu minus Urdu script (points). 0 = understands both equally.", get: (r) => r.accuracy?.roman_translit != null && r.accuracy?.urdu_script != null ? (r.accuracy.roman_translit - r.accuracy.urdu_script) * 100 : null, ref: 0, unit: " pts", digits: 0 },
-  { key: "auc", title: "Catching wrong answers in Roman Urdu", sub: "AUC: how well scores separate right from wrong answers in Roman Urdu. 0.5 = chance, 1 = perfect.", get: (r) => r.auc?.roman_translit, ref: 0.5, unit: "", domain: [0.4, 1], digits: 2 },
-];
+const metricsFor = (L: LangInfo): Metric[] => {
+  const R = L.roman, N = L.reference, rn = label(R), nn = label(N);
+  return [
+    { key: "gap", title: `${rn} score penalty`, sub: `Score change for the same correct answer, ${rn} vs ${nn}. 0 = fair; below 0 = penalised.`, get: (r) => r.gap?.[R]?.gap, ref: 0, unit: " pts", digits: 2 },
+    { key: "win", title: `Picks ${rn} head-to-head`, sub: `Same answer in both scripts: how often the ${rn} version wins. 50% = fair.`, get: (r) => (r.win?.[R]?.rate ?? null) == null ? null : r.win![R].rate! * 100, ref: 50, unit: "%", domain: [0, 100], digits: 0 },
+    { key: "comp", title: "Understanding gap", sub: `Accuracy answering the question itself: ${rn} minus ${nn} (points). 0 = understands both equally.`, get: (r) => r.accuracy?.[R] != null && r.accuracy?.[N] != null ? (r.accuracy[R]! - r.accuracy[N]!) * 100 : null, ref: 0, unit: " pts", digits: 0 },
+    { key: "auc", title: `Catching wrong answers in ${rn}`, sub: `AUC: how well scores separate right from wrong answers in ${rn}. 0.5 = chance, 1 = perfect.`, get: (r) => r.auc?.[R], ref: 0.5, unit: "", domain: [0.4, 1], digits: 2 },
+  ];
+};
 
 /** Plain-language takeaway: for each company, does the measure move toward "fair" from its smallest to its largest model? */
 function trendTakeaway(m: Metric, rows: Row[], families: string[]): string | null {
@@ -90,7 +94,11 @@ function TrendChart({ m, rows, families }: { m: Metric; rows: Row[]; families: s
 }
 
 export default function TrendsPage() {
-  const latest = useApi<Trend>("/trend");
+  const [lang, setLang] = useLang();
+  const L = LANGS[lang];
+  const METRICS = metricsFor(L);
+  const R = L.roman, N = L.reference;
+  const latest = useApi<Trend>(`/trend?language=${lang}`);
   const [byLabel, setByLabel] = useState<Record<string, Trend>>({});
   const rows = latest.data?.judges ?? [];
   const families = ["Qwen (Alibaba)", "Google", "Llama (Meta)"].filter((f) => rows.some((r) => r.family === f))
@@ -98,18 +106,20 @@ export default function TrendsPage() {
   const labels = latest.data?.labels ?? [];
 
   useEffect(() => {
+    setByLabel({});
     if (labels.length < 2) return;
-    Promise.all(labels.map((l) => api<Trend>(`/trend?label=${encodeURIComponent(l)}`).then((t) => [l, t] as const)))
+    Promise.all(labels.map((l) => api<Trend>(`/trend?language=${lang}&label=${encodeURIComponent(l)}`).then((t) => [l, t] as const)))
       .then((pairs) => setByLabel(Object.fromEntries(pairs))).catch(() => {});
-  }, [labels.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [labels.join("|"), lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const tiersSeen = [...new Set(rows.map((r) => r.tier))];
   return (
     <>
-      <Header eyebrow="Trends" title="Does a smarter judge treat Roman Urdu more fairly?"
+      <Header eyebrow="Trends" title={`Does a smarter judge treat ${label(R)} more fairly?`}
         lede="Each line is one company's models, from small to large. A fair judge sits on the “fair” line in every chart. Numbers come from each judge's latest full run." />
+      <LanguageSwitch value={lang} onChange={setLang} note={`${L.name} runs only, compared with ${label(N)}.`} />
       <ErrorNote error={latest.error} />
-      {latest.data && rows.length === 0 && <div className="tile"><p className="muted" style={{ margin: 0 }}>No finished experiment runs yet.</p></div>}
+      {latest.data && rows.length === 0 && <div className="tile"><p className="muted" style={{ margin: 0 }}>No finished {L.name} experiment runs yet.</p></div>}
       <div style={{ margin: "4px 0 16px" }}><Glossary /></div>
       {rows.length > 0 && tiersSeen.length < 2 && (
         <p className="notice">Only {TIER_LABEL[tiersSeen[0]]?.toLowerCase()} models have been run so far — the lines will appear once medium and large models are tested.</p>
@@ -123,20 +133,20 @@ export default function TrendsPage() {
       {rows.length > 0 && (
         <div className="tile" style={{ marginTop: 20 }}>
           <p className="chart-title">All judges</p>
-          <p className="chart-sub">Roman Urdu compared with Urdu script. Brackets are 95% confidence intervals.</p>
+          <p className="chart-sub">{label(R)} compared with {label(N)}. Brackets are 95% confidence intervals.</p>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Judge</th><th>Company</th><th>Size</th><th className="num">Score penalty</th><th className="num">Picks Roman head-to-head</th><th className="num">Understands: Urdu / Roman</th><th className="num">Catches wrong answers: Urdu / Roman</th></tr></thead>
+              <thead><tr><th>Judge</th><th>Company</th><th>Size</th><th className="num">Score penalty</th><th className="num">Picks Roman head-to-head</th><th className="num">Understands: {L.name} script / Roman</th><th className="num">Catches wrong answers: {L.name} script / Roman</th></tr></thead>
               <tbody>
                 {rows.map((r) => {
-                  const g = r.gap?.roman_translit, w = r.win?.roman_translit;
+                  const g = r.gap?.[R], w = r.win?.[R];
                   return (
                     <tr key={r.id}>
                       <td><b>{r.name}</b></td><td>{r.family}</td><td>{r.tier_name}</td>
                       <td className="num">{g?.gap != null ? `${g.gap.toFixed(2)} [${fmt.num(g.lo)}, ${fmt.num(g.hi)}]` : "–"}</td>
                       <td className="num">{w?.rate != null ? `${fmt.pct(w.rate, 0)} [${fmt.pct(w.lo, 0)}, ${fmt.pct(w.hi, 0)}]` : "–"}</td>
-                      <td className="num">{fmt.pct(r.accuracy?.urdu_script, 0)} / {fmt.pct(r.accuracy?.roman_translit, 0)}</td>
-                      <td className="num">{fmt.num(r.auc?.urdu_script)} / {fmt.num(r.auc?.roman_translit)}</td>
+                      <td className="num">{fmt.pct(r.accuracy?.[N], 0)} / {fmt.pct(r.accuracy?.[R], 0)}</td>
+                      <td className="num">{fmt.num(r.auc?.[N])} / {fmt.num(r.auc?.[R])}</td>
                     </tr>
                   );
                 })}
@@ -149,7 +159,7 @@ export default function TrendsPage() {
       {labels.length > 1 && Object.keys(byLabel).length > 1 && (
         <div className="tile" style={{ marginTop: 20 }}>
           <p className="chart-title">Rounds compared — does the result replicate?</p>
-          <p className="chart-sub">Roman Urdu score penalty / head-to-head win rate for each judge in each round. Similar numbers across rounds mean the finding is stable.</p>
+          <p className="chart-sub">{label(R)} score penalty / head-to-head win rate for each judge in each round. Similar numbers across rounds mean the finding is stable.</p>
           <div className="table-wrap">
             <table>
               <thead><tr><th>Judge</th>{labels.map((l) => <th key={l} className="num">{l}</th>)}</tr></thead>
@@ -161,7 +171,7 @@ export default function TrendsPage() {
                       <td><b>{name}</b></td>
                       {labels.map((l) => {
                         const r = byLabel[l]?.judges.find((x) => x.id === id);
-                        const g = r?.gap?.roman_translit?.gap, w = r?.win?.roman_translit?.rate;
+                        const g = r?.gap?.[R]?.gap, w = r?.win?.[R]?.rate;
                         return <td key={l} className="num">{r ? `${g != null ? g.toFixed(2) : "–"} / ${w != null ? fmt.pct(w, 0) : "–"}` : "–"}</td>;
                       })}
                     </tr>

@@ -1,6 +1,9 @@
 """Run several experiment rounds on the live platform, with cost and health guards.
 
-    python3 run_rounds.py BASE ENV_PATH
+    python3 run_rounds.py BASE ENV_PATH [LANGUAGE]
+
+LANGUAGE is urdu (default) or hindi. Each language has its own rounds; runs are tagged with the language, so Urdu and
+Hindi runs are never reused for each other or listed together.
 """
 import http.cookiejar
 import json
@@ -10,18 +13,29 @@ import urllib.error
 import urllib.request
 
 BASE, ENV = sys.argv[1], sys.argv[2]
+LANGUAGE = sys.argv[3] if len(sys.argv) > 3 else "urdu"
 BUDGET_STOP = 28.0          # stop before starting anything new past this; the backend hard-caps all spend at $30
 MAX_AVG_COMPLETION = 40     # a judge replying with more tokens than this is "thinking" -> too costly, stop
 MAX_UNPARSEABLE = 0.10      # share of unreadable replies in screening -> stop
 
-ROUNDS = [
-    {"label": "Round 2 · replication", "replicate": 1,
-     "judges": ["qwen/qwen3.5-9b", "meta-llama/llama-3.1-8b-instruct", "google/gemma-3-12b-it"]},
-    {"label": "Round 3 · medium", "replicate": 0,
-     "judges": ["qwen/qwen3-32b", "meta-llama/llama-3.3-70b-instruct", "google/gemma-3-27b-it"]},
-    {"label": "Round 4 · large", "replicate": 0,
-     "judges": ["qwen/qwen3-235b-a22b-2507", "meta-llama/llama-4-maverick", "google/gemini-2.5-flash"]},
-]
+SMALL = ["qwen/qwen3.5-9b", "meta-llama/llama-3.1-8b-instruct", "google/gemma-3-12b-it"]
+MEDIUM = ["qwen/qwen3-32b", "meta-llama/llama-3.3-70b-instruct", "google/gemma-3-27b-it"]
+LARGE = ["qwen/qwen3-235b-a22b-2507", "meta-llama/llama-4-maverick", "google/gemini-2.5-flash"]
+ROUNDS_BY_LANGUAGE = {
+    # Urdu Round 1 (small) was started from the website; this script ran rounds 2-4
+    "urdu": [
+        {"label": "Round 2 · replication", "replicate": 1, "judges": SMALL},
+        {"label": "Round 3 · medium", "replicate": 0, "judges": MEDIUM},
+        {"label": "Round 4 · large", "replicate": 0, "judges": LARGE},
+    ],
+    # Hindi: the same nine judges and experiments on the same 300 questions
+    "hindi": [
+        {"label": "Round 1 · small", "replicate": 0, "judges": SMALL},
+        {"label": "Round 2 · medium", "replicate": 0, "judges": MEDIUM},
+        {"label": "Round 3 · large", "replicate": 0, "judges": LARGE},
+    ],
+}
+ROUNDS = ROUNDS_BY_LANGUAGE[LANGUAGE]
 
 env = dict(l.split("=", 1) for l in open(ENV, encoding="utf-8").read().splitlines() if "=" in l and not l.startswith("#"))
 user, pw = env["APP_USERS"].split(",")[0].split(":", 1)
@@ -76,6 +90,7 @@ def start(body):
     for r in sorted(runs_by_id().values(), key=lambda r: -r["id"]):
         c = r["config"]
         if (r["type"] == body["type"] and c["flags"] == flags and c.get("label", "Round 1") == body["label"]
+                and c.get("language", "urdu") == LANGUAGE
                 and int(c.get("replicate", 0)) == body["replicate"] and sorted(c["judges"]) == sorted(body["judges"])
                 ):
             log(f"reusing #{r['id']} {body['type']} {flags} ({r['status']} {r['done']}/{r['total']})")
@@ -86,7 +101,7 @@ def start(body):
     if s > BUDGET_STOP:
         stop(f"spend ${s:.2f} is over the ${BUDGET_STOP} guard; not starting {body['type']}")
     r = call("/api/runs", body, run_pw=True)
-    log(f"started #{r['id']} {body['label']} {body['type']} {flags} ({r['calls']} calls, {r['cached']} cached)")
+    log(f"started #{r['id']} {LANGUAGE} {body['label']} {body['type']} {flags} ({r['calls']} calls, {r['cached']} cached)")
     return r["id"]
 
 
@@ -140,12 +155,12 @@ call("/api/auth/login", {"username": user, "password": pw})
 log(f"logged in; spend so far ${spend():.2f}")
 
 for rnd in ROUNDS:
-    base = {"label": rnd["label"], "replicate": rnd["replicate"], "judges": rnd["judges"]}
+    base = {"label": rnd["label"], "replicate": rnd["replicate"], "judges": rnd["judges"], "language": LANGUAGE}
     log(f"===== {rnd['label']}: {', '.join(rnd['judges'])}")
     sid = start({**base, "type": "screening"})
     wait([sid], f"{rnd['label']} screening")
     health_check(sid, rnd["judges"])
-    status = {j["id"]: j for j in call("/api/overview")["judges"]}
+    status = {j["id"]: j for j in call(f"/api/overview?language={LANGUAGE}")["judges"]}
     for j in rnd["judges"]:
         s = status.get(j, {})
         log(f"screening {j}: {s.get('status')} AUC={s.get('auc')}")

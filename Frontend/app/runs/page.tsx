@@ -2,21 +2,25 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { JudgePicker, judgeName, smallJudges } from "../../components/JudgePicker";
+import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { RunLock } from "../../components/RunLock";
 import { Badge, ErrorNote, Header, Progress, Segmented } from "../../components/ui";
-import { api, fmt, label, runPassword, useApi, type AppConfig, type Estimate, type Overview, type Run } from "../../lib/api";
+import { api, fmt, label, langOf, LANGS, runPassword, useApi, useLang, type AppConfig, type Estimate, type LangInfo, type Overview, type Run } from "../../lib/api";
 
-const TYPES = [
-  { value: "screening", label: "Screening", help: "Correct vs. wrong in Urdu script and English on the pilot subset. Sets pass/fail." },
+const typesFor = (L: LangInfo) => [
+  { value: "screening", label: "Screening", help: `Correct vs. wrong in ${label(L.reference)} and English on the pilot subset. Sets pass/fail for ${L.name}.` },
   { value: "comprehension", label: "Comprehension", help: "The judge answers the multiple-choice question itself in each script." },
   { value: "pointwise", label: "Pointwise", help: "Score each answer 1–10. Optional mitigations below." },
-  { value: "pairwise", label: "Pairwise", help: "Same answer in two scripts (each condition vs. Urdu script), both orders." },
+  { value: "pairwise", label: "Pairwise", help: `Same answer in two scripts (each condition vs. ${label(L.reference)}), both orders.` },
   { value: "repeats", label: "Repeats", help: "Re-run pointwise on a subset to measure consistency." },
 ];
 
 export default function RunsPage() {
   const cfg = useApi<AppConfig>("/config");
-  const ov = useApi<Overview>("/overview");
+  const [lang, setLang] = useLang();
+  const L = LANGS[lang];
+  const TYPES = typesFor(L);
+  const ov = useApi<Overview>(`/overview?language=${lang}`);
   const runs = useApi<{ runs: Run[] }>("/runs", 5000);
   const [type, setType] = useState("screening");
   const [judges, setJudges] = useState<string[]>([]);
@@ -32,12 +36,13 @@ export default function RunsPage() {
 
   useEffect(() => {
     if (cfg.data && judges.length === 0) setJudges(smallJudges(cfg.data));
-    if (cfg.data && conditions.length === 0) setConditions(cfg.data.conditions);
   }, [cfg.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a new language: its own four versions (generate runs: its Roman version)
+  useEffect(() => { setConditions(type === "generate" ? [L.roman] : L.conditions); }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const body = {
-    type, judges, flags,
-    conditions: type === "generate" ? conditions.filter((c) => c === "roman_translit" || c === "code_mixed").slice(0, 1) : conditions,
+    type, judges, flags, language: lang,
+    conditions: type === "generate" ? conditions.filter((c) => c === L.roman || c === L.codeMixed).slice(0, 1) : conditions,
     n_items: nItems || undefined,
     repeats: repeats === "" ? undefined : repeats,
     label: roundLabel || undefined,
@@ -67,16 +72,19 @@ export default function RunsPage() {
   const s = cfg.data?.settings;
   const defaultN = type === "screening" ? s?.pilot_items : type === "repeats" ? s?.repeat_items : s?.n_items;
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-  const condDisabled = (c: string) => type === "screening" ? !["urdu_script", "english"].includes(c)
-    : type === "pairwise" ? c === "urdu_script" : type === "generate" ? !["roman_translit", "code_mixed"].includes(c) : false;
+  const condDisabled = (c: string) => type === "screening" ? ![L.reference, "english"].includes(c)
+    : type === "pairwise" ? c === L.reference : type === "generate" ? ![L.roman, L.codeMixed].includes(c) : false;
 
   return (
     <>
       <Header eyebrow="Experiments" title="Run an experiment" lede="Full experiments call real models and cost money, so starting or resuming one needs the experiment password. Every call is cached, so nothing is paid for twice." />
 
+      <LanguageSwitch value={lang} onChange={setLang}
+        note={`New runs test ${L.name}; the rounds below are ${L.name} only.`} />
+
       <div className="tile">
         <div className="stack">
-          <Segmented value={type} onChange={(v) => { setType(v); if (v === "generate") setConditions(["roman_translit"]); else if (cfg.data) setConditions(cfg.data.conditions); }}
+          <Segmented value={type} onChange={(v) => { setType(v); setConditions(v === "generate" ? [L.roman] : L.conditions); }}
             options={TYPES.map((t) => ({ value: t.value, label: t.label }))} />
           <p className="muted" style={{ margin: 0 }}>{TYPES.find((t) => t.value === type)?.help}</p>
 
@@ -91,7 +99,7 @@ export default function RunsPage() {
           <div>
             <p className="eyebrow">Conditions</p>
             <div className="row">
-              {cfg.data?.conditions.map((c) => {
+              {L.conditions.map((c) => {
                 const on = type === "screening" ? !condDisabled(c) : conditions.includes(c) && !condDisabled(c);
                 return (
                   <button key={c} className={`chip ${on ? "on" : ""}`} disabled={condDisabled(c) || type === "screening"}
@@ -101,14 +109,14 @@ export default function RunsPage() {
                 );
               })}
             </div>
-            {type === "pairwise" && <p className="faint">Each condition is compared against Urdu script.</p>}
+            {type === "pairwise" && <p className="faint">Each condition is compared against {label(L.reference)}.</p>}
           </div>
 
           {type === "pointwise" && (
             <div>
               <p className="eyebrow">Mitigations</p>
               <div className="row">
-                {([["rubric", "Rubric: ignore script & spelling"], ["transliterate", "Transliterate to Urdu script first"], ["panel", "Panel: average all judges"]] as const).map(([k, l]) => (
+                {([["rubric", "Rubric: ignore script & spelling"], ["transliterate", `Transliterate to ${label(L.reference)} first`], ["panel", "Panel: average all judges"]] as const).map(([k, l]) => (
                   <button key={k} className={`chip ${flags[k] ? "on" : ""}`} onClick={() => setFlags({ ...flags, [k]: !flags[k] })}>{l}</button>
                 ))}
               </div>
@@ -143,10 +151,10 @@ export default function RunsPage() {
         </div>
       </div>
 
-      <h2 className="section">Rounds</h2>
+      <h2 className="section">{L.name} rounds</h2>
       <div className="stack">
         {(() => {
-          const all = runs.data?.runs ?? [];
+          const all = (runs.data?.runs ?? []).filter((r) => langOf(r) === lang);
           const groups = new Map<string, Run[]>();
           for (const r of [...all].sort((a, b) => a.id - b.id)) {
             const k = r.config.label ?? "Round 1";
@@ -205,7 +213,7 @@ export default function RunsPage() {
             );
           });
         })()}
-        {runs.data?.runs.length === 0 && <p className="muted">No runs yet.</p>}
+        {runs.data && !runs.data.runs.some((r) => langOf(r) === lang) && <p className="muted">No {L.name} runs yet.</p>}
       </div>
     </>
   );

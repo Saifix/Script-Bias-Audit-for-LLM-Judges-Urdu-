@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
 import { InsightsView } from "../components/Insights";
+import { LanguageSwitch } from "../components/LanguageSwitch";
 import { TestYourself } from "../components/TestYourself";
 import { ErrorNote, Header } from "../components/ui";
-import { useApi, type Insights } from "../lib/api";
+import { LANGS, useApi, useLang, type Insights } from "../lib/api";
 
 export default function HomePage() {
-  const { data, error } = useApi<Insights>("/insights", 15000);
+  const [lang, setLang] = useLang();
+  const { data, error } = useApi<Insights>(`/insights?language=${lang}`, 15000);
   return (
     <>
       <Header eyebrow="Script-bias audit" title="Is the AI judge fair to Roman Urdu?"
@@ -17,7 +19,8 @@ export default function HomePage() {
         <Link href="/findings" className="btn secondary small">Read the full findings →</Link>
       </div>
       <h2 className="section" style={{ marginTop: 0 }}>Latest numbers</h2>
-      {data ? <InsightsView data={data} /> : error ? <ErrorNote error={error} /> : <p className="muted">Loading…</p>}
+      <LanguageSwitch value={lang} onChange={setLang} note={`From the latest ${LANGS[lang].name} runs.`} />
+      {data && data.language === lang ? <InsightsView data={data} /> : error ? <ErrorNote error={error} /> : <p className="muted">Loading…</p>}
       <div style={{ marginTop: 24 }}><TestYourself /></div>
     </>
   );

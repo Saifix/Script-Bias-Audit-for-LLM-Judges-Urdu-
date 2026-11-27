@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Inter, Noto_Nastaliq_Urdu, Noto_Sans_Devanagari } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "../components/ui";
 import "./globals.css";
@@ -8,10 +8,11 @@ import "./globals.css";
 // Inter is the closest match everywhere else. Urdu uses Noto Nastaliq Urdu, the Nastaliq face Apple ships for Urdu.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-nastaliq", display: "swap" });
+const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-devanagari", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Script-Bias Audit",
-  description: "Is the AI judge fair to Roman Urdu? Measuring script bias in LLM judges.",
+  description: "Is the AI judge fair to Roman Urdu and Roman Hindi? Measuring script bias in LLM judges.",
   robots: { index: false, follow: false },
 };
 
@@ -26,7 +27,7 @@ const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.docu
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${inter.variable} ${nastaliq.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${inter.variable} ${nastaliq.variable} ${devanagari.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
