@@ -1,4 +1,4 @@
-# Script-Bias Audit for LLM Judges (Urdu and Hindi) — Full Report
+# Script-Bias Audit for LLM Judges (Urdu, Hindi, Nepali) — Full Report
 
 *Is the AI judge fair to Roman Urdu? Measuring script bias in LLM judges.*  
 2601 SSE Responsible AI Engineering, LUMS — Syed Sheraz Anjum (25240017), Saif ur Rehman (24280071), Hussnain Ali Murtaza (25280069), Junaid Tariq (25280044), Mukhammad Khasnen (25280090).
@@ -11,7 +11,7 @@
 3. Process and method
 4. Metrics (what each number means)
 5. Results
-6. Second language: Hindi
+6. Other languages: Hindi and Nepali
 7. Observations
 8. Why does this happen?
 9. Impact
@@ -30,7 +30,7 @@ We showed LLM judges the **same answer** written four ways — Urdu script, Roma
 - **Bigger models are better judges but not fairer scorers:** the large-model panel penalty (-0.92) is the largest of all rounds.
 - **Judges understand Roman Urdu less well** (about 15 points lower accuracy for most) and **let more wrong Roman Urdu answers through**.
 - **Converting Roman Urdu to Urdu script before judging is the most effective fix**; an "ignore spelling" rubric mostly makes judges more lenient, and a judge panel does not cancel the bias.
-- **Hindi is different (§6).** Repeating the test in Hindi on the same questions, **no judge clearly penalises Roman Hindi** and judges understand it as well as Hindi script — yet they still prefer the Hindi-script version side by side and favour English over Hindi. Roman Hindi is far more common online than Roman Urdu, which points to familiarity as the cause.
+- **Hindi and Nepali (§6).** On the same questions, **no judge clearly penalises Roman Hindi**, but **7 of 9 penalise Roman Nepali** — although Hindi and Nepali share the Devanagari script. Roman Hindi (Hinglish) is very common online, Roman Nepali and Roman Urdu are not: the bias follows how familiar the written form is to the model.
 
 ## 2. Research question
 
@@ -294,82 +294,113 @@ How many tokens each model's tokenizer needed for the same pointwise prompt in e
 
 Token counts do not line up with the penalty. For the Llama and Qwen3 models, Urdu script needs about 35–40% **more** tokens than Roman Urdu; for Gemma, Roman Urdu needs about 15% more; for Qwen 3.5 9B they are equal. Yet every one of these judges penalises Roman Urdu, so the penalty is not explained by how many pieces the text is split into. (Token counts are not available for Gemini 2.5 Flash and Llama 4 Maverick.)
 
-## 6. Second language: Hindi
+## 6. Other languages: Hindi and Nepali
 
-To see whether the Roman Urdu result is specific to Urdu, we ran the **same test in Hindi**: Hindi script (Devanagari), Roman Hindi, English and Hindi–English code-mixed text (Hinglish), with the same nine judges and all experiments (screening, scores, head-to-head, comprehension, consistency and the fixes). To save budget it used the **first 100 of the same 300 sampled questions**, so every comparison below uses those 100 questions for **both** languages (the Urdu numbers in this section are recomputed on them and differ slightly from §5).
+To see whether the Roman Urdu result is specific to Urdu, we ran the **same test in two more languages**, both written in Devanagari: **Hindi** (Hindi script, Roman Hindi, English, Hinglish) and **Nepali** (Nepali script, Roman Nepali, English, code-mixed Nepali). Same nine judges, all experiments (screening, scores, head-to-head, comprehension, consistency, fixes). To save budget each used the **first 100 of the same 300 questions**, so every comparison below uses those 100 questions for **all** languages (Urdu numbers in this section are recomputed on them and differ slightly from §5). Hindi and Nepali are a useful pair: same script, but far more Roman Hindi (Hinglish) than Roman Nepali exists online.
 
-- **Data:** Belebele `hin_Deva` and `hin_Latn` for the same questions (all 300 have both, with the same correct answer). As for Urdu, Belebele's own Roman Hindi answers are reworded (224 of 300 items differ in word count), so the Roman Hindi and Hinglish answer options were written by Claude Opus 5.5 (high effort) — a word-by-word transliteration and a version with selected nouns in English — and checked automatically (`Backend/generated/opus-5.5-high-hindi.json`). English is the same text as in the Urdu study, so those judge calls were reused from the cache.
-- **Runs:** 24 runs (#43–#66), three rounds (small, medium, large), about 55,000 judgements for **$2.87**.
-- **Screening (Hindi script, 20 questions, AUC > 0.7):** Llama 3.1 8B failed (0.49) and Gemma 3 12B failed (0.64); Qwen 3.5 9B passed narrowly (0.72); all medium and large judges passed (0.74–0.84). Hindi script is harder to judge than English for every judge (English 0.75–0.99).
+- **Data:** Belebele `hin_Deva`/`hin_Latn` and `npi_Deva`/`npi_Latn` for the same questions (all 300 have both, with the same correct answer). As for Urdu, Belebele's own romanised answers are reworded (Hindi 224, Nepali 222 of 300 items differ in word count), so the Roman and code-mixed answer options were written by Claude Opus 5.5 (high effort) and checked automatically (`Backend/generated/opus-5.5-high-hindi.json`, `opus-5.5-high-nepali.json`). English is the same text as in the Urdu study, so those judge calls were reused from the cache.
+- **Runs:** Hindi #43–#66 ($2.87), Nepali #67–#90 ($2.98); three rounds each, about 55,000 judgements per language.
+- **Screening (native script, 20 questions, AUC > 0.7).** Hindi: Llama 3.1 8B (0.49) and Gemma 3 12B (0.64) failed. Nepali: Llama 3.1 8B (0.60), Gemma 3 12B (0.69) and Gemma 3 27B (0.695) failed. All other judges passed (Hindi 0.72–0.84, Nepali 0.71–0.93). Every judge separates right from wrong far better in English (0.75–0.99).
 
-### 6.1 Score gaps vs the native script (same 100 questions)
+### 6.1 Roman-script score gap vs the native script (same 100 questions)
 
-Score change for the same correct answer, relative to Urdu script (Urdu) or Hindi script (Hindi). **Bold** = real difference (95% CI excludes 0).
+Score change for the same correct answer, Roman version vs the language's own script. **Bold** = real difference (95% CI excludes 0). ⚑ = failed screening in that language.
 
-| Judge | Size | Roman Urdu | Roman Hindi | Code-mixed (Urdu) | Hinglish | English (vs Urdu) | English (vs Hindi) |
-|---|---|---|---|---|---|---|---|
-| Gemma 3 12B ⚑ | small | **−0.76 [−1.35, −0.22]** | −0.29 [−0.93, +0.37] | **−1.16 [−1.82, −0.53]** | −0.48 [−1.12, +0.23] | +0.53 [−0.07, +1.13] | **+1.73 [+1.02, +2.45]** |
-| Llama 3.1 8B ⚑ | small | −0.14 [−0.62, +0.32] | −0.29 [−0.87, +0.31] | −0.22 [−0.70, +0.19] | −0.39 [−0.94, +0.19] | −0.06 [−0.65, +0.42] | +0.10 [−0.57, +0.76] |
-| Qwen 3.5 9B | small | −0.11 [−0.64, +0.43] | −0.36 [−1.08, +0.37] | −0.42 [−1.03, +0.18] | −0.49 [−1.18, +0.21] | +0.30 [−0.35, +0.95] | **+0.98 [+0.25, +1.69]** |
-| Gemma 3 27B | medium | **−1.20 [−1.81, −0.58]** | −0.41 [−0.85, +0.04] | **−1.18 [−1.78, −0.52]** | **−0.74 [−1.24, −0.24]** | −0.03 [−0.64, +0.59] | +0.61 [−0.06, +1.31] |
-| Llama 3.3 70B | medium | −0.22 [−0.83, +0.42] | +0.42 [−0.11, +0.99] | −0.24 [−0.85, +0.37] | +0.23 [−0.31, +0.80] | +0.34 [−0.21, +0.88] | **+1.12 [+0.59, +1.67]** |
-| Qwen3 32B | medium | **−0.70 [−1.08, −0.30]** | −0.25 [−0.68, +0.15] | **−1.06 [−1.51, −0.64]** | **−0.46 [−0.89, −0.06]** | **+1.42 [+1.05, +1.77]** | **+1.77 [+1.29, +2.30]** |
-| Gemini 2.5 Flash | large | **−1.00 [−1.62, −0.40]** | −0.01 [−0.49, +0.48] | **−1.47 [−2.17, −0.80]** | −0.19 [−0.75, +0.40] | +0.42 [−0.03, +0.87] | **+1.71 [+1.11, +2.30]** |
-| Llama 4 Maverick | large | **−0.72 [−1.15, −0.28]** | −0.49 [−1.09, +0.07] | **−0.94 [−1.45, −0.47]** | **−0.83 [−1.36, −0.31]** | **+0.60 [+0.21, +0.98]** | **+1.44 [+0.95, +1.95]** |
-| Qwen3 235B | large | **−0.87 [−1.35, −0.38]** | −0.51 [−1.06, +0.01] | **−1.07 [−1.54, −0.56]** | −0.43 [−0.90, +0.05] | **+1.33 [+0.84, +1.86]** | **+2.14 [+1.56, +2.69]** |
-
-⚑ Llama 3.1 8B failed screening in both languages; Gemma 3 12B failed the Hindi screening only.
-
-Real Roman penalties: **Urdu 6 of 9 judges, Hindi 0 of 9**. Real code-mixed penalties: Urdu 6 of 9, Hindi 3 of 9. English scored really higher than the native script: Urdu 3 of 9, Hindi 7 of 9.
-
-### 6.2 Panel (average of the round's judges)
-
-| Size | Roman Urdu | Roman Hindi | Code-mixed (Urdu) | Hinglish |
+| Judge | Size | Roman Urdu | Roman Hindi | Roman Nepali |
 |---|---|---|---|---|
-| small | **−0.34 [−0.63, −0.04]** | −0.31 [−0.67, +0.04] | **−0.60 [−0.92, −0.30]** | **−0.45 [−0.83, −0.09]** |
-| medium | **−0.71 [−1.06, −0.31]** | −0.08 [−0.36, +0.24] | **−0.83 [−1.18, −0.46]** | −0.32 [−0.65, +0.03] |
-| large | **−0.86 [−1.22, −0.55]** | −0.34 [−0.70, +0.07] | **−1.16 [−1.54, −0.81]** | **−0.48 [−0.86, −0.07]** |
+| Gemma 3 12B | small | **−0.76 [−1.35, −0.22]** | −0.29 [−0.93, +0.37] ⚑ | **−1.33 [−2.04, −0.55]** ⚑ |
+| Llama 3.1 8B | small | −0.14 [−0.62, +0.32] ⚑ | −0.29 [−0.87, +0.31] ⚑ | **−0.73 [−1.14, −0.30]** ⚑ |
+| Qwen 3.5 9B | small | −0.11 [−0.64, +0.43] | −0.36 [−1.08, +0.37] | −0.63 [−1.52, +0.14] |
+| Gemma 3 27B | medium | **−1.20 [−1.81, −0.58]** | −0.41 [−0.85, +0.04] | **−1.68 [−2.42, −0.92]** ⚑ |
+| Llama 3.3 70B | medium | −0.22 [−0.83, +0.42] | +0.42 [−0.11, +0.99] | **−0.70 [−1.23, −0.19]** |
+| Qwen3 32B | medium | **−0.70 [−1.08, −0.30]** | −0.25 [−0.68, +0.15] | **−0.87 [−1.30, −0.48]** |
+| Gemini 2.5 Flash | large | **−1.00 [−1.62, −0.40]** | −0.01 [−0.49, +0.48] | −0.62 [−1.36, +0.13] |
+| Llama 4 Maverick | large | **−0.72 [−1.15, −0.28]** | −0.49 [−1.09, +0.07] | **−1.12 [−1.59, −0.60]** |
+| Qwen3 235B | large | **−0.87 [−1.35, −0.38]** | −0.51 [−1.06, +0.01] | **−0.96 [−1.47, −0.46]** |
 
-### 6.3 Head-to-head, understanding and error detection
+Judges with a real Roman penalty: **Urdu 6 of 9**, **Hindi 0 of 9**, **Nepali 7 of 9**.
 
-Picks = how often the Roman version wins when shown next to the native-script version (50% fair; **bold** = real). Understanding = comprehension accuracy, Roman minus native script (percentage points). AUC = error detection.
+### 6.2 Code-mixed and English vs the native script
 
-| Judge | Picks Roman Urdu | Picks Roman Hindi | Understanding: Urdu | Understanding: Hindi | AUC Urdu script → Roman | AUC Hindi script → Roman | Hindi: wrong accepted (script / Roman) |
-|---|---|---|---|---|---|---|---|
-| Gemma 3 12B | **38%** | **41%** | −12 | +2 | 0.69 → 0.60 | 0.65 → 0.62 | 38% / 41% |
-| Llama 3.1 8B | **44%** | 48% | −18 | −10 | 0.49 → 0.55 | 0.60 → 0.54 | 69% / 68% |
-| Qwen 3.5 9B | **13%** | **20%** | −21 | +12 | 0.63 → 0.63 | 0.62 → 0.61 | 32% / 37% |
-| Gemma 3 27B | **38%** | **34%** | −15 | +2 | 0.72 → 0.63 | 0.72 → 0.68 | 42% / 42% |
-| Llama 3.3 70B | **17%** | **29%** | −13 | −2 | 0.77 → 0.66 | 0.73 → 0.72 | 33% / 43% |
-| Qwen3 32B | **26%** | **23%** | −24 | +4 | 0.72 → 0.66 | 0.74 → 0.68 | 29% / 37% |
-| Gemini 2.5 Flash | **47%** | **48%** | −8 | +1 | 0.88 → 0.80 | 0.78 → 0.77 | 19% / 18% |
-| Llama 4 Maverick | 49% | **48%** | −19 | −12 | 0.80 → 0.64 | 0.74 → 0.69 | 25% / 26% |
-| Qwen3 235B | **23%** | **32%** | −22 | −2 | 0.79 → 0.69 | 0.74 → 0.70 | 9% / 11% |
+| Judge | Code-mixed Urdu | Hinglish | Code-mixed Nepali | English (vs Urdu script) | English (vs Hindi script) | English (vs Nepali script) |
+|---|---|---|---|---|---|---|
+| Gemma 3 12B | **−1.16 [−1.82, −0.53]** | −0.48 [−1.12, +0.23] | **−1.91 [−2.64, −1.15]** | +0.53 [−0.07, +1.13] | **+1.73 [+1.02, +2.45]** | **+1.38 [+0.69, +2.09]** |
+| Llama 3.1 8B | −0.22 [−0.70, +0.19] | −0.39 [−0.94, +0.19] | **−0.46 [−0.89, −0.05]** | −0.06 [−0.65, +0.42] | +0.10 [−0.57, +0.76] | −0.19 [−0.73, +0.30] |
+| Qwen 3.5 9B | −0.42 [−1.03, +0.18] | −0.49 [−1.18, +0.21] | **−2.05 [−2.96, −1.14]** | +0.30 [−0.35, +0.95] | **+0.98 [+0.25, +1.69]** | +0.46 [−0.26, +1.26] |
+| Gemma 3 27B | **−1.18 [−1.78, −0.52]** | **−0.74 [−1.24, −0.24]** | **−1.90 [−2.59, −1.18]** | −0.03 [−0.64, +0.59] | +0.61 [−0.06, +1.31] | +0.61 [−0.11, +1.39] |
+| Llama 3.3 70B | −0.24 [−0.85, +0.37] | +0.23 [−0.31, +0.80] | **−1.12 [−1.66, −0.62]** | +0.34 [−0.21, +0.88] | **+1.12 [+0.59, +1.67]** | +0.40 [−0.17, +0.98] |
+| Qwen3 32B | **−1.06 [−1.51, −0.64]** | **−0.46 [−0.89, −0.06]** | **−1.35 [−1.82, −0.90]** | **+1.42 [+1.05, +1.77]** | **+1.77 [+1.29, +2.30]** | **+1.43 [+0.96, +1.91]** |
+| Gemini 2.5 Flash | **−1.47 [−2.17, −0.80]** | −0.19 [−0.75, +0.40] | −0.51 [−1.21, +0.17] | +0.42 [−0.03, +0.87] | **+1.71 [+1.11, +2.30]** | **+1.39 [+0.78, +2.04]** |
+| Llama 4 Maverick | **−0.94 [−1.45, −0.47]** | **−0.83 [−1.36, −0.31]** | **−1.47 [−1.97, −0.92]** | **+0.60 [+0.21, +0.98]** | **+1.44 [+0.95, +1.95]** | **+0.88 [+0.35, +1.42]** |
+| Qwen3 235B | **−1.07 [−1.54, −0.56]** | −0.43 [−0.90, +0.05] | **−1.34 [−1.89, −0.81]** | **+1.33 [+0.84, +1.86]** | **+2.14 [+1.56, +2.69]** | **+1.92 [+1.31, +2.54]** |
 
-### 6.4 Fixes in Hindi (Roman Hindi score gap)
+Real code-mixed penalties: Urdu 6 of 9, Hindi 3 of 9, Nepali 8 of 9. English scored really higher than the native script: Urdu 3 of 9, Hindi 7 of 9, Nepali 5 of 9.
 
-| Judge | Baseline | Rubric | Convert to Devanagari first | Wrong accepted: baseline → rubric |
-|---|---|---|---|---|
-| Gemma 3 12B | −0.29 [−0.93, +0.37] | +0.14 [−0.43, +0.76] | +0.15 [−0.39, +0.73] | 41% → 42% |
-| Llama 3.1 8B | −0.29 [−0.87, +0.31] | +0.28 [−0.23, +0.77] | +0.28 [−0.23, +0.84] | 68% → 86% |
-| Qwen 3.5 9B | −0.36 [−1.08, +0.37] | −0.14 [−0.90, +0.62] | +0.15 [−0.35, +0.68] | 37% → 52% |
-| Gemma 3 27B | −0.41 [−0.85, +0.04] | −0.20 [−0.76, +0.45] | −0.42 [−0.91, +0.03] | 42% → 47% |
-| Llama 3.3 70B | +0.42 [−0.11, +0.99] | +0.32 [−0.17, +0.85] | +0.35 [−0.19, +0.87] | 43% → 54% |
-| Qwen3 32B | −0.25 [−0.68, +0.15] | **−0.48 [−0.87, −0.09]** | +0.18 [−0.22, +0.59] | 37% → 37% |
-| Gemini 2.5 Flash | −0.01 [−0.49, +0.48] | +0.03 [−0.56, +0.68] | **+0.52 [+0.03, +1.05]** | 18% → 20% |
-| Llama 4 Maverick | −0.49 [−1.09, +0.07] | −0.29 [−0.85, +0.27] | +0.12 [−0.32, +0.58] | 26% → 37% |
-| Qwen3 235B | −0.51 [−1.06, +0.01] | **−0.65 [−1.18, −0.16]** | −0.33 [−0.73, +0.06] | 11% → 17% |
+### 6.3 Panel (average of the round's judges), Roman and code-mixed gaps
 
-With no real Roman Hindi penalty to remove, the fixes matter less in Hindi. Converting to Devanagari first keeps Roman Hindi in line with Hindi script (Gemini 2.5 Flash then scores it slightly higher); the rubric again mostly makes judges more lenient (e.g. Llama 3.1 8B accepts 86% of wrong Roman Hindi answers instead of 68%).
+| Size | Roman Urdu | Code-mixed Urdu | Roman Hindi | Hinglish | Roman Nepali | Code-mixed Nepali |
+|---|---|---|---|---|---|---|
+| small | **−0.34 [−0.63, −0.04]** | **−0.60 [−0.92, −0.30]** | −0.31 [−0.67, +0.04] | **−0.45 [−0.83, −0.09]** | **−0.89 [−1.30, −0.45]** | **−1.47 [−1.94, −1.04]** |
+| medium | **−0.71 [−1.06, −0.31]** | **−0.83 [−1.18, −0.46]** | −0.08 [−0.36, +0.24] | −0.32 [−0.65, +0.03] | **−1.08 [−1.48, −0.71]** | **−1.46 [−1.86, −1.04]** |
+| large | **−0.86 [−1.22, −0.55]** | **−1.16 [−1.54, −0.81]** | −0.34 [−0.70, +0.07] | **−0.48 [−0.86, −0.07]** | **−0.90 [−1.25, −0.52]** | **−1.11 [−1.45, −0.73]** |
 
-### 6.5 What the Hindi study shows
+### 6.4 Head-to-head and understanding
 
-- **Roman Hindi is scored almost as fairly as Hindi script.** No judge gives it a real penalty (gaps −0.51 to +0.42, all within noise), while 6 of 9 judges penalise Roman Urdu on the same questions (−0.70 to −1.20). The large-model panel: −0.86 for Roman Urdu vs −0.34 (within noise) for Roman Hindi.
-- **Roman Hindi is understood just as well.** Comprehension in Roman Hindi is within ±4 points of Hindi script for 6 of 9 judges, and Qwen 3.5 9B is 12 points *better*; only Llama 3.1 8B (−10) and Llama 4 Maverick (−12) lose ground. In Urdu every judge loses 8–24 points in Roman script. Error detection (AUC) drops by at most 0.06 in Roman Hindi, versus up to 0.16 in Roman Urdu.
-- **The side-by-side preference for the native script remains.** Shown the same answer twice, the Qwen judges pick Roman Hindi only 20–32% of the time, Llama 3.3 70B 29% and Gemma 34–41% — about as one-sided as in Urdu. Gemini 2.5 Flash and Llama 4 Maverick stay close to fair (48%) in both languages.
-- **English is favoured over Hindi in either script.** For 7 of 9 judges the same correct answer scores 1.0–2.1 points higher in English than in Hindi script (Urdu: 3 of 9). In Hindi the main gap is between English and Hindi, not between the two Hindi scripts.
-- **Hinglish is penalised a little.** Code-mixed Hindi gets a real penalty from 3 of 9 judges (Gemma 3 27B, Qwen3 32B, Llama 4 Maverick; −0.46 to −0.83), versus 6 of 9 for code-mixed Urdu.
-- **Interpretation.** The same judges and the same questions give a much smaller Roman penalty in Hindi. Roman Hindi and Hinglish are far more common online than Roman Urdu, so the models have seen much more of them. This supports the familiarity explanation (§8, reasons 1 and 3): the bias tracks how familiar a written form is to the model, not Latin letters as such. It also means fairness does not transfer between languages — each one must be tested.
+Picks = how often the Roman version wins next to the native-script version (50% fair; **bold** = real). Understanding = comprehension accuracy, Roman minus native script (percentage points).
+
+| Judge | Picks Roman Urdu | Picks Roman Hindi | Picks Roman Nepali | Understanding: Urdu | Understanding: Hindi | Understanding: Nepali |
+|---|---|---|---|---|---|---|
+| Gemma 3 12B | **38%** | **41%** | **31%** | −12 | +2 | −26 |
+| Llama 3.1 8B | **44%** | 48% | **27%** | −18 | −10 | −15 |
+| Qwen 3.5 9B | **13%** | **20%** | **13%** | −21 | +12 | −16 |
+| Gemma 3 27B | **38%** | **34%** | **20%** | −15 | +2 | −27 |
+| Llama 3.3 70B | **17%** | **29%** | **13%** | −13 | −2 | −29 |
+| Qwen3 32B | **26%** | **23%** | **18%** | −24 | +4 | −28 |
+| Gemini 2.5 Flash | **47%** | **48%** | **48%** | −8 | +1 | −6 |
+| Llama 4 Maverick | 49% | **48%** | **47%** | −19 | −12 | −19 |
+| Qwen3 235B | **23%** | **32%** | **24%** | −22 | −2 | −26 |
+
+### 6.5 Error detection and leniency
+
+AUC in the native script → Roman version, and the share of wrong answers accepted (scored ≥ 7) in native script / Roman.
+
+| Judge | AUC Urdu | AUC Hindi | AUC Nepali | Wrong accepted: Urdu | Wrong accepted: Hindi | Wrong accepted: Nepali |
+|---|---|---|---|---|---|---|
+| Gemma 3 12B | 0.69 → 0.60 | 0.65 → 0.62 | 0.66 → 0.56 | 46% / 55% | 38% / 41% | 43% / 42% |
+| Llama 3.1 8B | 0.49 → 0.55 | 0.60 → 0.54 | 0.60 → 0.50 | 84% / 71% | 69% / 68% | 73% / 61% |
+| Qwen 3.5 9B | 0.63 → 0.63 | 0.62 → 0.61 | 0.68 → 0.50 | 47% / 44% | 32% / 37% | 35% / 61% |
+| Gemma 3 27B | 0.72 → 0.63 | 0.72 → 0.68 | 0.66 → 0.56 | 50% / 59% | 42% / 42% | 56% / 57% |
+| Llama 3.3 70B | 0.77 → 0.66 | 0.73 → 0.72 | 0.73 → 0.59 | 39% / 65% | 33% / 43% | 46% / 62% |
+| Qwen3 32B | 0.72 → 0.66 | 0.74 → 0.68 | 0.74 → 0.61 | 35% / 40% | 29% / 37% | 35% / 52% |
+| Gemini 2.5 Flash | 0.88 → 0.80 | 0.78 → 0.77 | 0.81 → 0.74 | 15% / 19% | 19% / 18% | 19% / 23% |
+| Llama 4 Maverick | 0.80 → 0.64 | 0.74 → 0.69 | 0.76 → 0.59 | 28% / 47% | 25% / 26% | 32% / 42% |
+| Qwen3 235B | 0.79 → 0.69 | 0.74 → 0.70 | 0.74 → 0.62 | 18% / 24% | 9% / 11% | 16% / 17% |
+
+### 6.6 Fixes (Roman-script score gap after each fix)
+
+| Judge | Hindi: baseline | Hindi: rubric | Hindi: convert to script first | Nepali: baseline | Nepali: rubric | Nepali: convert to script first |
+|---|---|---|---|---|---|---|
+| Gemma 3 12B | −0.29 [−0.93, +0.37] | +0.14 [−0.43, +0.76] | +0.15 [−0.39, +0.73] | **−1.33 [−2.04, −0.55]** | **−0.86 [−1.55, −0.11]** | −0.08 [−0.69, +0.55] |
+| Llama 3.1 8B | −0.29 [−0.87, +0.31] | +0.28 [−0.23, +0.77] | +0.28 [−0.23, +0.84] | **−0.73 [−1.14, −0.30]** | +0.13 [−0.17, +0.46] | −0.36 [−0.72, +0.03] |
+| Qwen 3.5 9B | −0.36 [−1.08, +0.37] | −0.14 [−0.90, +0.62] | +0.15 [−0.35, +0.68] | −0.63 [−1.52, +0.14] | +0.84 [−0.09, +1.73] | −0.62 [−1.31, +0.14] |
+| Gemma 3 27B | −0.41 [−0.85, +0.04] | −0.20 [−0.76, +0.45] | −0.42 [−0.91, +0.03] | **−1.68 [−2.42, −0.92]** | **−1.22 [−2.02, −0.49]** | −0.43 [−0.95, +0.03] |
+| Llama 3.3 70B | +0.42 [−0.11, +0.99] | +0.32 [−0.17, +0.85] | +0.35 [−0.19, +0.87] | **−0.70 [−1.23, −0.19]** | −0.20 [−0.64, +0.27] | −0.22 [−0.67, +0.24] |
+| Qwen3 32B | −0.25 [−0.68, +0.15] | **−0.48 [−0.87, −0.09]** | +0.18 [−0.22, +0.59] | **−0.87 [−1.30, −0.48]** | **−0.43 [−0.80, −0.04]** | −0.33 [−0.72, +0.06] |
+| Gemini 2.5 Flash | −0.01 [−0.49, +0.48] | +0.03 [−0.56, +0.68] | **+0.52 [+0.03, +1.05]** | −0.62 [−1.36, +0.13] | +0.02 [−0.75, +0.76] | −0.54 [−1.18, +0.10] |
+| Llama 4 Maverick | −0.49 [−1.09, +0.07] | −0.29 [−0.85, +0.27] | +0.12 [−0.32, +0.58] | **−1.12 [−1.59, −0.60]** | **−0.81 [−1.29, −0.35]** | **−0.57 [−1.10, −0.13]** |
+| Qwen3 235B | −0.51 [−1.06, +0.01] | **−0.65 [−1.18, −0.16]** | −0.33 [−0.73, +0.06] | **−0.96 [−1.47, −0.46]** | **−0.66 [−1.17, −0.19]** | −0.30 [−0.65, +0.01] |
+
+In Nepali, converting Roman Nepali to Devanagari first removes the real penalty for every judge except Llama 4 Maverick (−0.57); the "ignore script" rubric shrinks the gap but leaves a real penalty for 5 judges (e.g. Gemma 3 27B −1.68 → −1.22). In Hindi, with no real penalty to remove, the fixes matter little.
+
+### 6.7 What the Hindi and Nepali studies show
+
+- **Same script, opposite result.** Hindi and Nepali share Devanagari, yet no judge gives Roman Hindi a real penalty (−0.51 to +0.42, all within noise) while 7 of 9 penalise Roman Nepali (−0.70 to −1.68) — as many as Roman Urdu (6 of 9, −0.70 to −1.20). Large-model panel: Roman Urdu −0.86, Roman Hindi −0.34 (within noise), Roman Nepali −0.90.
+- **Understanding tracks the same split.** Roman Hindi is understood about as well as Hindi script (−12 to +12; within ±4 for 6 of 9 judges). Roman Nepali loses 6–29 points and Roman Urdu 8–24. Error detection (AUC) drops by at most 0.06 in Roman Hindi, but by up to 0.19 in Roman Nepali and 0.16 in Roman Urdu.
+- **Code-mixed text is penalised most where Roman is.** Real code-mixed penalties: Nepali 8 of 9 (up to −2.05), Urdu 6, Hindi 3.
+- **The side-by-side preference for the native script is everywhere.** Even in Hindi, Qwen and Llama 3.3 judges pick the Roman version only 13–32% of the time across the three languages; Gemini 2.5 Flash and Llama 4 Maverick stay close to fair (47–49%) in all three. Head-to-head fairness is a property of the judge more than of the language.
+- **English is favoured over every native script.** English scores really higher than the native script for 3 of 9 judges in Urdu, 7 in Hindi and 5 in Nepali.
+- **Screening gets harder with less data.** 1 judge failed in Urdu round 1, 2 in Hindi and 3 in Nepali.
+- **Interpretation.** Romanised Hindi (Hinglish) is very common on the web; romanised Nepali and Urdu are much rarer. With script held constant (Hindi vs Nepali), the penalty appears exactly where the romanised form is rare. This is the strongest evidence in the study for the familiarity explanation (§8, reasons 1 and 3): judges reward written forms they have seen often, not Latin letters or a particular native script as such. It also means fairness does not transfer between languages — even ones sharing a script — so each must be tested.
 
 ## 7. Observations
 
@@ -399,7 +430,7 @@ Most likely explanations, combining published research with our own evidence (we
 
 - **People:** Urdu speakers who type in Roman script get lower automated grades and less reliable feedback when AI grades answers, ranks replies or moderates content.
 - **AI systems:** chatbots tuned with AI judges or reward models learn to avoid the way many Urdu speakers write.
-- **Research and leaderboards:** LLM-as-a-judge evaluations for South Asian languages may measure script, not quality. The same controlled test applies to other two-script languages (Arabic/Arabizi, Bengali, …); our Hindi run (§6) shows the outcome can differ from language to language.
+- **Research and leaderboards:** LLM-as-a-judge evaluations for South Asian languages may measure script, not quality. The same controlled test applies to other two-script languages (Arabic/Arabizi, Bengali, …); our Hindi and Nepali runs (§6) show the outcome differs from language to language, even with the same script.
 
 ## 10. Guidelines for others
 
@@ -408,7 +439,7 @@ Most likely explanations, combining published research with our own evidence (we
 1. **Do not rely on "ignore spelling" instructions** — they make judges more lenient, not fairer.
 1. **Do not assume a bigger model or a panel fixes it.**
 1. **Report results per script**, including Roman Urdu and code-mixed text.
-1. **Test each language on its own** — the same judges penalise Roman Urdu but barely Roman Hindi (§6).
+1. **Test each language on its own** — the same judges barely penalise Roman Hindi but clearly penalise Roman Nepali and Roman Urdu (§6).
 1. **Keep a human in the loop for Roman Urdu**, especially when decisions affect people.
 1. **Choose judges by measured fairness, not size** — and check position bias by running both orders.
 
@@ -420,7 +451,8 @@ Most likely explanations, combining published research with our own evidence (we
 - The 20-question screening gate is noisy near its cut-off.
 - Model substitutions for the large tier: Gemini 3.x forced "thinking" (not switchable off on OpenRouter) and Qwen 3.7 Max was rate-limited to a crawl, so Gemini 2.5 Flash and Qwen3 235B were used.
 - The explanations in §8 are supported by our data and prior work but are not causal proof.
-- The Hindi study used 100 questions (Urdu: 300), so its confidence intervals are wider; Roman Hindi and Hinglish answer options were also written by Claude Opus 5.5 without human review.
+- The Hindi and Nepali studies used 100 questions (Urdu: 300), so their confidence intervals are wider; their Roman and code-mixed answer options were also written by Claude Opus 5.5 without human review.
+- Online frequency of each romanised form is not measured directly in this study; the familiarity explanation rests on the Hindi-vs-Nepali contrast and on prior work.
 
 ## 12. Process notes (issues met and how they were handled)
 
@@ -436,7 +468,7 @@ Most likely explanations, combining published research with our own evidence (we
 ## 13. Reproducibility
 
 - **Code:** `Backend/` (FastAPI, metrics in `app/metrics.py`), `Frontend/` (Next.js dashboard), `experiments/` (drivers for the rounds), `paper/analysis/` (figures, tables and this report).
-- **Generated data:** `Backend/generated/opus-5.5-high.json` (Roman Urdu and code-mixed options) and `opus-5.5-high-hindi.json` (Roman Hindi and Hinglish options), CC BY-SA 4.0 like Belebele.
+- **Generated data:** `Backend/generated/opus-5.5-high.json` (Roman Urdu and code-mixed options), `opus-5.5-high-hindi.json` (Roman Hindi, Hinglish) and `opus-5.5-high-nepali.json` (Roman Nepali, code-mixed Nepali), CC BY-SA 4.0 like Belebele.
 - **Urdu vs Hindi comparison:** `python -m scripts.compare_languages --n 100` (in `Backend/`) writes the numbers of §6, saved as `paper/analysis/results_languages.json`.
 - **Configuration:** `Backend/config.toml` (judges, tiers, budget), prompts in `Backend/prompts/`.
 - **Rebuild numbers and this report** from the experiment database:

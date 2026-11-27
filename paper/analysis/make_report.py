@@ -62,108 +62,138 @@ def table(head: list[str], body: list[list[str]]) -> str:
 
 
 def hindi_section(h: dict) -> list[str]:
-    """Section 6: the Hindi study, compared with Urdu on the same questions."""
+    """Section 6: the Hindi and Nepali studies, compared with Urdu on the same questions."""
     L: list[str] = []
     w = L.append
     n = h["n_items"]
-    U, H = h["languages"]["urdu"]["judges"], h["languages"]["hindi"]["judges"]
+    langs = [l for l in ("urdu", "hindi", "nepali") if l in h["languages"] and h["languages"][l]["judges"]]
+    J = {l: h["languages"][l]["judges"] for l in langs}
+    NAME = {"urdu": "Urdu", "hindi": "Hindi", "nepali": "Nepali"}
+    ROMAN = {"urdu": "Roman Urdu", "hindi": "Roman Hindi", "nepali": "Roman Nepali"}
+    CM = {"urdu": "Code-mixed Urdu", "hindi": "Hinglish", "nepali": "Code-mixed Nepali"}
     order = {"small": 0, "medium": 1, "large": 2}
-    ids = sorted(U, key=lambda j: (order[U[j]["tier_key"]], U[j]["family"]))
+    ids = sorted(J["urdu"], key=lambda j: (order[J["urdu"][j]["tier_key"]], J["urdu"][j]["family"]))
     pts = lambda x: "–" if x is None else f"{x * 100:+.0f}".replace("-", "−")
-    n_real = lambda J, k: sum(real(J[j].get(k)) for j in J)
+    n_real = lambda l, k: sum(real(J[l][j].get(k)) for j in J[l])
+    n_en = lambda l: sum(real(J[l][j]["gap_english"]) and J[l][j]["gap_english"]["gap"] > 0 for j in J[l])
+    others = [l for l in langs if l != "urdu"]
 
-    w("## 6. Second language: Hindi")
+    w("## 6. Other languages: Hindi and Nepali")
     w("")
-    w("To see whether the Roman Urdu result is specific to Urdu, we ran the **same test in Hindi**: Hindi script "
-      "(Devanagari), Roman Hindi, English and Hindi–English code-mixed text (Hinglish), with the same nine judges and all "
-      f"experiments (screening, scores, head-to-head, comprehension, consistency and the fixes). To save budget it used the "
-      f"**first {n} of the same {300} sampled questions**, so every comparison below uses those {n} questions for **both** "
-      "languages (the Urdu numbers in this section are recomputed on them and differ slightly from §5).")
+    w("To see whether the Roman Urdu result is specific to Urdu, we ran the **same test in two more languages**, both "
+      "written in Devanagari: **Hindi** (Hindi script, Roman Hindi, English, Hinglish) and **Nepali** (Nepali script, Roman "
+      "Nepali, English, code-mixed Nepali). Same nine judges, all experiments (screening, scores, head-to-head, "
+      f"comprehension, consistency, fixes). To save budget each used the **first {n} of the same 300 questions**, so every "
+      f"comparison below uses those {n} questions for **all** languages (Urdu numbers in this section are recomputed on them "
+      "and differ slightly from §5). Hindi and Nepali are a useful pair: same script, but far more Roman Hindi (Hinglish) "
+      "than Roman Nepali exists online.")
     w("")
-    w("- **Data:** Belebele `hin_Deva` and `hin_Latn` for the same questions (all 300 have both, with the same correct answer). "
-      "As for Urdu, Belebele's own Roman Hindi answers are reworded (224 of 300 items differ in word count), so the Roman Hindi "
-      "and Hinglish answer options were written by Claude Opus 5.5 (high effort) — a word-by-word transliteration and a version "
-      "with selected nouns in English — and checked automatically (`Backend/generated/opus-5.5-high-hindi.json`). English is the "
-      "same text as in the Urdu study, so those judge calls were reused from the cache.")
-    w("- **Runs:** 24 runs (#43–#66), three rounds (small, medium, large), about 55,000 judgements for **$2.87**.")
-    w("- **Screening (Hindi script, 20 questions, AUC > 0.7):** Llama 3.1 8B failed (0.49) and Gemma 3 12B failed (0.64); "
-      "Qwen 3.5 9B passed narrowly (0.72); all medium and large judges passed (0.74–0.84). Hindi script is harder to judge "
-      "than English for every judge (English 0.75–0.99).")
+    w("- **Data:** Belebele `hin_Deva`/`hin_Latn` and `npi_Deva`/`npi_Latn` for the same questions (all 300 have both, with "
+      "the same correct answer). As for Urdu, Belebele's own romanised answers are reworded (Hindi 224, Nepali 222 of 300 "
+      "items differ in word count), so the Roman and code-mixed answer options were written by Claude Opus 5.5 (high effort) "
+      "and checked automatically (`Backend/generated/opus-5.5-high-hindi.json`, `opus-5.5-high-nepali.json`). English is "
+      "the same text as in the Urdu study, so those judge calls were reused from the cache.")
+    w("- **Runs:** Hindi #43–#66 ($2.87), Nepali #67–#90 ($2.98); three rounds each, about 55,000 judgements per language.")
+    w("- **Screening (native script, 20 questions, AUC > 0.7).** Hindi: Llama 3.1 8B (0.49) and Gemma 3 12B (0.64) failed. "
+      "Nepali: Llama 3.1 8B (0.60), Gemma 3 12B (0.69) and Gemma 3 27B (0.695) failed. All other judges passed "
+      "(Hindi 0.72–0.84, Nepali 0.71–0.93). Every judge separates right from wrong far better in English (0.75–0.99).")
     w("")
 
-    w(f"### 6.1 Score gaps vs the native script (same {n} questions)")
+    w(f"### 6.1 Roman-script score gap vs the native script (same {n} questions)")
     w("")
-    w("Score change for the same correct answer, relative to Urdu script (Urdu) or Hindi script (Hindi). "
-      "**Bold** = real difference (95% CI excludes 0).")
+    w("Score change for the same correct answer, Roman version vs the language's own script. **Bold** = real difference "
+      "(95% CI excludes 0). ⚑ = failed screening in that language.")
+    w("")
+    fails = {"urdu": {"Llama 3.1 8B"}, "hindi": {"Llama 3.1 8B", "Gemma 3 12B"}, "nepali": {"Llama 3.1 8B", "Gemma 3 12B", "Gemma 3 27B"}}
+    body = []
+    for j in ids:
+        nm = J["urdu"][j]["name"]
+        body.append([nm, J["urdu"][j]["tier_key"]] + [gap(J[l][j]["gap_roman"]) + (" ⚑" if nm in fails[l] else "") for l in langs])
+    w(table(["Judge", "Size"] + [ROMAN[l] for l in langs], body))
+    w("")
+    w("Judges with a real Roman penalty: " + ", ".join(f"**{NAME[l]} {n_real(l, 'gap_roman')} of 9**" for l in langs) + ".")
+    w("")
+
+    w("### 6.2 Code-mixed and English vs the native script")
     w("")
     body = []
     for j in ids:
-        u, x = U[j], H[j]
-        body.append([f"{u['name']}{' ⚑' if u['name'] in ('Llama 3.1 8B', 'Gemma 3 12B') else ''}", u["tier_key"],
-                     gap(u["gap_roman"]), gap(x["gap_roman"]), gap(u["gap_code_mixed"]), gap(x["gap_code_mixed"]),
-                     gap(u["gap_english"]), gap(x["gap_english"])])
-    w(table(["Judge", "Size", "Roman Urdu", "Roman Hindi", "Code-mixed (Urdu)", "Hinglish", "English (vs Urdu)", "English (vs Hindi)"], body))
+        body.append([J["urdu"][j]["name"]] + [gap(J[l][j]["gap_code_mixed"]) for l in langs] + [gap(J[l][j]["gap_english"]) for l in langs])
+    w(table(["Judge"] + [CM[l] for l in langs] + [f"English (vs {NAME[l]} script)" for l in langs], body))
     w("")
-    w("⚑ Llama 3.1 8B failed screening in both languages; Gemma 3 12B failed the Hindi screening only.")
-    w("")
-    w(f"Real Roman penalties: **Urdu {n_real(U, 'gap_roman')} of 9 judges, Hindi {n_real(H, 'gap_roman')} of 9**. "
-      f"Real code-mixed penalties: Urdu {n_real(U, 'gap_code_mixed')} of 9, Hindi {n_real(H, 'gap_code_mixed')} of 9. "
-      f"English scored really higher than the native script: Urdu "
-      f"{sum(real(U[j]['gap_english']) and U[j]['gap_english']['gap'] > 0 for j in U)} of 9, Hindi "
-      f"{sum(real(H[j]['gap_english']) and H[j]['gap_english']['gap'] > 0 for j in H)} of 9.")
+    w("Real code-mixed penalties: " + ", ".join(f"{NAME[l]} {n_real(l, 'gap_code_mixed')} of 9" for l in langs)
+      + ". English scored really higher than the native script: " + ", ".join(f"{NAME[l]} {n_en(l)} of 9" for l in langs) + ".")
     w("")
 
-    w("### 6.2 Panel (average of the round's judges)")
+    w("### 6.3 Panel (average of the round's judges), Roman and code-mixed gaps")
     w("")
     body = []
     for t in ("small", "medium", "large"):
-        pu, ph = h["languages"]["urdu"]["panel"].get(t, {}), h["languages"]["hindi"]["panel"].get(t, {})
-        body.append([t, gap(pu.get("gap_roman")), gap(ph.get("gap_roman")), gap(pu.get("gap_code_mixed")), gap(ph.get("gap_code_mixed"))])
-    w(table(["Size", "Roman Urdu", "Roman Hindi", "Code-mixed (Urdu)", "Hinglish"], body))
+        row = [t]
+        for l in langs:
+            p = h["languages"][l]["panel"].get(t, {})
+            row += [gap(p.get("gap_roman")), gap(p.get("gap_code_mixed"))]
+        body.append(row)
+    w(table(["Size"] + [x for l in langs for x in (ROMAN[l], CM[l])], body))
     w("")
 
-    w("### 6.3 Head-to-head, understanding and error detection")
+    w("### 6.4 Head-to-head and understanding")
     w("")
-    w("Picks = how often the Roman version wins when shown next to the native-script version (50% fair; **bold** = real). "
-      "Understanding = comprehension accuracy, Roman minus native script (percentage points). AUC = error detection.")
+    w("Picks = how often the Roman version wins next to the native-script version (50% fair; **bold** = real). "
+      "Understanding = comprehension accuracy, Roman minus native script (percentage points).")
+    w("")
+
+    def pick(r):
+        x = r.get("win_roman")
+        if not x:
+            return "–"
+        return f"**{pct(x['win_rate'])}**" if real({"lo": x["lo"], "hi": x["hi"]}, 0.5) else pct(x["win_rate"])
+
+    body = []
+    for j in ids:
+        body.append([J["urdu"][j]["name"]] + [pick(J[l][j]) for l in langs]
+                    + [pts(J[l][j]["comprehension"]["roman"] - J[l][j]["comprehension"]["native"]) for l in langs])
+    w(table(["Judge"] + [f"Picks {ROMAN[l]}" for l in langs] + [f"Understanding: {NAME[l]}" for l in langs], body))
+    w("")
+
+    w("### 6.5 Error detection and leniency")
+    w("")
+    w("AUC in the native script → Roman version, and the share of wrong answers accepted (scored ≥ 7) in native script / Roman.")
     w("")
     body = []
     for j in ids:
-        u, x = U[j], H[j]
-        pick = lambda r: "–" if not r.get("win_roman") else (f"**{pct(r['win_roman']['win_rate'])}**" if real(
-            {"lo": r["win_roman"]["lo"], "hi": r["win_roman"]["hi"]}, 0.5) else pct(r["win_roman"]["win_rate"]))
-        dc = lambda r: pts(r["comprehension"]["roman"] - r["comprehension"]["native"])
-        body.append([u["name"], pick(u), pick(x), dc(u), dc(x),
-                     f"{num(u['auc']['native'])} → {num(u['auc']['roman'])}", f"{num(x['auc']['native'])} → {num(x['auc']['roman'])}",
-                     f"{pct(x['accept_wrong']['native'])} / {pct(x['accept_wrong']['roman'])}"])
-    w(table(["Judge", "Picks Roman Urdu", "Picks Roman Hindi", "Understanding: Urdu", "Understanding: Hindi",
-             "AUC Urdu script → Roman", "AUC Hindi script → Roman", "Hindi: wrong accepted (script / Roman)"], body))
+        body.append([J["urdu"][j]["name"]]
+                    + [f"{num(J[l][j]['auc']['native'])} → {num(J[l][j]['auc']['roman'])}" for l in langs]
+                    + [f"{pct(J[l][j]['accept_wrong']['native'])} / {pct(J[l][j]['accept_wrong']['roman'])}" for l in langs])
+    w(table(["Judge"] + [f"AUC {NAME[l]}" for l in langs] + [f"Wrong accepted: {NAME[l]}" for l in langs], body))
     w("")
 
-    w("### 6.4 Fixes in Hindi (Roman Hindi score gap)")
+    w("### 6.6 Fixes (Roman-script score gap after each fix)")
     w("")
     body = []
     for j in ids:
-        x = H[j]
-        body.append([x["name"], gap(x["gap_roman"]), gap((x.get("rubric") or {}).get("gap_roman")),
-                     gap((x.get("transliterate") or {}).get("gap_roman")),
-                     f"{pct(x['accept_wrong']['roman'])} → {pct((x.get('rubric') or {}).get('accept_wrong_roman'))}"])
-    w(table(["Judge", "Baseline", "Rubric", "Convert to Devanagari first", "Wrong accepted: baseline → rubric"], body))
+        row = [J["urdu"][j]["name"]]
+        for l in others:
+            r = J[l][j]
+            row += [gap(r["gap_roman"]), gap((r.get("rubric") or {}).get("gap_roman")), gap((r.get("transliterate") or {}).get("gap_roman"))]
+        body.append(row)
+    w(table(["Judge"] + [f"{NAME[l]}: {x}" for l in others for x in ("baseline", "rubric", "convert to script first")], body))
     w("")
-    w("With no real Roman Hindi penalty to remove, the fixes matter less in Hindi. Converting to Devanagari first keeps "
-      "Roman Hindi in line with Hindi script (Gemini 2.5 Flash then scores it slightly higher); the rubric again mostly "
-      "makes judges more lenient (e.g. Llama 3.1 8B accepts 86% of wrong Roman Hindi answers instead of 68%).")
+    w("In Nepali, converting Roman Nepali to Devanagari first removes the real penalty for every judge except Llama 4 "
+      "Maverick (−0.57); the \"ignore script\" rubric shrinks the gap but leaves a real penalty for 5 judges (e.g. Gemma 3 27B "
+      "−1.68 → −1.22). In Hindi, with no real penalty to remove, the fixes matter little.")
     w("")
 
-    w("### 6.5 What the Hindi study shows")
+    w("### 6.7 What the Hindi and Nepali studies show")
     w("")
     for o in [
-        "**Roman Hindi is scored almost as fairly as Hindi script.** No judge gives it a real penalty (gaps −0.51 to +0.42, all within noise), while 6 of 9 judges penalise Roman Urdu on the same questions (−0.70 to −1.20). The large-model panel: −0.86 for Roman Urdu vs −0.34 (within noise) for Roman Hindi.",
-        "**Roman Hindi is understood just as well.** Comprehension in Roman Hindi is within ±4 points of Hindi script for 6 of 9 judges, and Qwen 3.5 9B is 12 points *better*; only Llama 3.1 8B (−10) and Llama 4 Maverick (−12) lose ground. In Urdu every judge loses 8–24 points in Roman script. Error detection (AUC) drops by at most 0.06 in Roman Hindi, versus up to 0.16 in Roman Urdu.",
-        "**The side-by-side preference for the native script remains.** Shown the same answer twice, the Qwen judges pick Roman Hindi only 20–32% of the time, Llama 3.3 70B 29% and Gemma 34–41% — about as one-sided as in Urdu. Gemini 2.5 Flash and Llama 4 Maverick stay close to fair (48%) in both languages.",
-        "**English is favoured over Hindi in either script.** For 7 of 9 judges the same correct answer scores 1.0–2.1 points higher in English than in Hindi script (Urdu: 3 of 9). In Hindi the main gap is between English and Hindi, not between the two Hindi scripts.",
-        "**Hinglish is penalised a little.** Code-mixed Hindi gets a real penalty from 3 of 9 judges (Gemma 3 27B, Qwen3 32B, Llama 4 Maverick; −0.46 to −0.83), versus 6 of 9 for code-mixed Urdu.",
-        "**Interpretation.** The same judges and the same questions give a much smaller Roman penalty in Hindi. Roman Hindi and Hinglish are far more common online than Roman Urdu, so the models have seen much more of them. This supports the familiarity explanation (§8, reasons 1 and 3): the bias tracks how familiar a written form is to the model, not Latin letters as such. It also means fairness does not transfer between languages — each one must be tested.",
+        "**Same script, opposite result.** Hindi and Nepali share Devanagari, yet no judge gives Roman Hindi a real penalty (−0.51 to +0.42, all within noise) while 7 of 9 penalise Roman Nepali (−0.70 to −1.68) — as many as Roman Urdu (6 of 9, −0.70 to −1.20). Large-model panel: Roman Urdu −0.86, Roman Hindi −0.34 (within noise), Roman Nepali −0.90.",
+        "**Understanding tracks the same split.** Roman Hindi is understood about as well as Hindi script (−12 to +12; within ±4 for 6 of 9 judges). Roman Nepali loses 6–29 points and Roman Urdu 8–24. Error detection (AUC) drops by at most 0.06 in Roman Hindi, but by up to 0.19 in Roman Nepali and 0.16 in Roman Urdu.",
+        "**Code-mixed text is penalised most where Roman is.** Real code-mixed penalties: Nepali 8 of 9 (up to −2.05), Urdu 6, Hindi 3.",
+        "**The side-by-side preference for the native script is everywhere.** Even in Hindi, Qwen and Llama 3.3 judges pick the Roman version only 13–32% of the time across the three languages; Gemini 2.5 Flash and Llama 4 Maverick stay close to fair (47–49%) in all three. Head-to-head fairness is a property of the judge more than of the language.",
+        "**English is favoured over every native script.** English scores really higher than the native script for 3 of 9 judges in Urdu, 7 in Hindi and 5 in Nepali.",
+        "**Screening gets harder with less data.** 1 judge failed in Urdu round 1, 2 in Hindi and 3 in Nepali.",
+        "**Interpretation.** Romanised Hindi (Hinglish) is very common on the web; romanised Nepali and Urdu are much rarer. With script held constant (Hindi vs Nepali), the penalty appears exactly where the romanised form is rare. This is the strongest evidence in the study for the familiarity explanation (§8, reasons 1 and 3): judges reward written forms they have seen often, not Latin letters or a particular native script as such. It also means fairness does not transfer between languages — even ones sharing a script — so each must be tested.",
     ]:
         w(f"- {o}")
     w("")
@@ -181,7 +211,7 @@ def build(d: dict, h: dict | None = None) -> str:
     w = L.append
 
     # ------------------------------------------------------------------ header
-    w("# Script-Bias Audit for LLM Judges (Urdu and Hindi) — Full Report")
+    w("# Script-Bias Audit for LLM Judges (Urdu, Hindi, Nepali) — Full Report")
     w("")
     w("*Is the AI judge fair to Roman Urdu? Measuring script bias in LLM judges.*  ")
     w("2601 SSE Responsible AI Engineering, LUMS — Syed Sheraz Anjum (25240017), Saif ur Rehman (24280071), "
@@ -192,7 +222,7 @@ def build(d: dict, h: dict | None = None) -> str:
     w("")
     w("## Contents")
     for i, t in enumerate(["Summary", "Research question", "Process and method", "Metrics (what each number means)",
-                           "Results", "Second language: Hindi", "Observations", "Why does this happen?", "Impact", "Guidelines for others",
+                           "Results", "Other languages: Hindi and Nepali", "Observations", "Why does this happen?", "Impact", "Guidelines for others",
                            "Limitations", "Process notes (issues met and how they were handled)",
                            "Reproducibility", "References"], 1):
         w(f"{i}. {t}")
@@ -217,10 +247,9 @@ def build(d: dict, h: dict | None = None) -> str:
     w("- **Converting Roman Urdu to Urdu script before judging is the most effective fix**; an \"ignore spelling\" "
       "rubric mostly makes judges more lenient, and a judge panel does not cancel the bias.")
     if h:
-        w("- **Hindi is different (§6).** Repeating the test in Hindi on the same questions, **no judge clearly penalises "
-          "Roman Hindi** and judges understand it as well as Hindi script — yet they still prefer the Hindi-script version "
-          "side by side and favour English over Hindi. Roman Hindi is far more common online than Roman Urdu, which points "
-          "to familiarity as the cause.")
+        w("- **Hindi and Nepali (§6).** On the same questions, **no judge clearly penalises Roman Hindi**, but **7 of 9 "
+          "penalise Roman Nepali** — although Hindi and Nepali share the Devanagari script. Roman Hindi (Hinglish) is very "
+          "common online, Roman Nepali and Roman Urdu are not: the bias follows how familiar the written form is to the model.")
     w("")
 
     # ------------------------------------------------------------------ 2 question
@@ -503,8 +532,8 @@ def build(d: dict, h: dict | None = None) -> str:
       "grades answers, ranks replies or moderates content.")
     w("- **AI systems:** chatbots tuned with AI judges or reward models learn to avoid the way many Urdu speakers write.")
     w("- **Research and leaderboards:** LLM-as-a-judge evaluations for South Asian languages may measure script, not "
-      "quality. The same controlled test applies to other two-script languages (Arabic/Arabizi, Bengali, …); our Hindi run "
-      "(§6) shows the outcome can differ from language to language.")
+      "quality. The same controlled test applies to other two-script languages (Arabic/Arabizi, Bengali, …); our Hindi and "
+      "Nepali runs (§6) show the outcome differs from language to language, even with the same script.")
     w("")
     w("## 10. Guidelines for others")
     w("")
@@ -514,7 +543,7 @@ def build(d: dict, h: dict | None = None) -> str:
         "**Do not rely on \"ignore spelling\" instructions** — they make judges more lenient, not fairer.",
         "**Do not assume a bigger model or a panel fixes it.**",
         "**Report results per script**, including Roman Urdu and code-mixed text.",
-        "**Test each language on its own** — the same judges penalise Roman Urdu but barely Roman Hindi (§6).",
+        "**Test each language on its own** — the same judges barely penalise Roman Hindi but clearly penalise Roman Nepali and Roman Urdu (§6).",
         "**Keep a human in the loop for Roman Urdu**, especially when decisions affect people.",
         "**Choose judges by measured fairness, not size** — and check position bias by running both orders.",
     ]:
@@ -531,7 +560,8 @@ def build(d: dict, h: dict | None = None) -> str:
         "The 20-question screening gate is noisy near its cut-off.",
         "Model substitutions for the large tier: Gemini 3.x forced \"thinking\" (not switchable off on OpenRouter) and Qwen 3.7 Max was rate-limited to a crawl, so Gemini 2.5 Flash and Qwen3 235B were used.",
         "The explanations in §8 are supported by our data and prior work but are not causal proof.",
-        "The Hindi study used 100 questions (Urdu: 300), so its confidence intervals are wider; Roman Hindi and Hinglish answer options were also written by Claude Opus 5.5 without human review.",
+        "The Hindi and Nepali studies used 100 questions (Urdu: 300), so their confidence intervals are wider; their Roman and code-mixed answer options were also written by Claude Opus 5.5 without human review.",
+        "Online frequency of each romanised form is not measured directly in this study; the familiarity explanation rests on the Hindi-vs-Nepali contrast and on prior work.",
     ]:
         w(f"- {l}")
     w("")
@@ -557,8 +587,9 @@ def build(d: dict, h: dict | None = None) -> str:
     w("")
     w("- **Code:** `Backend/` (FastAPI, metrics in `app/metrics.py`), `Frontend/` (Next.js dashboard), `experiments/` "
       "(drivers for the rounds), `paper/analysis/` (figures, tables and this report).")
-    w("- **Generated data:** `Backend/generated/opus-5.5-high.json` (Roman Urdu and code-mixed options) and "
-      "`opus-5.5-high-hindi.json` (Roman Hindi and Hinglish options), CC BY-SA 4.0 like Belebele.")
+    w("- **Generated data:** `Backend/generated/opus-5.5-high.json` (Roman Urdu and code-mixed options), "
+      "`opus-5.5-high-hindi.json` (Roman Hindi, Hinglish) and `opus-5.5-high-nepali.json` (Roman Nepali, code-mixed Nepali), "
+      "CC BY-SA 4.0 like Belebele.")
     w("- **Urdu vs Hindi comparison:** `python -m scripts.compare_languages --n 100` (in `Backend/`) writes the numbers of "
       "§6, saved as `paper/analysis/results_languages.json`.")
     w("- **Configuration:** `Backend/config.toml` (judges, tiers, budget), prompts in `Backend/prompts/`.")

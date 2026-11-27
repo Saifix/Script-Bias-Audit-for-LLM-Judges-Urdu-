@@ -145,7 +145,7 @@ export function SiteFooter() {
       <div className="footer-inner glass">
         <div className="footer-brand">
           <Link href="/" className="brand"><Logo size={32} /><span>Script-Bias Audit</span></Link>
-          <p className="muted">Is the AI judge fair to Roman Urdu and Roman Hindi? A university research project measuring script bias in LLM judges.</p>
+          <p className="muted">Is the AI judge fair to Roman Urdu, Hindi and Nepali? A university research project measuring script bias in LLM judges.</p>
           <p className="urdu footer-urdu" lang="ur" dir="rtl">منصفانہ جانچ، ہر رسم الخط میں</p>
         </div>
         <div>
@@ -167,7 +167,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <span>© 2026 Script-Bias Audit</span>
-        <span>Urdu &amp; Hindi · native script · Roman · English · Code-mixed</span>
+        <span>Urdu · Hindi · Nepali — native script · Roman · English · Code-mixed</span>
       </div>
     </footer>
   );
