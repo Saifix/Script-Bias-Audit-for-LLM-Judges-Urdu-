@@ -1,0 +1,5415 @@
+{
+ "_meta": {
+  "generator": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "created": "2026-11-27",
+  "source": "Belebele (facebook/belebele, hin_Deva answer options), CC BY-SA 4.0",
+  "rules": "roman_hindi: word-by-word transliteration of the Devanagari options, no translation/rewording; hindi_code_mixed: Hinglish, Hindi matrix language, selected nouns switched to English",
+  "human_review": "none (auto-approved)",
+  "coverage": "all 300 items have roman_hindi and hindi_code_mixed"
+ },
+ "roman_hindi": [
+  {
+   "id": "6c50f12b18",
+   "options": [
+    "Afriki deshon par kabza",
+    "majboot sena aur nausena ka nirmaan",
+    "Misr ke jahazon se chhutkara",
+    "British thikanon ki sthapna"
+   ]
+  },
+  {
+   "id": "c823e5b979",
+   "options": [
+    "yeh anivarya roop se gir jayega",
+    "ise bacha kar rakhna chahiye",
+    "yeh fungus se dushit hai",
+    "yeh janswasthya ke liye khatra hai"
+   ]
+  },
+  {
+   "id": "6c99ec3867",
+   "options": [
+    "Europiya prabhav",
+    "Islami dharm",
+    "vanya jeevan",
+    "luxury resorts"
+   ]
+  },
+  {
+   "id": "8de906a842",
+   "options": [
+    "18 veen shatabdi",
+    "5000 isa poorv",
+    "1861",
+    "17veen shatabdi"
+   ]
+  },
+  {
+   "id": "7cd288bc13",
+   "options": [
+    "anishchit yatri",
+    "yatri jo sahajta se grast hai",
+    "yatri jo visa ki raksha nahi karta hai",
+    "yatri jo package book karna chahta hai"
+   ]
+  },
+  {
+   "id": "989f014523",
+   "options": [
+    "kai visa avedanon se bachen",
+    "paise bacha sakte hain",
+    "kai passport niyantran chaukiyon se bachen",
+    "passport ki aavashyakta nahi"
+   ]
+  },
+  {
+   "id": "7de58c11d9",
+   "options": [
+    "chhote varg",
+    "chhota sa kamra",
+    "chhoti sanrachna",
+    "chhoti gend"
+   ]
+  },
+  {
+   "id": "4faabed2d6",
+   "options": [
+    "bhari traffic mein phansna",
+    "cell phone seva ki kami ke karan",
+    "bahut tezi se tez mod lena",
+    "aksar sadak ke kaam ka samna karna padta hai"
+   ]
+  },
+  {
+   "id": "430ce9f3c5",
+   "options": [
+    "Latin bhashayen",
+    "Europiya bhashayen",
+    "prachin bhashayen",
+    "Bharatiya bhashayen"
+   ]
+  },
+  {
+   "id": "6d56251918",
+   "options": [
+    "paanch gaon",
+    "paanch raste",
+    "paanch chattanen",
+    "paanch samudra"
+   ]
+  },
+  {
+   "id": "382416e90e",
+   "options": [
+    "duniya ke saat ajoobon mein se ek banna",
+    "ek firaun ka samman karne ke liye",
+    "meel ka patthar ke roop mein seva karne ke liye",
+    "mritakon ke shavon ko kabron mein sangrahit karna"
+   ]
+  },
+  {
+   "id": "508f224d81",
+   "options": [
+    "kareeb 200 saal pehle",
+    "kareeb 400 saal pehle",
+    "kareeb 600 saal pehle",
+    "kareeb 800 saal pehle"
+   ]
+  },
+  {
+   "id": "d92cabae74",
+   "options": [
+    "pakshi premi",
+    "stanadhariyon ke saath kaam karne wale log",
+    "poultry mein kaam karne wale",
+    "jo log pehle sankramit ho chuke hain"
+   ]
+  },
+  {
+   "id": "ceade8b476",
+   "options": [
+    "Victoria Harbour",
+    "sahi Hong Kong",
+    "Hong Kong dweep",
+    "Kowloon waterfront"
+   ]
+  },
+  {
+   "id": "423ffa3ec0",
+   "options": [
+    "udna",
+    "kadam",
+    "tairna",
+    "khodna"
+   ]
+  },
+  {
+   "id": "6c5ddabb44",
+   "options": [
+    "madhya yug ke uttarardh",
+    "12 veen shatabdi",
+    "uchch madhya yug",
+    "11 veen shatabdi"
+   ]
+  },
+  {
+   "id": "7c05dd384c",
+   "options": [
+    "radiodharmi phosphorus",
+    "anuvanshik samagri",
+    "radiodharmi sulphur",
+    "virus"
+   ]
+  },
+  {
+   "id": "0739b5bfc3",
+   "options": [
+    "ek Amriki cent pratyek",
+    "gunvatta inkjet print",
+    "mudran yogya chips",
+    "anya diagnostic upkaran"
+   ]
+  },
+  {
+   "id": "5b48d53be1",
+   "options": [
+    "blogging",
+    "web swaroopan",
+    "sampadan",
+    "website nirmaan"
+   ]
+  },
+  {
+   "id": "68c12d9b79",
+   "options": [
+    "atirikt urja jaari karna",
+    "tez roshni ke karan uttejana",
+    "asthir urja star",
+    "vikiran ki pratikool pratikriya"
+   ]
+  },
+  {
+   "id": "0f9e06a46f",
+   "options": [
+    "upyogkarta sabhi parivahan ki samiksha karna chahta hai",
+    "upyogkarta censorship se bachne aur jitna sambhav ho utna jasoosi karne mein ruchi rakhta hai",
+    "upyogkarta ko mukhya roop se HTTP traffic mein badal diya jata hai",
+    "upyogkarta ke sanchalan ke liye ek madhyam se uchch star ke bandwidth ki aavashyakta hoti hai"
+   ]
+  },
+  {
+   "id": "2832d20310",
+   "options": [
+    "ek",
+    "teen",
+    "nau",
+    "chaar"
+   ]
+  },
+  {
+   "id": "741fb032ed",
+   "options": [
+    "sardiyon mein kuch cross country daud rahe hain",
+    "gati ke bajay dheeraj viksit karna",
+    "do minute mein jeet",
+    "dheeraj ke bajay gati viksit karna"
+   ]
+  },
+  {
+   "id": "baec98ef25",
+   "options": [
+    "badhti hinsa ko rokne ki guarantee ghoshit ki jaye",
+    "disha ka ek tatkal parivartan",
+    "khuli bahas ka upyog",
+    "nayi kootnitik pahal ki sthapna"
+   ]
+  },
+  {
+   "id": "8367c91f06",
+   "options": [
+    "doosron ke saath sahyog karna",
+    "apne swayam ke hiton ko prathmikta dena",
+    "is baat par zor deta hai ki bahusankhyak par alpsankhyak ko kya labh hota hai",
+    "yeh sweekar karna ki lalach faydemand ho sakta hai"
+   ]
+  },
+  {
+   "id": "859ab20752",
+   "options": [
+    "saman manakon ki ummeed karna jahan se ve hain",
+    "aparichit khadya padarthon ki koshish karna chahte hain",
+    "unhe saman kanoon hone ki ummeed hai",
+    "lodging par shodh se bachen"
+   ]
+  },
+  {
+   "id": "38da8265d3",
+   "options": [
+    "pradarshan kisi desh ke itihas ya sanskriti ko pradarshit kar sakte hain",
+    "kalatmak aur shaikshik pradarshanon ke saath vanaspatik pradarshan pradarshit kiye jate hain",
+    "ghatnayen chhah mahine tak chal sakti hain",
+    "deshon ko bhaag lene ki aavashyakta nahi hai"
+   ]
+  },
+  {
+   "id": "375f3adc39",
+   "options": [
+    "Olympic mein mahila fighters bhi shamil hain",
+    "British pratiyogi",
+    "mahilaon ke vichar",
+    "London Olympic ki mezbani kar raha hai"
+   ]
+  },
+  {
+   "id": "b03aa9f7f0",
+   "options": [
+    "monomorphic",
+    "aabadi",
+    "prajati",
+    "bahuroopiya"
+   ]
+  },
+  {
+   "id": "eedd8e9798",
+   "options": [
+    "Tonga",
+    "Niue",
+    "Hawaii mein school",
+    "Pago Pago"
+   ]
+  },
+  {
+   "id": "00026851e1",
+   "options": [
+    "prabhavit raddikaran beema",
+    "desh ki rajnitik sthiti ke bare mein ghoshnayen saral roop mein ki jayengi",
+    "swasthya beema prabhavit ho sakta hai",
+    "desh ke rajnitik halaat ko lekar vistaar se ghoshnayen ki jayengi"
+   ]
+  },
+  {
+   "id": "41a0531d5c",
+   "options": [
+    "marshal status par charcha karne se bachen",
+    "dhyan rakhen ki sanskritik matbhed sthaniya logon se balpurvak vyavhar ko uksa sakte hain",
+    "chamakdar gahne pahanne se bachen",
+    "aavashyak hone par kathorta ka upyog karen"
+   ]
+  },
+  {
+   "id": "463a99ea28",
+   "options": [
+    "ghodon ki gati mein vriddhi",
+    "unhe adhik kushal mana jata tha",
+    "bhari vazan ko sambhalne mein saksham",
+    "ve raste mein lohe se ghis gaye the"
+   ]
+  },
+  {
+   "id": "dd42e49d4f",
+   "options": [
+    "Copenhagen chalana",
+    "running tour par jayen",
+    "running tour Prague",
+    "Barcelona ke daure chal rahe hain"
+   ]
+  },
+  {
+   "id": "654c74dfaf",
+   "options": [
+    "Mc Murdo station aksar band rehta hai",
+    "compact barf khatarnak hai",
+    "vishesh tractor jaldi nahi hain",
+    "Ross sagar ke madhyam se yatra karne ki tulna mein yeh aasan hai"
+   ]
+  },
+  {
+   "id": "70a94e56cd",
+   "options": [
+    "chipchipi barf",
+    "manushya",
+    "dhoop",
+    "atirikt barfbari"
+   ]
+  },
+  {
+   "id": "d6fa1432a0",
+   "options": [
+    "U-naav",
+    "shooting range",
+    "navigation",
+    "radar"
+   ]
+  },
+  {
+   "id": "288030336d",
+   "options": [
+    "Jagar ki yatra karne wale vyakti ko pehle se ticket kharidne ki salah di jati hai",
+    "jab yatri Bumtang jata hai to 7 baje chhodna behtar hota hai",
+    "jab yatri Baro jata hai to 11 baje chhodna behtar hota hai",
+    "yatriyon ke liye salah di jati hai ki yadi ve poorv ki or badhna chahte hain to subah 6:20 baje station par hon"
+   ]
+  },
+  {
+   "id": "ae3151e37f",
+   "options": [
+    "Sanyukt Rajya America",
+    "Cheen",
+    "Australia",
+    "Hong Kong"
+   ]
+  },
+  {
+   "id": "f175052c8e",
+   "options": [
+    "naye dost banane ki ummeed karne wala koi vyakti videsh mein hoga",
+    "paryapt vetan ki talash karne wala koi vyakti",
+    "koi hai jo ek naya kaushal hasil karna chahta hai",
+    "koi vyakti jo kamre aur board mein ruchi rakh sakta hai"
+   ]
+  },
+  {
+   "id": "58fa228cac",
+   "options": [
+    "Schumacher ke baad unka agla pahiya kshatigrast ho gaya",
+    "Fisichella ne apni car se niyantran kho diya",
+    "Schumacher ne apni daud samapt karne ke baad",
+    "lead lene se pehle"
+   ]
+  },
+  {
+   "id": "5589935e1c",
+   "options": [
+    "computer game ki shuruaat mein tutorial",
+    "SAT tutor",
+    "swatantra adhyayan karyakram",
+    "chhota league coach"
+   ]
+  },
+  {
+   "id": "c89bc8b64e",
+   "options": [
+    "Star Alliance",
+    "Dakshin Prashant",
+    "LATAM Oneworld",
+    "SkyTeam"
+   ]
+  },
+  {
+   "id": "0ec1b0c501",
+   "options": [
+    "Germany",
+    "Britain",
+    "France",
+    "Poland"
+   ]
+  },
+  {
+   "id": "959fe39434",
+   "options": [
+    "behan",
+    "beti",
+    "maa",
+    "chachi"
+   ]
+  },
+  {
+   "id": "35d27f37d2",
+   "options": [
+    "andar ki or ek moti parat hai",
+    "bhupatal highlands ke neeche patli hoti hai",
+    "maria doori mein chhoti ho sakti hai",
+    "maria highlands ke neeche kam ho sakti hai"
+   ]
+  },
+  {
+   "id": "fab84840cb",
+   "options": [
+    "Rift Valley mein",
+    "jeevashm par",
+    "aanvik sakshya mein",
+    "Ethiopia mein"
+   ]
+  },
+  {
+   "id": "fcb919d994",
+   "options": [
+    "yatri ki jitna sambhav ho utne SANParks ka daura karne ki yojana bana raha hai",
+    "yatri jo keval Kruger National Park ka daura karta hai",
+    "park shulk se sambandhit ek budget yatri",
+    "ek yatri jisne Kruger National Park aur kam se kam ek park ka daura karne ki yojana banai"
+   ]
+  },
+  {
+   "id": "c8f20061bf",
+   "options": [
+    "us rajya mein mukadma chalaya gaya jahan AOL ka mukhyalay",
+    "vishwas banaya gaya tha",
+    "mamle mein spam email se sambandhit kanoon ka istemal kiya gaya tha",
+    "AOL charge kiya ja raha tha"
+   ]
+  },
+  {
+   "id": "f6245df1b4",
+   "options": [
+    "Samsung",
+    "Sony",
+    "ASUS",
+    "Lenovo"
+   ]
+  },
+  {
+   "id": "278e696eb1",
+   "options": [
+    "nagrik aur sainya vimanon ka ek purana beda",
+    "naye vimanon ki kharid ke liye budget ki kami",
+    "pratibandh jo naye viman kharid ko rokte",
+    "vimanon ka kharab rakhrakhav wala beda"
+   ]
+  },
+  {
+   "id": "3c0f9e1040",
+   "options": [
+    "Hawaii se chhota",
+    "yeh dweepsamooh hai",
+    "mukhya shahar jaise ki Rarotonga tatha Aitutaki",
+    "dweep desh Hawaii ke saman samay kshetra sajha karta hai"
+   ]
+  },
+  {
+   "id": "52fd3e40bc",
+   "options": [
+    "paardarshi matdaan bakse",
+    "ummeedvaron dwara bheje gaye pratinidhi",
+    "voting roll par hastakshar karna",
+    "pratyashi pratinidhiyon ne matganana ki"
+   ]
+  },
+  {
+   "id": "de51188a42",
+   "options": [
+    "vartaman niti ki alochana",
+    "ek ghoshna ki kuch badlavon ke saath Iraq mein badhti hinsa se bacha ja sakta hai",
+    "Iraq ki seemaon ko surakshit karne ki sifarishen",
+    "ek Amriki aam sahmati ke liye ek daleel"
+   ]
+  },
+  {
+   "id": "212c3bfaaf",
+   "options": [
+    "samkaleen imaraton ki sajavat",
+    "mausami ke liye upyukt khadya padarthon ki peshkash",
+    "uchch gunvatta wale bed",
+    "sthaniya food and drink"
+   ]
+  },
+  {
+   "id": "129b42166c",
+   "options": [
+    "July ki prarambh tithi AfCFTA mein shamil hone ke liye Nigeria ki sharton ka ek hissa thi",
+    "niyamon aur riyayaton ki paryapt rooprekha maujood hai",
+    "ise AU Trade and Industry Commissioner ne hari jhandi de di thi",
+    "mool niyamon aur tariff riyayaton par sahmati ho gayi hai"
+   ]
+  },
+  {
+   "id": "33675251c3",
+   "options": [
+    "car aur iski seemaon ke bare mein achchhi tarah se pata hona",
+    "neeche tirchhi seaton wali ek gaadi",
+    "tambu",
+    "shivir lagane ke liye niji sampatti honi chahiye"
+   ]
+  },
+  {
+   "id": "9ac4b832d2",
+   "options": [
+    "yadi prathmikta adhiktam antaral se adhik hai",
+    "yadi aap kam lens tatva chahte hain",
+    "yadi aap andhere settings mein flash ka upyog nahi karna chahte hain",
+    "yadi aap ek uchch focal samasya ki talash mein hain"
+   ]
+  },
+  {
+   "id": "edc425cf05",
+   "options": [
+    "Apollo-Soyuz mission",
+    "space race",
+    "asadharan gatividhi",
+    "antariksh yatri sankhya 11"
+   ]
+  },
+  {
+   "id": "8cafa6785c",
+   "options": [
+    "niyamit paryatak",
+    "anubhavi yatri",
+    "antarrashtriya chhatra",
+    "vyapar yatri"
+   ]
+  },
+  {
+   "id": "bf0f287c96",
+   "options": [
+    "yeh Puerto Princesa ke raste mein tha",
+    "yeh Palawan mein sthit hai",
+    "yeh ek mine countermeasures ship hai",
+    "Amriki nausena ke satven bede ko saunpa"
+   ]
+  },
+  {
+   "id": "79ada391eb",
+   "options": [
+    "yadi aap keval kisi ke paas jate hain",
+    "chaar ka ek samooh khojne ke liye",
+    "doosre ke saath jane ke liye",
+    "chhah ya usse adhik ka samooh khojne ke liye"
+   ]
+  },
+  {
+   "id": "d72c1969d4",
+   "options": [
+    "cabin sthan",
+    "visa aavashyaktaon ke bare mein",
+    "sharten",
+    "shahar ka daura karne ka samay shamil hai"
+   ]
+  },
+  {
+   "id": "49924318f9",
+   "options": [
+    "navigate",
+    "yatra",
+    "shooting",
+    "operating"
+   ]
+  },
+  {
+   "id": "931694cc93",
+   "options": [
+    "ek aur aankh ka parikshan kiya ja sakta hai",
+    "prescription vishisht frame ke liye manya nahi hai",
+    "nakli ho sakta hai",
+    "beema laagat ke liye kshatipurti nahi kar sakta hai"
+   ]
+  },
+  {
+   "id": "6c7f0635f3",
+   "options": [
+    "Yerushalam ki bhavishya",
+    "1967 ke yuddh ka karan",
+    "ghati mein sainya sthiti gayi hai",
+    "seema vivad ko lekar hai"
+   ]
+  },
+  {
+   "id": "1b4bf085be",
+   "options": [
+    "unhe abhyas tha",
+    "unki pre season meeting thi",
+    "unhone Ravivar ko ek pratiyogita ki",
+    "woh Bologna ke saath training kar raha tha"
+   ]
+  },
+  {
+   "id": "2d068613cd",
+   "options": [
+    "warm up lap ke samay",
+    "bike se girne ke baad",
+    "aspatal mein",
+    "on-track medical staff ke saath hai"
+   ]
+  },
+  {
+   "id": "59e2c942bc",
+   "options": [
+    "ek double r ko ekal r se alag uchcharan kiya jata hai",
+    "adhikansh shabdon ka uchcharan kiya jata hai ki ve kaise likhe jate hain",
+    "c aur g akshar wale shabd mushkil ho sakte hain",
+    "chunki unka uchcharan nimn swar ke aadhar par bhinn hota hai"
+   ]
+  },
+  {
+   "id": "301ac99d48",
+   "options": [
+    "Hindu parampara ke bheetar sampradayik vibhajan se ubhra",
+    "Guru Sikh dharm ke liye advitiya maulik visheshta hai",
+    "Guru Nanak ke baad nau Guru the",
+    "Sikh dharm ki kuch paramparayen Hindu dharm mein nihit hain"
+   ]
+  },
+  {
+   "id": "5a120b1495",
+   "options": [
+    "zamanat",
+    "giraftar karne wale adhikari ke saath baithak",
+    "judge Glynn dwara jari kiye gaye aupcharik aarop",
+    "sunvai"
+   ]
+  },
+  {
+   "id": "a2c9d2380d",
+   "options": [
+    "anjaan hona chahiye",
+    "dheere aa raha hai",
+    "unke khatre ke star ko kam karne ke liye",
+    "door se unhe dekhna hoga"
+   ]
+  },
+  {
+   "id": "91f7044d0a",
+   "options": [
+    "sardiyon ke dauran",
+    "peak season ke dauran",
+    "Bharatiya garmiyon ke dauran",
+    "vasant ke dauran"
+   ]
+  },
+  {
+   "id": "b72a7d5036",
+   "options": [
+    "ve nyayik sevayen dete hain",
+    "Pakistani rashtrapati ne unhe chun liya",
+    "ve Pakistan ke samvidhan ka palan kar rahe hain",
+    "unke kuch hisse poori tarah se niyantran mein hain"
+   ]
+  },
+  {
+   "id": "cb8d0e4ee5",
+   "options": [
+    "sabse kharab mausam",
+    "barfile ka aakar",
+    "barf ki motai",
+    "pighalti barf"
+   ]
+  },
+  {
+   "id": "ef6e2c34c1",
+   "options": [
+    "proton",
+    "pH",
+    "kshariya",
+    "electronon"
+   ]
+  },
+  {
+   "id": "fec51de6e7",
+   "options": [
+    "vidyarthi",
+    "Minneapolis Star-Tribune ke ek patrakar",
+    "adivasi adhyaksh",
+    "Red Lake mein ek pradhikaran"
+   ]
+  },
+  {
+   "id": "924675519c",
+   "options": [
+    "pratham vishwa yuddh",
+    "Belgium ki kranti",
+    "dwitiya vishwa yuddh",
+    "Europiya Sangh ki sthapna"
+   ]
+  },
+  {
+   "id": "1e1e9cc3f4",
+   "options": [
+    "chhoti billiyan",
+    "badi billiyan",
+    "madhyam aakar ki billiyan",
+    "hiran"
+   ]
+  },
+  {
+   "id": "1926d74a5d",
+   "options": [
+    "doctoron",
+    "mahila swasthya karyakarta",
+    "purushon",
+    "mahila aur purush, donon ki or se badi sankhya mein mile"
+   ]
+  },
+  {
+   "id": "3a6c31fa13",
+   "options": [
+    "kaam ke liye pehle se hi ek jagah par yatra karte samay",
+    "jab kisi vishesh budget par do saptah ki yatra par jate hain",
+    "yadi yatra ke dauran bhasha ek badha hai",
+    "pehli baar videsh yatra karte samay"
+   ]
+  },
+  {
+   "id": "cfec66b26d",
+   "options": [
+    "unki umr",
+    "patthar ka prayog",
+    "unka aakar",
+    "unka nirmaan"
+   ]
+  },
+  {
+   "id": "76b6fd6463",
+   "options": [
+    "upgrah aadharit takneek",
+    "sateek takneek",
+    "ground-radar aadharit takneek",
+    "carbon utsarjan takneek"
+   ]
+  },
+  {
+   "id": "274851960c",
+   "options": [
+    "AOL grahakon ki sankhya mein vriddhi karega",
+    "AOL ekmatra company hai jisne IM bazaar banaya hai",
+    "AOL grahakon ki sankhya mein Yahoo aur Microsoft ke saath pratispardha karta hai",
+    "AOL ab Sanyukt Rajya America mein upyog mein nahi hoga"
+   ]
+  },
+  {
+   "id": "5b5818f385",
+   "options": [
+    "6 x 6 cm negative",
+    "56 x 56 mm negative",
+    "35 mm negative",
+    "36 x 24 mm negative"
+   ]
+  },
+  {
+   "id": "ef6f8477e8",
+   "options": [
+    "70 run",
+    "36 run",
+    "100 run",
+    "41 run"
+   ]
+  },
+  {
+   "id": "0f137a9bc9",
+   "options": [
+    "20 meel dakshin",
+    "40 meel dakshin",
+    "40 meel uttar-purvottar",
+    "65 meel uttar"
+   ]
+  },
+  {
+   "id": "ed7942c249",
+   "options": [
+    "250",
+    "10",
+    "1759",
+    "9000"
+   ]
+  },
+  {
+   "id": "678165cf67",
+   "options": [
+    "prathmik chikitsa",
+    "yuddh kshetra",
+    "jungle ka astitva",
+    "shatrutapurn vatavaran"
+   ]
+  },
+  {
+   "id": "6e2cf389fb",
+   "options": [
+    "mausam ke karan viman mool roop se utarne mein asamarth tha",
+    "viman sabse door ke kshetra mein durghatnagrast ho gaya",
+    "durghatnagrast hone se pehle viman ne teen baar utarne ki koshish ki",
+    "viman ke durghatnasthal ki talash mausam ke karan prabhavit hui"
+   ]
+  },
+  {
+   "id": "dba2b0f64a",
+   "options": [
+    "kaha gaya tha ki plane ko bomb ke khatre ki",
+    "viman Urumqi mein utra",
+    "viman ko Afghanistan ki or mod diya gaya tha",
+    "viman Kandhar mein utra"
+   ]
+  },
+  {
+   "id": "705bf51145",
+   "options": [
+    "AOL par anchahe vitaran ka aarop lagaya gaya tha",
+    "is mamle mein do pramukh internet seva pradata the",
+    "2003 mein mukadma chala tha",
+    "AOL ne is mamle ko jari rakha"
+   ]
+  },
+  {
+   "id": "c423622f26",
+   "options": [
+    "manushya ne anya sitaron ki yatra ki hai",
+    "manushya anya duniya ka pata lagane ke liye paryapt saksham nahi hain",
+    "anya grahon par jeevan maujood hai",
+    "taron ke beech kharbon meel se bhi kam doori hai"
+   ]
+  },
+  {
+   "id": "faea720309",
+   "options": [
+    "smartphone",
+    "laptop",
+    "tablet",
+    "pager"
+   ]
+  },
+  {
+   "id": "874a45fcf9",
+   "options": [
+    "bazaar par poorn niyantran prapt karna aavashyak hai",
+    "avaidh nakal karne se bachne mein madad karen",
+    "paise ko dhokha dene ke liye",
+    "shayad hi kabhi kshetra ko rokne mein madad karen"
+   ]
+  },
+  {
+   "id": "998faaeffd",
+   "options": [
+    "khadya aapurti",
+    "rikt sthan chhupa raha hai",
+    "saathiyon ki talash",
+    "udaan ki gati"
+   ]
+  },
+  {
+   "id": "789bf8edc7",
+   "options": [
+    "sabhi shabdon ka uchcharan",
+    "sankhya pranali",
+    "schoolon mein padhaya jane wala manak French",
+    "kuch Francisi shabdon ka jadoo"
+   ]
+  },
+  {
+   "id": "826e85395b",
+   "options": [
+    "Musashi ko punarsthapit karna",
+    "samudri anveshan",
+    "ROV ka nirmaan",
+    "seabed mapping ke bare mein seekhna"
+   ]
+  },
+  {
+   "id": "33f21351fc",
+   "options": [
+    "vibhinn anaesthesia ke saath post-traumatic stress disorder ka ilaaj",
+    "scopolamine ke liye herbal beej ke ark ka upyog karna",
+    "dhamni clamp ke saath rakt pravah ko rokna",
+    "gangrene rogiyon ke liye vichchhedan karna"
+   ]
+  },
+  {
+   "id": "d59e2248fb",
+   "options": [
+    "unhone maans tak pahunch pradan ki",
+    "unhone bhoomi ko charane mein madad ki",
+    "unhone saahcharya ki peshkash ki",
+    "unhone doodh tak pahunch pradan ki"
+   ]
+  },
+  {
+   "id": "4eca61af7e",
+   "options": [
+    "Dava karne ke liye antarrashtriya phone number",
+    "Beemakarta ka email pata",
+    "Pradhikaran ke liye antarrashtriya phone number",
+    "Policy dharak ka email pata"
+   ]
+  },
+  {
+   "id": "7c70db3f84",
+   "options": [
+    "Doorasth desh ki sadak ke lambe hisse hain",
+    "Raaste tang hain",
+    "Kam log gati seema ka paalan karte hain",
+    "Cellphone seva samasya nahin honi chahiye"
+   ]
+  },
+  {
+   "id": "406a4c53ae",
+   "options": [
+    "Devonport",
+    "Uttar Harbour zila",
+    "Central Auckland",
+    "Lambi khaadi"
+   ]
+  },
+  {
+   "id": "bceff6628a",
+   "options": [
+    "Rajya ke 32 pratinidhi",
+    "Republican party ka namankan",
+    "Sabhi rajyon ke pratinidhi",
+    "46 fisadi vote"
+   ]
+  },
+  {
+   "id": "b07c110bc7",
+   "options": [
+    "Kam se kam paanch log",
+    "Kisi ko bhi nahi",
+    "Gas company ke adhikari",
+    "Padosi"
+   ]
+  },
+  {
+   "id": "cc7c1c6242",
+   "options": [
+    "Upsheershak prasarit karne ke liye",
+    "Chhavi poori screen mein fit honi chahiye",
+    "Sadharan baatcheet ko anya swaroopon mein parivartit karne ki anumati dene ke liye",
+    "Yadi upsheershak neeche tak pahunchte hain to unhen kaaten"
+   ]
+  },
+  {
+   "id": "5bd18d18f8",
+   "options": [
+    "Cocktail bar",
+    "Onsite petu restaurant",
+    "Anya mehmaan jo parichit ya pahchane jaate hain",
+    "Aadhunik unnayan ke saath haal hi mein naveenikrit kamre"
+   ]
+  },
+  {
+   "id": "30fd30d029",
+   "options": [
+    "HJR-3 ki tatkaal sameeksha",
+    "Samlaingik civil unions ke liye bhavishya ka adhikaar",
+    "Aapatkaleen vidhayi satra",
+    "Samlaingik nagrik sanghon ka nishedh"
+   ]
+  },
+  {
+   "id": "6ab8e344ec",
+   "options": [
+    "Kuch pragati video recording ke kaaran hui thi",
+    "Sahi vyakhya jhooth bolne ka pata laga sakti hai",
+    "Arth bhashan aur chehre ki gatividhiyon mein vyakt kiya jaata hai",
+    "Yeh imaandaari ka aakalan karne mein madad kar sakta hai"
+   ]
+  },
+  {
+   "id": "14667b0e25",
+   "options": [
+    "Danube ke kinaare shahar",
+    "Erie nahar ke bagal mein",
+    "Rhine ghaati mein",
+    "Kisi bhi antardeshiya jalmarg ke paas"
+   ]
+  },
+  {
+   "id": "256e0d052d",
+   "options": [
+    "Naya pradhanmantri niyukt karen",
+    "Aadesh bahaal karne ke liye tank ka upyog karen",
+    "Vetan mein katauti badhayen",
+    "Kuch aarthik maangon ko sweekar karen"
+   ]
+  },
+  {
+   "id": "7fee11aa51",
+   "options": [
+    "Tankon ke andar thermal expansion tha",
+    "Parikshan ke baad bijli ki vifalta utpann hui",
+    "Tank poori kshamta tak pahunch gaye",
+    "Doosra containment kshetra paryapt barrel nahin rakh saka"
+   ]
+  },
+  {
+   "id": "feae7eb581",
+   "options": [
+    "Laagat Africa ke baahar ke sabhi sthaanon par atirikt visa ke liye hai",
+    "Africa mein prasthan karon ki laagat",
+    "Afriki visa ki laagat",
+    "Africa ke baahar ke sthaanon tak pahunchne ke liye zameeni parivahan ki laagat"
+   ]
+  },
+  {
+   "id": "f18fdbc588",
+   "options": [
+    "Best sahayak abhinetri",
+    "Best director",
+    "Best abhinetri",
+    "Best film-sampadan"
+   ]
+  },
+  {
+   "id": "f59b6bd30e",
+   "options": [
+    "Udghatan samaroh",
+    "Taizicheng skiing ki ghatnayen",
+    "Samapan samaroh",
+    "Indoor barf ki ghatnayen"
+   ]
+  },
+  {
+   "id": "7e04c27d6e",
+   "options": [
+    "Kaaron mein pherbadal karne ko taiyaar paryatak",
+    "Teen logon ka ek samooh",
+    "Do dost saath yatra kar rahe hain",
+    "Paanch ka ek samooh"
+   ]
+  },
+  {
+   "id": "e58610907e",
+   "options": [
+    "Sunna",
+    "Dekhna",
+    "Chalna",
+    "Baat karna"
+   ]
+  },
+  {
+   "id": "a0e3a58cbc",
+   "options": [
+    "Uttari tat",
+    "Kowloon waterfront",
+    "Downtown Hong Kong",
+    "Victoria Harbour"
+   ]
+  },
+  {
+   "id": "ffffdd1d83",
+   "options": [
+    "Paschim",
+    "Dakshin",
+    "Poorv",
+    "Uttar paschim"
+   ]
+  },
+  {
+   "id": "39ce9e3e08",
+   "options": [
+    "Khurdura, sankeerna tal",
+    "Chamda",
+    "Edi",
+    "Chauda tal"
+   ]
+  },
+  {
+   "id": "c7dddbee50",
+   "options": [
+    "Shahari hariyali",
+    "Hiking",
+    "Saahasik khel",
+    "Pradarshan kala"
+   ]
+  },
+  {
+   "id": "303a0aadbd",
+   "options": [
+    "Bhootapiya hangi gaddhe ko garm karne ke liye aag se garm pattharon ka upyog karta hai",
+    "Garm pattharon ka upyog kar hangi Wellington mein uplabdh hai",
+    "Bhuna hua dinner aksar hangi ka upyog karke pakaya jaata hai",
+    "Rotorua mein bhoo tapiya hangi paya ja sakta hai"
+   ]
+  },
+  {
+   "id": "cc53cd8b8d",
+   "options": [
+    "Aakashganga aur chandrama",
+    "Prithvi aur Dhanu aakashganga",
+    "Prithvi aur chandrama",
+    "Dhanu aakashganga aur aakashganga"
+   ]
+  },
+  {
+   "id": "5955d1cc26",
+   "options": [
+    "Yatra dastavezon ko gati dega",
+    "Hotel saude",
+    "Package jismein sabhi shaamil hain",
+    "Aarakshan dhaaran karna"
+   ]
+  },
+  {
+   "id": "4e4460bb24",
+   "options": [
+    "Data connection ke baare mein chinta karne ki koi aavashyakta nahin hai",
+    "Paise bacha sakte hain",
+    "Kiraye par lene se bachne ke liye",
+    "Naye nakshe khareedne ki aavashyakta nahin hai"
+   ]
+  },
+  {
+   "id": "153a1f6329",
+   "options": [
+    "Gambhir abhinay",
+    "Site ke chaaron or kahin nishaan chhodna",
+    "Mazaak banana",
+    "Sanrachna ko kharonchna"
+   ]
+  },
+  {
+   "id": "8dab3a47fe",
+   "options": [
+    "Chori ki car ke maamlon ke liye adhik sansaadhan aavantit karen",
+    "Agency ki safalta dar ko badhava den",
+    "Un apradhon par dhyaan den jinhen hal karna aasaan hona chahiye",
+    "Pornography maamlon ke liye agents ko samarpit karen"
+   ]
+  },
+  {
+   "id": "c0ddbad85c",
+   "options": [
+    "Aantarik sainik",
+    "Durghatna",
+    "Soviet sena",
+    "Lambit jaanch"
+   ]
+  },
+  {
+   "id": "0121f68e4b",
+   "options": [
+    "Uttari Kivu praant mein ladai jaari rahegi",
+    "Yeh kifayati mountain gorilla tracking ke liye ek achchhi jagah hai",
+    "Motorcycle taxi chaaron or jaane ka ek achchha tareeka hai",
+    "Nyiragongo jwalamukhi ka nichla hissa shahar mein hai"
+   ]
+  },
+  {
+   "id": "91fd06c69c",
+   "options": [
+    "Purtgali",
+    "Spanish vyapariyon",
+    "The Marinids",
+    "Morocco ke Sultan"
+   ]
+  },
+  {
+   "id": "2edcec8b05",
+   "options": [
+    "School ka kaam",
+    "Khel khelna",
+    "Cartoon dekhna",
+    "Cheezen jinhen karne mein unhen maza aata hai"
+   ]
+  },
+  {
+   "id": "8cae941b84",
+   "options": [
+    "Ve ghaatak yatra ki laagat pradaan karte hain",
+    "Airline ki website par seedhe book kiya jaana",
+    "Ve antim samay ki yatra ki laagat pradaan karte hain",
+    "Airline ke saath, seedhe phone par aur book kiya gaya"
+   ]
+  },
+  {
+   "id": "088ee8d76f",
+   "options": [
+    "Petros Mantouvalos",
+    "Sakis Kechagioglou",
+    "George Nikolakopoulos",
+    "Makis Triantafilopoulos"
+   ]
+  },
+  {
+   "id": "a7362cbcb9",
+   "options": [
+    "Papdi",
+    "Plasma",
+    "Prakashmandal",
+    "Beech mein"
+   ]
+  },
+  {
+   "id": "da4b99eb3f",
+   "options": [
+    "Jardin de la Union",
+    "Chumban ki gali",
+    "Templo de San Diego",
+    "Callejon del Beso"
+   ]
+  },
+  {
+   "id": "82c9402c0e",
+   "options": [
+    "Doosra containment kshetra ko kshamta se bhar diya ja raha hai",
+    "Ek niyamit fire-command system parikshan ke chalte",
+    "Thermal expansion",
+    "Fort Greely pump stations mein se mein aag lag gayi utpann hui"
+   ]
+  },
+  {
+   "id": "02a3952580",
+   "options": [
+    "Kyonki blade ka aadhaar thoda jhuka hua hai",
+    "Kyonki ice skater ke blade par double kinaare hote hain",
+    "Skater ka samagra kaushal star",
+    "Barf ki gunvatta"
+   ]
+  },
+  {
+   "id": "049a30e636",
+   "options": [
+    "Ek anya gathbandhan mein ek anya airline ke tahat",
+    "Ek hi gathbandhan ke tahat ek airline ke saath aksar yatra karna uchit hai",
+    "Ek airline ke saath aksar yatra karna uchit hai jo ek alag gathbandhan ke tahat hai",
+    "Ek hi gathbandhan mein ek anya airline ke tahat"
+   ]
+  },
+  {
+   "id": "eaf847013a",
+   "options": [
+    "Bolte samay door dekhna",
+    "Bhaunh ko jhukana",
+    "Tezi se palak jhapkana",
+    "Thumbs up karna"
+   ]
+  },
+  {
+   "id": "58c02e6ecc",
+   "options": [
+    "Toofan ke majboot hone ki bhavishyavani ki gayi hai",
+    "Vaigyanik toofan ke dauraan lagaataar hawa ki gati ke baare mein nishchit nahin hain",
+    "Jaisa ki toofan kinaare ko paar kar raha hai",
+    "Jaisa ki toofan Miami se door sthit hai"
+   ]
+  },
+  {
+   "id": "55bcc14f76",
+   "options": [
+    "Ve keval vishisht deshon mein access kiye ja sakte hain",
+    "Toll free numbers ke madhyam se",
+    "Kone ki dukaan par",
+    "Bhugtan phone ka upyog karke ek atirikt bhugtan ka bhugtan karke"
+   ]
+  },
+  {
+   "id": "5e73be441f",
+   "options": [
+    "Vipramanan",
+    "Ek shaktishaali vatavaran banana",
+    "Sangathan mein aavashyak parivartan",
+    "Swatantra jaanch"
+   ]
+  },
+  {
+   "id": "592aa0dd94",
+   "options": [
+    "Niyojan",
+    "Aawaz ki pahchaan",
+    "Anusoochan",
+    "Karya swachalan"
+   ]
+  },
+  {
+   "id": "8f961ac6a0",
+   "options": [
+    "Iske rajasv ko samekit karen",
+    "Naye kshetron mein vistaar karen",
+    "Iska profile badhayen",
+    "Iske sheyardharakon ko santusht karen"
+   ]
+  },
+  {
+   "id": "c423405ecd",
+   "options": [
+    "9 kilometre",
+    "11 kilometre",
+    "70 kilometre",
+    "77 kilometre"
+   ]
+  },
+  {
+   "id": "9cdf1897aa",
+   "options": [
+    "Bhoomi ka khula vistaar",
+    "Vanachchhadit pathaar",
+    "Khadi pahadiyon ke beech samudra ka pravesh dwaar",
+    "Moorlands"
+   ]
+  },
+  {
+   "id": "df9574371f",
+   "options": [
+    "Governor",
+    "Bachche",
+    "Texas adhikari",
+    "Sthaniya nagrik"
+   ]
+  },
+  {
+   "id": "e69c02011e",
+   "options": [
+    "Medecins Sans Frontieres",
+    "Angola",
+    "Mangola",
+    "Vishwa Swasthya Sangathan"
+   ]
+  },
+  {
+   "id": "fbdbe0f026",
+   "options": [
+    "Ve raat mein achchhi tarah se shikaar kar sakte hain",
+    "Ve chupchaap chalte hain",
+    "Unki soonghne ki kshamta kamzor hoti hai",
+    "Ve chhote jaanvaron ka shikaar karna pasand karte hain"
+   ]
+  },
+  {
+   "id": "b669201d06",
+   "options": [
+    "Germany",
+    "Poland",
+    "Scotland",
+    "Lithuania"
+   ]
+  },
+  {
+   "id": "eae1c6395b",
+   "options": [
+    "Dhamaniyon",
+    "Keshikaon",
+    "Ang",
+    "Nason"
+   ]
+  },
+  {
+   "id": "513b00e95a",
+   "options": [
+    "Eskimo janjati",
+    "Norwayvasiyon",
+    "Erik the Red",
+    "Sweden"
+   ]
+  },
+  {
+   "id": "c765b02dda",
+   "options": [
+    "November se March",
+    "Paryatan ke mausam ke dauraan",
+    "Jab paani ki matra adhik hoti hai",
+    "Baarish ke mausam ke baahar"
+   ]
+  },
+  {
+   "id": "3b772e8108",
+   "options": [
+    "Tsunami ko dhamki nahin di jaati hai",
+    "Taaki rahvasiyon mein dahshat na phaile",
+    "Sthaniya vyavsaay par prabhaav daalne ke liye",
+    "Yeh bhookampon ke liye parimaan ki aavashyakta ko poora nahin karta tha"
+   ]
+  },
+  {
+   "id": "b981a06191",
+   "options": [
+    "Donon teams se samaan star par pradarshan ki ummeed hai",
+    "Donon teams din-pratidin ki gatividhiyon mein alag-alag degree ke liye swatantra roop se kaam karti hain",
+    "Donon teams ek adrishya prabandhan team ko report karti hain",
+    "Donon teams ek hi samay kshetra mein kaam karti hain"
+   ]
+  },
+  {
+   "id": "802b873cc3",
+   "options": [
+    "Kamoddipak chitra",
+    "Site par shivir",
+    "Der raat tak bajta raha sangeet",
+    "Jaldi aana"
+   ]
+  },
+  {
+   "id": "2d793b2364",
+   "options": [
+    "Samaaj",
+    "Mamooli sanskriti",
+    "Shahar-rajya",
+    "Sabhyatamoolak sanskriti"
+   ]
+  },
+  {
+   "id": "c191072fa3",
+   "options": [
+    "Yatayat veg",
+    "Sadak maarg ki yojana",
+    "Sadak maarg sanchalan",
+    "Yatayat pravah"
+   ]
+  },
+  {
+   "id": "5a23a7e6ea",
+   "options": [
+    "Vimaan dwara shahar ka upyog kar sakte hain",
+    "Gareebi se trast ki tulna mein adhik aakarshak hai",
+    "Aaspaas ke anya shaharon ki tulna mein Afrikiyon ki ismein kam dilchaspi hai",
+    "Paryatakon ko aakarshit nahin karna"
+   ]
+  },
+  {
+   "id": "0c5bbd9a2c",
+   "options": [
+    "Kaala Sagar aur Caspian Sagar",
+    "Jheel Onega aur Volga nadi",
+    "Arctic Mahasagar aur Baltic Sagar",
+    "Dakshini Mahasagar aur Laal Sagar"
+   ]
+  },
+  {
+   "id": "1ba778a950",
+   "options": [
+    "Donald Trump",
+    "Tayyip Erdogan",
+    "ISIS senaniyon",
+    "Press sachiv"
+   ]
+  },
+  {
+   "id": "2292254d35",
+   "options": [
+    "Dahshat mein aaye sthaniya log",
+    "Tsunami ka khatra",
+    "Jaari chetavani",
+    "Parimaan paimaane par 6.5"
+   ]
+  },
+  {
+   "id": "d425bccce4",
+   "options": [
+    "Usne hamle ko anjaam dene ke liye vaahan ka istemaal kiya",
+    "Kaha jaata hai ki usne bomb visphot kiya hai",
+    "Unki daud ke adhikariyon dwara jaana jaata hai",
+    "Usne chot nahin pahunchayi"
+   ]
+  },
+  {
+   "id": "3154537a7b",
+   "options": [
+    "November se aakhir se aadhe May tak har jagah",
+    "Mandiron mein",
+    "Mandir tyohaaron ke juloos mein",
+    "Kerala ki sadkon par"
+   ]
+  },
+  {
+   "id": "d76b5748f9",
+   "options": [
+    "Navjaat shishu ki ek jodi",
+    "Teen 22 varsh ke ladke ek saath yatra karte hain",
+    "70 ke dashak mein ek joda",
+    "Do parivaar apne bachchon ke saath yatra kar rahe hain"
+   ]
+  },
+  {
+   "id": "6ad90eeada",
+   "options": [
+    "Web swaroopan ka abhyaas karen",
+    "Pratishthit yatra blog ke liye kai lekh likhen",
+    "Apni khud ki website banayen",
+    "Apne sampadan kaushal ko sudharen"
+   ]
+  },
+  {
+   "id": "20b6b440cf",
+   "options": [
+    "Lamb",
+    "Huhne",
+    "Davey",
+    "Starmer"
+   ]
+  },
+  {
+   "id": "9bcb1d4dc3",
+   "options": [
+    "Train se utarne ke baad",
+    "Jab aap so rahe hon",
+    "Iska nirikshan nahin karenge",
+    "Chalti train mein"
+   ]
+  },
+  {
+   "id": "379f4445b0",
+   "options": [
+    "Prithakkaran",
+    "Punarsanyojan",
+    "Utparivartan",
+    "Abhivyakt"
+   ]
+  },
+  {
+   "id": "8bda977db8",
+   "options": [
+    "Jaanvar ke romchhidra ka rang",
+    "Pankhon ki sanrachna yeh samajh hai ki ve udaan bharne ke liye upyog nahin kiye jaate hain",
+    "Pankhon ke vikas par buddhi",
+    "Yeh sunishchit karna ki adhikaansh dinosauron mein pankh the"
+   ]
+  },
+  {
+   "id": "079dc6a894",
+   "options": [
+    "Ek chhavi jo poori screen ko nahin bharti hai",
+    "Kuch upsheershak kaat diye gaye hain",
+    "Screen bharne wali tasveer",
+    "Cut borders"
+   ]
+  },
+  {
+   "id": "070efaf9f5",
+   "options": [
+    "Pahle se jaanchen ki aapko kya filmane ki anumati hai",
+    "Atirikt license prapt karna",
+    "Shodh ki anumati",
+    "Keval bheed-bhaad wale kshetron mein filmankan jahan drone dhyaan dene yogya nahin hoga"
+   ]
+  },
+  {
+   "id": "7223e35695",
+   "options": [
+    "Fasalon mein vividhta laana",
+    "Vikassheel deshon ke liye praudyogiki laana",
+    "Baadh rodhi ghar",
+    "Global warming ke prabhaav ko kam karna"
+   ]
+  },
+  {
+   "id": "621b3da811",
+   "options": [
+    "Mukhyabhoomi",
+    "New Zealand",
+    "Chatham dweep samooh",
+    "Polynesia"
+   ]
+  },
+  {
+   "id": "751ed38c4f",
+   "options": [
+    "Paryatak",
+    "Buzurg",
+    "Photographer",
+    "Bachche"
+   ]
+  },
+  {
+   "id": "7e55caf197",
+   "options": [
+    "Unki rashtrapati pad ki ummeedvaari",
+    "Senate ke liye chalane ka uska irada",
+    "Buenos Aires praant ke pratinidhimandal ke liye unka abhiyaan",
+    "Vartamaan senator ke roop mein pad chhodne ki unki yojana"
+   ]
+  },
+  {
+   "id": "3464d65822",
+   "options": [
+    "Vibhinn yogasanon ke madhyam se",
+    "Devtaon ke darshan karne se",
+    "Mantron ki punaravritti",
+    "Saans lene ke vyayaam ka abhyaas karna"
+   ]
+  },
+  {
+   "id": "8a5ae9232a",
+   "options": [
+    "Disk ko copy karne ke liye",
+    "Bazaar par poorn niyantran pradaan karne ke liye",
+    "Kshetra ko rokne ke liye",
+    "Avaidh copy karne ke liye"
+   ]
+  },
+  {
+   "id": "8ed3b58601",
+   "options": [
+    "Kathor bhoobhaag",
+    "Shatrutapoorn aag",
+    "Parvatiya kshetra",
+    "Kharaab mausam"
+   ]
+  },
+  {
+   "id": "d8ba8168ea",
+   "options": [
+    "Taiyaar bhojan",
+    "Microwave oven",
+    "On-site restaurant",
+    "Sasti keemat par"
+   ]
+  },
+  {
+   "id": "e72cd12848",
+   "options": [
+    "Akele vaigyanik paddhati",
+    "Avlokan karna",
+    "Sambhavit parikalpanaon ko khatm karna",
+    "Prayogon ka sanchalan"
+   ]
+  },
+  {
+   "id": "ee140356a7",
+   "options": [
+    "Railway",
+    "Vimaan",
+    "Naav",
+    "Car"
+   ]
+  },
+  {
+   "id": "1f27d4f63f",
+   "options": [
+    "Brooks",
+    "Simon",
+    "Ullman",
+    "Groening"
+   ]
+  },
+  {
+   "id": "e736520014",
+   "options": [
+    "Vishisht desh",
+    "Railway station",
+    "Kone ki dukaanon mein",
+    "Bhugtan phone par"
+   ]
+  },
+  {
+   "id": "ef3b3f51c0",
+   "options": [
+    "1977",
+    "1974",
+    "1930",
+    "1970"
+   ]
+  },
+  {
+   "id": "c321cd58fe",
+   "options": [
+    "John Dunlap",
+    "George Washington",
+    "John Nixon",
+    "Charles Thomson"
+   ]
+  },
+  {
+   "id": "fdc0f8b9f5",
+   "options": [
+    "Mehmaan teerth yatra ke liye Makka mein the",
+    "Kuch atithi sthaniya nagrik nahin the",
+    "Mehmaan Hajj ki poorv sandhya ke liye vahan",
+    "Adhikaansh atithi pavitra shahar se the"
+   ]
+  },
+  {
+   "id": "73162a9c39",
+   "options": [
+    "Use sir mein choten aayi hain",
+    "Usne ghar ke andar kisi bhi vyakti ko chot nahin pahunchayi",
+    "Unhen Cambridge ke ek aspataal se Great Yarmouth ke ek aspataal mein sthanantarit kar diya gaya tha",
+    "Aapatkaleen sevaon ne unhen apne vaahan se nikaalne mein madad ki"
+   ]
+  },
+  {
+   "id": "ab7298f194",
+   "options": [
+    "Pairon par",
+    "Bina kavach ke",
+    "Ghode ki peeth par",
+    "Kam sainikon ke saath"
+   ]
+  },
+  {
+   "id": "6aaa83d2ed",
+   "options": [
+    "Internet route kiye gaye call",
+    "Vaishvik telephone number",
+    "Upgrahon",
+    "PSTN phone"
+   ]
+  },
+  {
+   "id": "2f32f0da73",
+   "options": [
+    "Jitni jaldi ho",
+    "II Rani Elizabeth dwitiya ke shasankaal ke baad",
+    "Hamesha nahin",
+    "Sanghiya chunaav ke baad"
+   ]
+  },
+  {
+   "id": "4df32424a4",
+   "options": [
+    "Bhoovaigyanik ghatnaon ne unhen banaya hai ve haal hi mein ghatit hui hain",
+    "Iska matlab hai ki chandrama poori tarah se bhaugolik karyon se vaapas le liya gaya hai",
+    "Kyonki chandrama dheere sikud raha hai",
+    "Unmein se bahut se chandrama ki satah par nahin paaye gaye the"
+   ]
+  },
+  {
+   "id": "bbc06ff15e",
+   "options": [
+    "Nayi prajatiyon ki utpatti kahan se hui",
+    "Vikas prakriya ki avadhi",
+    "Nayi prajati ka naam",
+    "Prajanan mein sanlagn pakshiyon ke baare mein"
+   ]
+  },
+  {
+   "id": "d79ef9706a",
+   "options": [
+    "Cell phone",
+    "Internet",
+    "Theatre",
+    "Television"
+   ]
+  },
+  {
+   "id": "83a9a79e77",
+   "options": [
+    "School khatm karne se pahle sena mein shaamil hon",
+    "Puratatva ka adhyayan karen",
+    "Degree arjit karen",
+    "Trinity College mein bhaag len"
+   ]
+  },
+  {
+   "id": "96e127d5d6",
+   "options": [
+    "Donon dweepon par kai bade hotel hain",
+    "Donon dweepon mein koi rajya ki sthiti nahin hai",
+    "Donon dweep ek hi samay -samay chakra saajha karte hain",
+    "Donon dweepon par koi shahar nahin hain"
+   ]
+  },
+  {
+   "id": "04cdad4900",
+   "options": [
+    "Vidhan",
+    "Aadhikarik sanchar",
+    "Dharmik samaroh",
+    "Har roz sanchar"
+   ]
+  },
+  {
+   "id": "f741a1ed33",
+   "options": [
+    "Estonia",
+    "Lithuania",
+    "Scotland",
+    "Latvia"
+   ]
+  },
+  {
+   "id": "45380030ad",
+   "options": [
+    "Uchit poshan ka abhyaas karna",
+    "Kuleen star par lagaataar pradarshan",
+    "Hydrating prabhavi dhang se",
+    "Ek swasth urja santulan banaye rakhna"
+   ]
+  },
+  {
+   "id": "1739469fcc",
+   "options": [
+    "Vanijyik udaanen",
+    "Agnishaman vaahan",
+    "Sthaniya media",
+    "Squadron leaders"
+   ]
+  },
+  {
+   "id": "da430f9373",
+   "options": [
+    "Kab dhoomketu prithvi se bahut pehle takra chuke the",
+    "Protein kaise banta hai",
+    "Karbanik padarth kya hai",
+    "Prithvi kaise bani"
+   ]
+  },
+  {
+   "id": "b08e86f26c",
+   "options": [
+    "Tyauharon",
+    "Bheetari abhayaranya",
+    "Aayojanon",
+    "Ziggurats"
+   ]
+  },
+  {
+   "id": "1d5dd9f605",
+   "options": [
+    "Makbaron",
+    "Mandiron",
+    "Duniya ke saat chamatkar",
+    "Mahaan pyramid"
+   ]
+  },
+  {
+   "id": "9e404a5730",
+   "options": [
+    "Misr mein jahazon se chhutkara",
+    "Atirikt jahazon ka nirmaan",
+    "Troop launching pad ki sthapna",
+    "British thikanon ko nasht karna"
+   ]
+  },
+  {
+   "id": "518f414237",
+   "options": [
+    "Vidhayi satra ke dauran",
+    "2011 mein",
+    "Somvaar ko",
+    "2015 mein"
+   ]
+  },
+  {
+   "id": "84cb74e2c3",
+   "options": [
+    "Lamp ka switch sahi tareeke se band hona chahiye",
+    "Bijli socket mein behti hai jahan deepak ka dhatu hissa sthit hai",
+    "Bulb mein fiber jalta hai",
+    "Socket mein bijli kam behti hai"
+   ]
+  },
+  {
+   "id": "3286af7621",
+   "options": [
+    "Paani ki kami",
+    "Mirage",
+    "Hypothermia",
+    "Dhoop-daah"
+   ]
+  },
+  {
+   "id": "7a6ff845cd",
+   "options": [
+    "Agar aise kapde nahin hain jo raat mein shareer ko garm rakhte hain",
+    "Jab nahar ka paani jo paani ki jaadu ki upasthiti deta hai",
+    "Yadi aap ek mrigmarichika drishya dekhte hain jo urja barbaad karne wale baaki paani ki tarah dikhta hai",
+    "Yadi aap ek mrigmarichika dekhte hain jo paani barbaad karta hai aur baaki paani ki tarah dikhta hai"
+   ]
+  },
+  {
+   "id": "2c92aa8bc8",
+   "options": [
+    "Khatra star kam ho gaya hai",
+    "Koi aur dhamki nahin",
+    "Hamle ki ummeed hai",
+    "Khufiya vibhag ne pushti ki hai ki hamla gambhir hoga"
+   ]
+  },
+  {
+   "id": "9da0ca31cc",
+   "options": [
+    "Turkey",
+    "Honey badger",
+    "Cassowary",
+    "Capercaillie"
+   ]
+  },
+  {
+   "id": "e79c51605c",
+   "options": [
+    "Chunki sangeet, film, sahitya aadi ko aksar kai sthanon par chitrit kiya jata hai",
+    "Sammelanon ke liye sarvashreshth suvidhayen",
+    "Arthvyavastha mein vividhata aayi hai",
+    "Aagami Asiyai vyanjanon ke liye"
+   ]
+  },
+  {
+   "id": "7e4397a6e2",
+   "options": [
+    "Bhaari tatva banate hain",
+    "Fusion reactor banayen",
+    "Prakash aur garmi do",
+    "Hydrogen parmanu banayen"
+   ]
+  },
+  {
+   "id": "21feca71eb",
+   "options": [
+    "Larry Nassar ke durvyavahar par chamakdaar roshni",
+    "Decertification ka peechha karna",
+    "Sahaj adhyayan shuru karna",
+    "Athleton ke liye surakshit vatavaran ko badhava dena"
+   ]
+  },
+  {
+   "id": "8057716a9f",
+   "options": [
+    "Yeh mehsoos karne ke baad ki uski apni doorbell aparyapt thi",
+    "Asafal Shark Tank upasthiti ke baad",
+    "Funding hasil karne ke baad",
+    "QVC ki safal upasthiti ke baad"
+   ]
+  },
+  {
+   "id": "cf113d2a30",
+   "options": [
+    "Iran se Armenia ja raha vimaan durghatnagrast ho gaya",
+    "Police helicopter durghatnagrast",
+    "Armenia se Iran ja raha vimaan durghatnagrast ho gaya",
+    "Mashhad mein vimaan durghatnagrast"
+   ]
+  },
+  {
+   "id": "e61d85b194",
+   "options": [
+    "German aadhipatya",
+    "Europiya Sangh mein shamil hona",
+    "Belgium ki kranti",
+    "Swatantra desh banna"
+   ]
+  },
+  {
+   "id": "07dfa0022b",
+   "options": [
+    "Doosri disha mein lakshya banakar dhara se bahar nikalne ki koshish karen, phir samanya roop se tat par vapas tairen",
+    "Dhara ke vipreet tezi se tairna",
+    "Vipreet disha mein tairna",
+    "Satah ke neeche tairna"
+   ]
+  },
+  {
+   "id": "81078ce619",
+   "options": [
+    "Gosht",
+    "Roti",
+    "Daana",
+    "Tarkari"
+   ]
+  },
+  {
+   "id": "45026bcbda",
+   "options": [
+    "Un logon ke liye jo sabse kharab sanskritik aaghat ka anand lete hain",
+    "Jo videsh mein rehte hue us sanskriti ka paalan karta hai",
+    "Un logon ke liye jo abhi bhi honeymoon charan mein hain",
+    "Kam ekagrata wale logon ke liye"
+   ]
+  },
+  {
+   "id": "c533fdc05b",
+   "options": [
+    "Aane wale pehle vyakti ko vareeyata ke aadhar par",
+    "Keval 1 January ko anumati prapt ki jati hai",
+    "Keval un logon ko jo poorv dwara prapt nahin kiye jate hain, unhen anumati di jati hai",
+    "Seemit sankhya mein permit"
+   ]
+  },
+  {
+   "id": "484431e59a",
+   "options": [
+    "Antim chot ginti",
+    "Kin imaraton ke paas bomb phate",
+    "Yadi atirikt bomb visphot kiye jane the",
+    "Aadhikarik marne walon ki sankhya"
+   ]
+  },
+  {
+   "id": "0263bc19aa",
+   "options": [
+    "Paanch",
+    "Chhah",
+    "Saat",
+    "Aath"
+   ]
+  },
+  {
+   "id": "02d5f57f68",
+   "options": [
+    "Sanyukt Rajya America mein internet ke vyapak upyog ke karan",
+    "IM market ke upyog se",
+    "AOL ke swatantra roop se apne hisaab se bazaar ko viksit karna",
+    "Yahoo aur Microsoft ki saajhedari"
+   ]
+  },
+  {
+   "id": "b36c1017ed",
+   "options": [
+    "Jab samaj par praudyogiki ke prabhav samajik roop se niyantrit hote hain",
+    "Takniki vikas sanskriti se prabhavit nahin hua hai",
+    "Praudyogiki ka samaj par antarnihit prabhav padta hai",
+    "Takniki vikas rajnitik prabhav par aadharit nahin hai"
+   ]
+  },
+  {
+   "id": "ac2df5d005",
+   "options": [
+    "Aasan raston par din ki yatra ke liye thodi taiyari ki aavashyakta hoti hai",
+    "Us doori ko shamil kiya ja sakta hai jo ek din mein poori ho sakti hai jab doori bhinn hoti hai",
+    "Koi bhi log jo mamuli roop se yogya hain ve unhen kar sakte hain",
+    "Din ki lambi paidal yatra bachchon wale parivaron ke liye ek upyukt bahari gatividhi nahin hai"
+   ]
+  },
+  {
+   "id": "24ff273ffe",
+   "options": [
+    "Vyaktigat yaad",
+    "Gyaan prapt karna",
+    "Text ko yaad karna",
+    "Jaankari ka vitran"
+   ]
+  },
+  {
+   "id": "2789873ca1",
+   "options": [
+    "Sandbars",
+    "Humpback chub",
+    "Vanyajeev nivaasasthal",
+    "Talchhat phail gayi"
+   ]
+  },
+  {
+   "id": "1177c111dd",
+   "options": [
+    "Assunpink Creek",
+    "Trenton",
+    "Bordentown",
+    "Princeton"
+   ]
+  },
+  {
+   "id": "302c27c8bf",
+   "options": [
+    "Athletic kaushal mein sarvashreshth hona",
+    "Scuba diving mein poorv anubhav hona chahiye",
+    "Canyoneering mein pramanit kiya gaya hoga",
+    "Tairaki ke baare mein pata hona chahiye"
+   ]
+  },
+  {
+   "id": "674f3f004d",
+   "options": [
+    "Janta ke samarthan ki kami",
+    "Bahut vivadaspad",
+    "Bahut khatarnak",
+    "Adhik mehenga"
+   ]
+  },
+  {
+   "id": "df6ba0df72",
+   "options": [
+    "Khaana",
+    "Oxygen",
+    "Paani",
+    "Carbon dioxide"
+   ]
+  },
+  {
+   "id": "b1e5052c0d",
+   "options": [
+    "Yuddh se pehle seemaon ke aadhar par chahta hai",
+    "Jordan ghati mein sainya ki tainati jari",
+    "Jerusalem ke bhavishya ke liye jawab dena",
+    "Jordan ghati mein paanch saal se tainat hai sainya"
+   ]
+  },
+  {
+   "id": "ceb128fd96",
+   "options": [
+    "Bank ke rashtriyakaran ke baad",
+    "Jab bank sampatti prabandhan company se alag ho gaya",
+    "Virgin Group dwara bank ki kharid ke baad",
+    "Mortgage sankat ke dauran"
+   ]
+  },
+  {
+   "id": "f3cee32887",
+   "options": [
+    "Ve chori ho sakte hain",
+    "Aap bina jaane ek drug driver ban jayenge",
+    "Kisi aur ke saath bhramit ho sakta hai",
+    "Adhikari unhen sambhavit bomb khatre ke roop mein dekh sakte hain"
+   ]
+  },
+  {
+   "id": "3dbc2a78bb",
+   "options": [
+    "Chhota kaala",
+    "Number ek",
+    "New Zealand se a Sauvignon Blanc",
+    "Sapaat safed"
+   ]
+  },
+  {
+   "id": "5943cdc94b",
+   "options": [
+    "Dustin Runnels",
+    "Xinhua",
+    "Luna ke prabandhak",
+    "Tommy Dreamer"
+   ]
+  },
+  {
+   "id": "abc1e19266",
+   "options": [
+    "Aadhunik praroop mein",
+    "Vishwavidyalaya star par",
+    "Olympic star par",
+    "Dvandvatmak praroop mein"
+   ]
+  },
+  {
+   "id": "c62b9254c5",
+   "options": [
+    "Aparyapt dhan",
+    "Emmy puraskaron ki kami",
+    "John Grant ki raay",
+    "Mister Rogers Neighborhood ki safalta"
+   ]
+  },
+  {
+   "id": "e101ad1c46",
+   "options": [
+    "Barbules",
+    "Rachis",
+    "Vayask pakshati",
+    "Peela rang neeche"
+   ]
+  },
+  {
+   "id": "4c8b2d17cc",
+   "options": [
+    "Japan",
+    "Nepal",
+    "Bharat",
+    "Tibet"
+   ]
+  },
+  {
+   "id": "e42ec40e5e",
+   "options": [
+    "Cherry khilta hai",
+    "Japani abhijaat varg",
+    "Ber ke phool",
+    "Imperial Court"
+   ]
+  },
+  {
+   "id": "05b1b4aa16",
+   "options": [
+    "Ephesians",
+    "Alexander the Great",
+    "Strabo",
+    "Artemis"
+   ]
+  },
+  {
+   "id": "bf3e17a930",
+   "options": [
+    "England",
+    "Germany",
+    "Portugal",
+    "Spain"
+   ]
+  },
+  {
+   "id": "fe53e7a89e",
+   "options": [
+    "Sthaniya mezbanon ke saath aashray",
+    "Sasta vimaan",
+    "Sthaniya guide dwara pesh kiye gaye paryatan",
+    "Anya yatriyon ke saath link jo ek hi lakshya par jate hain"
+   ]
+  },
+  {
+   "id": "fc9c130ca5",
+   "options": [
+    "Air conditioning ikaiyon ke upyog se bachen",
+    "Andar rehna",
+    "Safed dhuen ke saans lene se bachen",
+    "Nal ka paani peene se parhez karen"
+   ]
+  },
+  {
+   "id": "b14efaecdf",
+   "options": [
+    "Haitian",
+    "Spanish",
+    "Angrezi",
+    "Arawakan"
+   ]
+  },
+  {
+   "id": "8b8f253aa8",
+   "options": [
+    "Doorbeen",
+    "Upgrahon",
+    "Deepak",
+    "Rockets"
+   ]
+  },
+  {
+   "id": "732c01b105",
+   "options": [
+    "Finland",
+    "Netherlands",
+    "Australia",
+    "Mexico"
+   ]
+  },
+  {
+   "id": "6c8c50d105",
+   "options": [
+    "Censorship kanoonon ka ullanghan nahin kiya gaya tha",
+    "Media ko Big Brother ki website par sangrahit paya gaya tha",
+    "Censorship kanoonon ka ullanghan kiya gaya tha",
+    "Samagri ko bhautik roop se ek server par sthit paya gaya tha"
+   ]
+  },
+  {
+   "id": "c0352ab1e7",
+   "options": [
+    "Wide boulevard",
+    "Kaanch ke kinaron wali imaraten",
+    "Shopping center",
+    "Laal tile wali chhaten"
+   ]
+  },
+  {
+   "id": "fff05756a8",
+   "options": [
+    "Poore Rome mein",
+    "Vibhinn Italvi shaharon mein",
+    "Poland mein kuch sthanon mein",
+    "Saint Peter Square mein"
+   ]
+  },
+  {
+   "id": "bbe5b22fae",
+   "options": [
+    "Sugandhit jadi bootiyon ko le jana",
+    "Shivir sthal se kachra nikalna",
+    "Bhediyon se 25 gaj ki doori rakhna",
+    "Jaanvaron ko bhojan ke kabaad se rokna"
+   ]
+  },
+  {
+   "id": "951d395e99",
+   "options": [
+    "Bahut saare upkaran",
+    "Ek sthapit athletic prishthbhoomi",
+    "Bahut kam upkaran",
+    "Bahut saara paisa"
+   ]
+  },
+  {
+   "id": "09541332f8",
+   "options": [
+    "The Space Race",
+    "Apollo-Soyuz",
+    "Antariksh yatri sankhya 11",
+    "EVA"
+   ]
+  },
+  {
+   "id": "0c1c527ec6",
+   "options": [
+    "Philippines sarkar",
+    "Wall Street bank",
+    "Amriki aupniveshik shasan",
+    "Filipino log"
+   ]
+  },
+  {
+   "id": "508ab1b08b",
+   "options": [
+    "Kisan parivar ki zarooraton ko poora karne wali upaj par dhyan den",
+    "Doosron ko bechne ke liye bhojan ka utpadan",
+    "Unnat takneekon ke vipreet uchch paidavar par dhyan kendrit karen",
+    "Saral charanon ko milayen aur upaj par adhik dhyan den"
+   ]
+  },
+  {
+   "id": "cb7a5c0617",
+   "options": [
+    "Safal varta",
+    "Aansu gas",
+    "Saathi ghayal kaidi",
+    "Aag"
+   ]
+  },
+  {
+   "id": "fa258934e2",
+   "options": [
+    "Yadi aavrajan checkpoint hoga",
+    "Yadi aap kanooni seemaon se upar maal ghoshit karna chahte hain",
+    "Yadi seema shulk niyantran hoga",
+    "Yadi aapke dwara laayi ja rahi kisi bhi vastu ko anumati nahin hai"
+   ]
+  },
+  {
+   "id": "25ded30055",
+   "options": [
+    "Samvidhan ke khilaf hoga",
+    "Suraksha jokhim hote",
+    "Samvidhan ki aspashtata thi",
+    "Chunav ke uchch laagat thi"
+   ]
+  },
+  {
+   "id": "ce86d1d5b5",
+   "options": [
+    "Jaise hi yeh Singapore pahunche",
+    "Wong Kan Seng ke saath",
+    "Apne madhyavadhi chunav haar ke baad",
+    "Apne ek Asia daure ke dauran"
+   ]
+  },
+  {
+   "id": "c6b09c4a5b",
+   "options": [
+    "Yatri hamesha sthaniya mezbanon ke liye notes pradan karte hain",
+    "Halanki kuch network atirikt satyapan karne ke liye",
+    "Sthaniya mezbanon ki samiksha kabhi yatriyon ke liye uplabdh hoti hai",
+    "Yatriyon ko gantavya shahar mein uplabdh mezbanon ki ek soochi pradan ki jayegi"
+   ]
+  },
+  {
+   "id": "767674da08",
+   "options": [
+    "Do baar ke vishwa champion",
+    "All Japan Judo Federation ke liye samiti ke adhyaksh",
+    "Do baar ke Olympic swarn padak vijeta",
+    "Judo visheshagya"
+   ]
+  },
+  {
+   "id": "1e60df218d",
+   "options": [
+    "Raat mein der se jana",
+    "Parivaron ke liye kshetra mein rehna",
+    "Camping off site",
+    "Jaldi aana"
+   ]
+  },
+  {
+   "id": "22abdc84fd",
+   "options": [
+    "Pehchanen ki iska paalan kiya jana asamanya hai",
+    "Marshal status ko darshane ke liye badi angoothi pahnen",
+    "Samjhen ki sanskritik matbhed batate hain ki aap apni zameen par khade hone se bachen",
+    "Avanchhit pragati ke maamle mein, purushon ko thukrane ke saath dridh rahen"
+   ]
+  },
+  {
+   "id": "5e67edf07f",
+   "options": [
+    "Aage ki tippani",
+    "Photo prakashan",
+    "Chashmdeed gawahon ki charcha",
+    "Lekh prakashan"
+   ]
+  },
+  {
+   "id": "e1cd64a63a",
+   "options": [
+    "Garmiyon ke mahinon mein",
+    "Jab kshetra utna aabaad nahin hai",
+    "Sardiyon ke mahinon ke dauran",
+    "Jab prakash pradushan ki matra kam hoti hai"
+   ]
+  },
+  {
+   "id": "58534bd90c",
+   "options": [
+    "Madhya yug ke uttarardh",
+    "12 veen shatabdi",
+    "Prarambhik madhya yug",
+    "13 veen shatabdi"
+   ]
+  },
+  {
+   "id": "f4944a18fe",
+   "options": [
+    "Gothic kaal",
+    "Byzantine yug",
+    "Dharmayuddh",
+    "Madhya yug"
+   ]
+  },
+  {
+   "id": "65ed190d50",
+   "options": [
+    "Malba tracking kaun sambhalega",
+    "Takkar ke samay upgrah kitni tezi se yatra kar rahe the",
+    "Plotting vishleshan parinamon ko kaise saajha kiya jayega",
+    "Durghatna ka sateek paimana"
+   ]
+  },
+  {
+   "id": "67dddee6ed",
+   "options": [
+    "Kursiyon mein bhojan karne wale gareeb mehmaan",
+    "Ghonghe ka kshudhavardhak",
+    "Raat ke khane ke dauran lete hue ameer aadmi",
+    "Roast turkey ki thaali"
+   ]
+  },
+  {
+   "id": "8783ad3eab",
+   "options": [
+    "Sabhi ashwet aur Australia",
+    "New Zealand aur Dakshin Africa",
+    "Dakshin Africa aur Australia",
+    "Springboks aur All Blacks"
+   ]
+  },
+  {
+   "id": "9d494455fc",
+   "options": [
+    "Harappa sabhyata",
+    "Sindhu-Saraswati sabhyata",
+    "Sindhu nadi sabhyata",
+    "Sindhu ghati sabhyata"
+   ]
+  },
+  {
+   "id": "056159ea97",
+   "options": [
+    "Uttari golardh ke sardiyon ke mahinon ke dauran",
+    "Montevideo ki shushk avadhi ke dauran",
+    "Uttari golardh ke garmiyon ke mahinon mein",
+    "Montevideo ke sardiyon ke mahinon mein"
+   ]
+  },
+  {
+   "id": "03f575065e",
+   "options": [
+    "Rajya ke adhikariyon se bhaari nirikshan",
+    "Congress mein shakti ki kami",
+    "Sanshodhan ke liye sarvasammat anumodan ki aavashyakta hai",
+    "Ek astitvaheen rashtriya karyakarini"
+   ]
+  },
+  {
+   "id": "40fe12d147",
+   "options": [
+    "Saat lakh saal pehle",
+    "Do lakh saal pehle",
+    "3.9 million saal pehle",
+    "4.2 million saal pehle"
+   ]
+  },
+  {
+   "id": "4b9856e512",
+   "options": [
+    "Hast-kaushal",
+    "Vajan uthana",
+    "Gati",
+    "Por chalna"
+   ]
+  },
+  {
+   "id": "a471ad8152",
+   "options": [
+    "Nicklas Backstrom",
+    "Jaromir Jagr",
+    "Mario Lemieux",
+    "Alex Ovechkin"
+   ]
+  },
+  {
+   "id": "afa540329d",
+   "options": [
+    "Business visa",
+    "Paryatak visa",
+    "Asthayi visa",
+    "Chhatra visa"
+   ]
+  },
+  {
+   "id": "b55723958d",
+   "options": [
+    "Jungle ka astitva",
+    "Prathmik chikitsa ki taiyari",
+    "Yuddh kshetra ki taiyari",
+    "Bhoomika nibhana"
+   ]
+  },
+  {
+   "id": "fc0502eda6",
+   "options": [
+    "Kalakaar",
+    "French darshak",
+    "Adakaar",
+    "Camille Saint-Saens"
+   ]
+  },
+  {
+   "id": "f8761a81a7",
+   "options": [
+    "Polish",
+    "Romaniyai",
+    "Ukrainian",
+    "Soviet"
+   ]
+  },
+  {
+   "id": "7518e68d99",
+   "options": [
+    "Vikiran",
+    "Photonon ka uttejit utsarjan",
+    "Photon",
+    "Vikiran ka uttejit utsarjan"
+   ]
+  },
+  {
+   "id": "9c887b085a",
+   "options": [
+    "Pakane ka vidhi dekhna",
+    "Ek online charcha board par post karna",
+    "Swasthya dekhbhal utpadon par shodh",
+    "Vitt prabandhan"
+   ]
+  },
+  {
+   "id": "62202a8257",
+   "options": [
+    "Vibhinn deshon mein visa ke liye alag aavashyaktayen hain",
+    "Car dwara anveshan karna pite hue raaste se door sthanon par jane ka achchha tareeka hai",
+    "Dakshini Africa ke padosi deshon mein se lagbhag sabhi sthir hain",
+    "Car se yatra karte samay 4x4 ki sifarish ki jati hai"
+   ]
+  },
+  {
+   "id": "14bf08d4d7",
+   "options": [
+    "Shukra ke charan",
+    "Shukra ka paargaman",
+    "Shukra ke saath surya ki samanta",
+    "Chandrama ke saath surya ki samanta"
+   ]
+  },
+  {
+   "id": "176d07e26d",
+   "options": [
+    "Aakarshak itihaas",
+    "Rajnitik prabhav",
+    "Dharmik mahatva",
+    "Sanskritik sthal"
+   ]
+  },
+  {
+   "id": "26e020d8ed",
+   "options": [
+    "Suraksha jokhim",
+    "Samvidhan ka antarvirodh",
+    "Uchch kharchon",
+    "Samvidhan aspashtata"
+   ]
+  },
+  {
+   "id": "1f5a2e6123",
+   "options": [
+    "Beechvriksh",
+    "Baloot",
+    "Devdar",
+    "Saja-sanvara"
+   ]
+  },
+  {
+   "id": "a10a85d004",
+   "options": [
+    "Trafalgar Square",
+    "Spring Forum",
+    "Downing Street ka pravesh dwar",
+    "Grand Connaught Rooms Hotel"
+   ]
+  },
+  {
+   "id": "f96c75ab63",
+   "options": [
+    "Cuddeback",
+    "Uka",
+    "Schneider",
+    "Alden"
+   ]
+  },
+  {
+   "id": "86e4eba798",
+   "options": [
+    "Yadi churchon ke dhan ka vitran uchit hai",
+    "Yadi dharmik siddhanton ko theek kiya jana hai",
+    "Churchon mein shakti ka kendrikaran",
+    "Yadi churchon ke mahatvapurn siddhanton ka paalan kiya jata hai"
+   ]
+  },
+  {
+   "id": "f842a1fa8e",
+   "options": [
+    "Thruster se ek surakshit doori banane ki ghoshna ki hai",
+    "Spacewalk rakhna",
+    "Jet ko sakriya karna",
+    "Samanya ravaiya hasil karna"
+   ]
+  },
+  {
+   "id": "1e36c9621b",
+   "options": [
+    "Keval poultry shramik flu ki chapet mein aaye hain",
+    "Pakshiyon ki tulna mein manushyon mein adhik maamle darj kiye gaye hain",
+    "Pakshi dekhne wale ke sankramit hone ka khatra",
+    "Manushyon mein report kiye gaye sabhi maamle ghatak rahe hain"
+   ]
+  },
+  {
+   "id": "f959b4a72a",
+   "options": [
+    "Yeh abhi bhi utpadan mein hai",
+    "Ise digital camera praroopon dwara apnaya gaya tha",
+    "Isme samanya aakritiyon ki tulna mein ek alag aakaar anupat hai",
+    "Yeh duniya ka sabse aam roop hai"
+   ]
+  },
+  {
+   "id": "592587e589",
+   "options": [
+    "Vimaanon",
+    "Night sleeper trainen",
+    "Jahazon",
+    "Seema paar karne wali trainen"
+   ]
+  },
+  {
+   "id": "2cb350106c",
+   "options": [
+    "Chandrama dheere sikud raha hai",
+    "Landform ka nirmaan bahut pehle hua tha",
+    "Chandrama ki satah par keval kam stariya ilaake hain",
+    "Landform haal hi mein viksit hua hai"
+   ]
+  },
+  {
+   "id": "528cfc1b9a",
+   "options": [
+    "10",
+    "2",
+    "15",
+    "1"
+   ]
+  },
+  {
+   "id": "be3397006c",
+   "options": [
+    "Martelly",
+    "Pradarshankariyon ne",
+    "Rashtrapati aayog",
+    "CEP ke sadasyon ne swayam iska sujhav diya"
+   ]
+  },
+  {
+   "id": "14c7827523",
+   "options": [
+    "9",
+    "250",
+    "14",
+    "10"
+   ]
+  },
+  {
+   "id": "76aec1fc9b",
+   "options": [
+    "Itihaas",
+    "Phone",
+    "Company",
+    "Takniki"
+   ]
+  }
+ ],
+ "hindi_code_mixed": [
+  {
+   "id": "6c50f12b18",
+   "options": [
+    "Afriki countries par kabza",
+    "majboot army aur navy ka nirmaan",
+    "Misr ke ships se chhutkara",
+    "British bases ki sthapna"
+   ]
+  },
+  {
+   "id": "c823e5b979",
+   "options": [
+    "yeh anivarya roop se gir jayega",
+    "ise bacha kar rakhna chahiye",
+    "yeh fungus se dushit hai",
+    "yeh public health ke liye khatra hai"
+   ]
+  },
+  {
+   "id": "6c99ec3867",
+   "options": [
+    "Europiya influence",
+    "Islami religion",
+    "wildlife",
+    "luxury resorts"
+   ]
+  },
+  {
+   "id": "8de906a842",
+   "options": [
+    "18 veen century",
+    "5000 BC",
+    "1861",
+    "17veen century"
+   ]
+  },
+  {
+   "id": "7cd288bc13",
+   "options": [
+    "anishchit traveller",
+    "traveller jo sahajta se grast hai",
+    "traveller jo visa ki raksha nahi karta hai",
+    "traveller jo package book karna chahta hai"
+   ]
+  },
+  {
+   "id": "989f014523",
+   "options": [
+    "kai visa applications se bachen",
+    "money bacha sakte hain",
+    "kai passport control checkpoints se bachen",
+    "passport ki need nahi"
+   ]
+  },
+  {
+   "id": "7de58c11d9",
+   "options": [
+    "chhote squares",
+    "chhota sa room",
+    "chhoti structure",
+    "chhoti ball"
+   ]
+  },
+  {
+   "id": "4faabed2d6",
+   "options": [
+    "bhari traffic mein phansna",
+    "cell phone service ki kami ke karan",
+    "bahut tezi se tez turn lena",
+    "aksar road ke work ka samna karna padta hai"
+   ]
+  },
+  {
+   "id": "430ce9f3c5",
+   "options": [
+    "Latin languages",
+    "Europiya languages",
+    "prachin languages",
+    "Bharatiya languages"
+   ]
+  },
+  {
+   "id": "6d56251918",
+   "options": [
+    "paanch villages",
+    "paanch paths",
+    "paanch rocks",
+    "paanch seas"
+   ]
+  },
+  {
+   "id": "382416e90e",
+   "options": [
+    "world ke saat wonders mein se ek banna",
+    "ek pharaoh ka respect karne ke liye",
+    "milestone ke roop mein service karne ke liye",
+    "mritakon ke bodies ko graves mein sangrahit karna"
+   ]
+  },
+  {
+   "id": "508f224d81",
+   "options": [
+    "kareeb 200 years pehle",
+    "kareeb 400 years pehle",
+    "kareeb 600 years pehle",
+    "kareeb 800 years pehle"
+   ]
+  },
+  {
+   "id": "d92cabae74",
+   "options": [
+    "bird lovers",
+    "mammals ke saath kaam karne wale log",
+    "poultry mein kaam karne wale",
+    "jo log pehle sankramit ho chuke hain"
+   ]
+  },
+  {
+   "id": "ceade8b476",
+   "options": [
+    "Victoria Harbour",
+    "sahi Hong Kong",
+    "Hong Kong island",
+    "Kowloon waterfront"
+   ]
+  },
+  {
+   "id": "423ffa3ec0",
+   "options": [
+    "udna",
+    "step",
+    "tairna",
+    "khodna"
+   ]
+  },
+  {
+   "id": "6c5ddabb44",
+   "options": [
+    "Middle Ages ke uttarardh",
+    "12 veen century",
+    "uchch Middle Ages",
+    "11 veen century"
+   ]
+  },
+  {
+   "id": "7c05dd384c",
+   "options": [
+    "radiodharmi phosphorus",
+    "anuvanshik material",
+    "radiodharmi sulphur",
+    "virus"
+   ]
+  },
+  {
+   "id": "0739b5bfc3",
+   "options": [
+    "ek Amriki cent pratyek",
+    "quality inkjet print",
+    "printing yogya chips",
+    "anya diagnostic devices"
+   ]
+  },
+  {
+   "id": "5b48d53be1",
+   "options": [
+    "blogging",
+    "web formatting",
+    "editing",
+    "website building"
+   ]
+  },
+  {
+   "id": "68c12d9b79",
+   "options": [
+    "atirikt energy jaari karna",
+    "tez light ke karan excitation",
+    "asthir energy level",
+    "radiation ki pratikool reaction"
+   ]
+  },
+  {
+   "id": "0f9e06a46f",
+   "options": [
+    "user sabhi transport ki review karna chahta hai",
+    "user censorship se bachne aur jitna sambhav ho utna jasoosi karne mein interest rakhta hai",
+    "user ko mukhya roop se HTTP traffic mein badal diya jata hai",
+    "user ke operations ke liye ek madhyam se uchch level ke bandwidth ki need hoti hai"
+   ]
+  },
+  {
+   "id": "2832d20310",
+   "options": [
+    "ek",
+    "teen",
+    "nau",
+    "chaar"
+   ]
+  },
+  {
+   "id": "741fb032ed",
+   "options": [
+    "winters mein kuch cross country daud rahe hain",
+    "speed ke bajay endurance viksit karna",
+    "do minute mein win",
+    "endurance ke bajay speed viksit karna"
+   ]
+  },
+  {
+   "id": "baec98ef25",
+   "options": [
+    "badhti violence ko rokne ki guarantee ghoshit ki jaye",
+    "direction ka ek tatkal change",
+    "khuli debate ka use",
+    "nayi kootnitik initiative ki sthapna"
+   ]
+  },
+  {
+   "id": "8367c91f06",
+   "options": [
+    "doosron ke saath cooperation karna",
+    "apne swayam ke interests ko priority dena",
+    "is baat par zor deta hai ki majority par minority ko kya benefit hota hai",
+    "yeh sweekar karna ki greed faydemand ho sakta hai"
+   ]
+  },
+  {
+   "id": "859ab20752",
+   "options": [
+    "saman standards ki ummeed karna jahan se ve hain",
+    "aparichit food items ki koshish karna chahte hain",
+    "unhe saman laws hone ki ummeed hai",
+    "lodging par research se bachen"
+   ]
+  },
+  {
+   "id": "38da8265d3",
+   "options": [
+    "exhibits kisi country ke history ya culture ko pradarshit kar sakte hain",
+    "kalatmak aur shaikshik exhibits ke saath vanaspatik displays pradarshit kiye jate hain",
+    "events chhah months tak chal sakti hain",
+    "countries ko bhaag lene ki need nahi hai"
+   ]
+  },
+  {
+   "id": "375f3adc39",
+   "options": [
+    "Olympic mein women fighters bhi shamil hain",
+    "British competitors",
+    "women ke views",
+    "London Olympic ki hosting kar raha hai"
+   ]
+  },
+  {
+   "id": "b03aa9f7f0",
+   "options": [
+    "monomorphic",
+    "population",
+    "species",
+    "bahuroopiya"
+   ]
+  },
+  {
+   "id": "eedd8e9798",
+   "options": [
+    "Tonga",
+    "Niue",
+    "Hawaii mein school",
+    "Pago Pago"
+   ]
+  },
+  {
+   "id": "00026851e1",
+   "options": [
+    "prabhavit cancellation insurance",
+    "country ki rajnitik situation ke bare mein announcements saral roop mein ki jayengi",
+    "health insurance prabhavit ho sakta hai",
+    "country ke rajnitik halaat ko lekar detail se announcements ki jayengi"
+   ]
+  },
+  {
+   "id": "41a0531d5c",
+   "options": [
+    "marshal status par discussion karne se bachen",
+    "dhyan rakhen ki sanskritik differences sthaniya logon se balpurvak behaviour ko uksa sakte hain",
+    "chamakdar jewellery pahanne se bachen",
+    "aavashyak hone par strictness ka use karen"
+   ]
+  },
+  {
+   "id": "463a99ea28",
+   "options": [
+    "horses ki speed mein increase",
+    "unhe adhik kushal mana jata tha",
+    "bhari weight ko sambhalne mein saksham",
+    "ve raste mein iron se ghis gaye the"
+   ]
+  },
+  {
+   "id": "dd42e49d4f",
+   "options": [
+    "Copenhagen chalana",
+    "running tour par jayen",
+    "running tour Prague",
+    "Barcelona ke tours chal rahe hain"
+   ]
+  },
+  {
+   "id": "654c74dfaf",
+   "options": [
+    "Mc Murdo station aksar band rehta hai",
+    "compact ice khatarnak hai",
+    "vishesh tractor jaldi nahi hain",
+    "Ross Sea ke madhyam se travel karne ki tulna mein yeh aasan hai"
+   ]
+  },
+  {
+   "id": "70a94e56cd",
+   "options": [
+    "chipchipi snow",
+    "humans",
+    "sunlight",
+    "atirikt snowfall"
+   ]
+  },
+  {
+   "id": "d6fa1432a0",
+   "options": [
+    "U-boat",
+    "shooting range",
+    "navigation",
+    "radar"
+   ]
+  },
+  {
+   "id": "288030336d",
+   "options": [
+    "Jagar ki trip karne wale person ko pehle se ticket kharidne ki advice di jati hai",
+    "jab traveller Bumtang jata hai to 7 baje chhodna behtar hota hai",
+    "jab traveller Baro jata hai to 11 baje chhodna behtar hota hai",
+    "travellers ke liye advice di jati hai ki yadi ve east ki or badhna chahte hain to morning 6:20 baje station par hon"
+   ]
+  },
+  {
+   "id": "ae3151e37f",
+   "options": [
+    "Sanyukt Rajya America",
+    "Cheen",
+    "Australia",
+    "Hong Kong"
+   ]
+  },
+  {
+   "id": "f175052c8e",
+   "options": [
+    "naye friends banane ki ummeed karne wala koi person videsh mein hoga",
+    "paryapt salary ki talash karne wala koi person",
+    "koi hai jo ek naya skill hasil karna chahta hai",
+    "koi person jo room aur board mein interest rakh sakta hai"
+   ]
+  },
+  {
+   "id": "58fa228cac",
+   "options": [
+    "Schumacher ke baad unka agla wheel kshatigrast ho gaya",
+    "Fisichella ne apni car se control kho diya",
+    "Schumacher ne apni race samapt karne ke baad",
+    "lead lene se pehle"
+   ]
+  },
+  {
+   "id": "5589935e1c",
+   "options": [
+    "computer game ki beginning mein tutorial",
+    "SAT tutor",
+    "swatantra study program",
+    "chhota league coach"
+   ]
+  },
+  {
+   "id": "c89bc8b64e",
+   "options": [
+    "Star Alliance",
+    "Dakshin Prashant",
+    "LATAM Oneworld",
+    "SkyTeam"
+   ]
+  },
+  {
+   "id": "0ec1b0c501",
+   "options": [
+    "Germany",
+    "Britain",
+    "France",
+    "Poland"
+   ]
+  },
+  {
+   "id": "959fe39434",
+   "options": [
+    "sister",
+    "daughter",
+    "mother",
+    "aunt"
+   ]
+  },
+  {
+   "id": "35d27f37d2",
+   "options": [
+    "andar ki or ek moti layer hai",
+    "crust highlands ke neeche patli hoti hai",
+    "maria distance mein chhoti ho sakti hai",
+    "maria highlands ke neeche kam ho sakti hai"
+   ]
+  },
+  {
+   "id": "fab84840cb",
+   "options": [
+    "Rift Valley mein",
+    "fossil par",
+    "aanvik evidence mein",
+    "Ethiopia mein"
+   ]
+  },
+  {
+   "id": "fcb919d994",
+   "options": [
+    "traveller ki jitna sambhav ho utne SANParks ka visit karne ki plan bana raha hai",
+    "traveller jo keval Kruger National Park ka visit karta hai",
+    "park fees se sambandhit ek budget traveller",
+    "ek traveller jisne Kruger National Park aur kam se kam ek park ka visit karne ki plan banai"
+   ]
+  },
+  {
+   "id": "c8f20061bf",
+   "options": [
+    "us state mein case chalaya gaya jahan AOL ka headquarters",
+    "trust banaya gaya tha",
+    "case mein spam email se sambandhit law ka use kiya gaya tha",
+    "AOL charge kiya ja raha tha"
+   ]
+  },
+  {
+   "id": "f6245df1b4",
+   "options": [
+    "Samsung",
+    "Sony",
+    "ASUS",
+    "Lenovo"
+   ]
+  },
+  {
+   "id": "278e696eb1",
+   "options": [
+    "nagrik aur sainya aircraft ka ek purana fleet",
+    "naye aircraft ki purchase ke liye budget ki kami",
+    "sanctions jo naye aircraft purchase ko rokte",
+    "aircraft ka kharab maintenance wala fleet"
+   ]
+  },
+  {
+   "id": "3c0f9e1040",
+   "options": [
+    "Hawaii se chhota",
+    "yeh archipelago hai",
+    "mukhya cities jaise ki Rarotonga tatha Aitutaki",
+    "island country Hawaii ke saman time zone sajha karta hai"
+   ]
+  },
+  {
+   "id": "52fd3e40bc",
+   "options": [
+    "paardarshi voting boxes",
+    "candidates dwara bheje gaye representatives",
+    "voting roll par signature karna",
+    "candidate representatives ne vote counting ki"
+   ]
+  },
+  {
+   "id": "de51188a42",
+   "options": [
+    "vartaman policy ki criticism",
+    "ek announcement ki kuch changes ke saath Iraq mein badhti violence se bacha ja sakta hai",
+    "Iraq ki borders ko surakshit karne ki recommendations",
+    "ek Amriki consensus ke liye ek argument"
+   ]
+  },
+  {
+   "id": "212c3bfaaf",
+   "options": [
+    "samkaleen buildings ki decoration",
+    "mausami ke liye upyukt food items ki offering",
+    "uchch quality wale bed",
+    "sthaniya food and drink"
+   ]
+  },
+  {
+   "id": "129b42166c",
+   "options": [
+    "July ki start date AfCFTA mein shamil hone ke liye Nigeria ki conditions ka ek part thi",
+    "rules aur concessions ki paryapt framework maujood hai",
+    "ise AU Trade and Industry Commissioner ne green signal de di thi",
+    "mool rules aur tariff concessions par agreement ho gayi hai"
+   ]
+  },
+  {
+   "id": "33675251c3",
+   "options": [
+    "car aur iski limitations ke bare mein achchhi tarah se pata hona",
+    "neeche tirchhi seats wali ek vehicle",
+    "tent",
+    "camp lagane ke liye niji property honi chahiye"
+   ]
+  },
+  {
+   "id": "9ac4b832d2",
+   "options": [
+    "yadi priority adhiktam interval se adhik hai",
+    "yadi aap kam lens elements chahte hain",
+    "yadi aap andhere settings mein flash ka use nahi karna chahte hain",
+    "yadi aap ek uchch focal problem ki talash mein hain"
+   ]
+  },
+  {
+   "id": "edc425cf05",
+   "options": [
+    "Apollo-Soyuz mission",
+    "space race",
+    "asadharan activity",
+    "astronaut number 11"
+   ]
+  },
+  {
+   "id": "8cafa6785c",
+   "options": [
+    "niyamit tourist",
+    "anubhavi traveller",
+    "antarrashtriya student",
+    "business traveller"
+   ]
+  },
+  {
+   "id": "bf0f287c96",
+   "options": [
+    "yeh Puerto Princesa ke route mein tha",
+    "yeh Palawan mein sthit hai",
+    "yeh ek mine countermeasures ship hai",
+    "Amriki navy ke satven fleet ko saunpa"
+   ]
+  },
+  {
+   "id": "79ada391eb",
+   "options": [
+    "yadi aap keval kisi ke paas jate hain",
+    "chaar ka ek group khojne ke liye",
+    "doosre ke saath jane ke liye",
+    "chhah ya usse adhik ka group khojne ke liye"
+   ]
+  },
+  {
+   "id": "d72c1969d4",
+   "options": [
+    "cabin space",
+    "visa requirements ke bare mein",
+    "conditions",
+    "city ka tour karne ka time shamil hai"
+   ]
+  },
+  {
+   "id": "49924318f9",
+   "options": [
+    "navigate",
+    "travel",
+    "shooting",
+    "operating"
+   ]
+  },
+  {
+   "id": "931694cc93",
+   "options": [
+    "ek aur aankh ka test kiya ja sakta hai",
+    "prescription vishisht frame ke liye manya nahi hai",
+    "nakli ho sakta hai",
+    "insurance cost ke liye kshatipurti nahi kar sakta hai"
+   ]
+  },
+  {
+   "id": "6c7f0635f3",
+   "options": [
+    "Yerushalam ki future",
+    "1967 ke war ka reason",
+    "valley mein sainya situation gayi hai",
+    "border dispute ko lekar hai"
+   ]
+  },
+  {
+   "id": "1b4bf085be",
+   "options": [
+    "unhe practice tha",
+    "unki pre season meeting thi",
+    "unhone Sunday ko ek competition ki",
+    "woh Bologna ke saath training kar raha tha"
+   ]
+  },
+  {
+   "id": "2d068613cd",
+   "options": [
+    "warm up lap ke time",
+    "bike se girne ke baad",
+    "hospital mein",
+    "on-track medical staff ke saath hai"
+   ]
+  },
+  {
+   "id": "59e2c942bc",
+   "options": [
+    "ek double r ko ekal r se alag pronunciation kiya jata hai",
+    "adhikansh words ka pronunciation kiya jata hai ki ve kaise likhe jate hain",
+    "c aur g letters wale words mushkil ho sakte hain",
+    "chunki unka pronunciation nimn vowel ke aadhar par bhinn hota hai"
+   ]
+  },
+  {
+   "id": "301ac99d48",
+   "options": [
+    "Hindu tradition ke bheetar sampradayik division se ubhra",
+    "Guru Sikh religion ke liye advitiya maulik feature hai",
+    "Guru Nanak ke baad nau Guru the",
+    "Sikh religion ki kuch traditions Hindu religion mein nihit hain"
+   ]
+  },
+  {
+   "id": "5a120b1495",
+   "options": [
+    "bail",
+    "giraftar karne wale officer ke saath meeting",
+    "judge Glynn dwara jari kiye gaye aupcharik charges",
+    "hearing"
+   ]
+  },
+  {
+   "id": "a2c9d2380d",
+   "options": [
+    "anjaan hona chahiye",
+    "dheere aa raha hai",
+    "unke danger ke level ko kam karne ke liye",
+    "door se unhe dekhna hoga"
+   ]
+  },
+  {
+   "id": "91f7044d0a",
+   "options": [
+    "winters ke dauran",
+    "peak season ke dauran",
+    "Bharatiya summers ke dauran",
+    "spring ke dauran"
+   ]
+  },
+  {
+   "id": "b72a7d5036",
+   "options": [
+    "ve nyayik services dete hain",
+    "Pakistani President ne unhe chun liya",
+    "ve Pakistan ke constitution ka palan kar rahe hain",
+    "unke kuch parts poori tarah se control mein hain"
+   ]
+  },
+  {
+   "id": "cb8d0e4ee5",
+   "options": [
+    "sabse kharab weather",
+    "barfile ka size",
+    "ice ki thickness",
+    "pighalti ice"
+   ]
+  },
+  {
+   "id": "ef6e2c34c1",
+   "options": [
+    "proton",
+    "pH",
+    "kshariya",
+    "electrons"
+   ]
+  },
+  {
+   "id": "fec51de6e7",
+   "options": [
+    "student",
+    "Minneapolis Star-Tribune ke ek journalist",
+    "adivasi chairman",
+    "Red Lake mein ek authority"
+   ]
+  },
+  {
+   "id": "924675519c",
+   "options": [
+    "pratham World War",
+    "Belgium ki revolution",
+    "dwitiya World War",
+    "European Union ki sthapna"
+   ]
+  },
+  {
+   "id": "1e1e9cc3f4",
+   "options": [
+    "chhoti cats",
+    "badi cats",
+    "madhyam size ki cats",
+    "deer"
+   ]
+  },
+  {
+   "id": "1926d74a5d",
+   "options": [
+    "doctors",
+    "mahila health workers",
+    "men",
+    "women aur men, donon ki or se badi sankhya mein mile"
+   ]
+  },
+  {
+   "id": "3a6c31fa13",
+   "options": [
+    "work ke liye pehle se hi ek place par travel karte samay",
+    "jab kisi vishesh budget par do weeks ki trip par jate hain",
+    "yadi trip ke dauran language ek barrier hai",
+    "pehli baar videsh travel karte samay"
+   ]
+  },
+  {
+   "id": "cfec66b26d",
+   "options": [
+    "unki age",
+    "patthar ka use",
+    "unka size",
+    "unka construction"
+   ]
+  },
+  {
+   "id": "76b6fd6463",
+   "options": [
+    "satellite aadharit technology",
+    "sateek technology",
+    "ground-radar aadharit technology",
+    "carbon emission technology"
+   ]
+  },
+  {
+   "id": "274851960c",
+   "options": [
+    "AOL customers ki sankhya mein increase karega",
+    "AOL ekmatra company hai jisne IM market banaya hai",
+    "AOL customers ki sankhya mein Yahoo aur Microsoft ke saath competition karta hai",
+    "AOL ab Sanyukt Rajya America mein use mein nahi hoga"
+   ]
+  },
+  {
+   "id": "5b5818f385",
+   "options": [
+    "6 x 6 cm negative",
+    "56 x 56 mm negative",
+    "35 mm negative",
+    "36 x 24 mm negative"
+   ]
+  },
+  {
+   "id": "ef6f8477e8",
+   "options": [
+    "70 run",
+    "36 run",
+    "100 run",
+    "41 run"
+   ]
+  },
+  {
+   "id": "0f137a9bc9",
+   "options": [
+    "20 miles south",
+    "40 miles south",
+    "40 miles north-northeast",
+    "65 miles north"
+   ]
+  },
+  {
+   "id": "ed7942c249",
+   "options": [
+    "250",
+    "10",
+    "1759",
+    "9000"
+   ]
+  },
+  {
+   "id": "678165cf67",
+   "options": [
+    "first aid",
+    "war zone",
+    "jungle ka survival",
+    "shatrutapurn environment"
+   ]
+  },
+  {
+   "id": "6e2cf389fb",
+   "options": [
+    "weather ke karan plane mool roop se utarne mein asamarth tha",
+    "plane sabse door ke area mein durghatnagrast ho gaya",
+    "durghatnagrast hone se pehle plane ne teen baar utarne ki koshish ki",
+    "plane ke crash site ki talash weather ke karan prabhavit hui"
+   ]
+  },
+  {
+   "id": "dba2b0f64a",
+   "options": [
+    "kaha gaya tha ki plane ko bomb ke threat ki",
+    "plane Urumqi mein utra",
+    "plane ko Afghanistan ki or mod diya gaya tha",
+    "plane Kandhar mein utra"
+   ]
+  },
+  {
+   "id": "705bf51145",
+   "options": [
+    "AOL par anchahe distribution ka aarop lagaya gaya tha",
+    "is case mein do pramukh internet service providers the",
+    "2003 mein case chala tha",
+    "AOL ne is case ko jari rakha"
+   ]
+  },
+  {
+   "id": "c423622f26",
+   "options": [
+    "humans ne anya stars ki yatra ki hai",
+    "humans anya worlds ka pata lagane ke liye paryapt saksham nahi hain",
+    "anya planets par life maujood hai",
+    "stars ke beech kharbon miles se bhi kam distance hai"
+   ]
+  },
+  {
+   "id": "faea720309",
+   "options": [
+    "smartphone",
+    "laptop",
+    "tablet",
+    "pager"
+   ]
+  },
+  {
+   "id": "874a45fcf9",
+   "options": [
+    "market par poorn control prapt karna aavashyak hai",
+    "avaidh copying karne se bachne mein help karen",
+    "money ko dhokha dene ke liye",
+    "shayad hi kabhi region ko rokne mein help karen"
+   ]
+  },
+  {
+   "id": "998faaeffd",
+   "options": [
+    "food supply",
+    "rikt space chhupa raha hai",
+    "partners ki talash",
+    "flight ki speed"
+   ]
+  },
+  {
+   "id": "789bf8edc7",
+   "options": [
+    "sabhi words ka pronunciation",
+    "number system",
+    "schools mein padhaya jane wala standard French",
+    "kuch Francisi words ka magic"
+   ]
+  },
+  {
+   "id": "826e85395b",
+   "options": [
+    "Musashi ko punarsthapit karna",
+    "samudri exploration",
+    "ROV ka construction",
+    "seabed mapping ke bare mein seekhna"
+   ]
+  },
+  {
+   "id": "33f21351fc",
+   "options": [
+    "vibhinn anaesthesia ke saath post-traumatic stress disorder ka treatment",
+    "scopolamine ke liye herbal seed ke extract ka use karna",
+    "artery clamp ke saath blood flow ko rokna",
+    "gangrene patients ke liye amputation karna"
+   ]
+  },
+  {
+   "id": "d59e2248fb",
+   "options": [
+    "unhone meat tak access pradan ki",
+    "unhone land ko charane mein help ki",
+    "unhone companionship ki peshkash ki",
+    "unhone milk tak access pradan ki"
+   ]
+  },
+  {
+   "id": "4eca61af7e",
+   "options": [
+    "Claim karne ke liye antarrashtriya phone number",
+    "Insurer ka email address",
+    "Authorization ke liye antarrashtriya phone number",
+    "Policy holder ka email address"
+   ]
+  },
+  {
+   "id": "7c70db3f84",
+   "options": [
+    "Doorasth country ki road ke lambe stretches hain",
+    "Roads tang hain",
+    "Kam log speed limit ka paalan karte hain",
+    "Cellphone service problem nahin honi chahiye"
+   ]
+  },
+  {
+   "id": "406a4c53ae",
+   "options": [
+    "Devonport",
+    "Uttar Harbour district",
+    "Central Auckland",
+    "Lambi bay"
+   ]
+  },
+  {
+   "id": "bceff6628a",
+   "options": [
+    "State ke 32 delegates",
+    "Republican party ka nomination",
+    "Sabhi states ke delegates",
+    "46 percent vote"
+   ]
+  },
+  {
+   "id": "b07c110bc7",
+   "options": [
+    "Kam se kam paanch log",
+    "Kisi ko bhi nahi",
+    "Gas company ke officials",
+    "Neighbours"
+   ]
+  },
+  {
+   "id": "cc7c1c6242",
+   "options": [
+    "Subtitles prasarit karne ke liye",
+    "Image poori screen mein fit honi chahiye",
+    "Sadharan conversation ko anya formats mein parivartit karne ki permission dene ke liye",
+    "Yadi subtitles neeche tak pahunchte hain to unhen kaaten"
+   ]
+  },
+  {
+   "id": "5bd18d18f8",
+   "options": [
+    "Cocktail bar",
+    "Onsite gourmet restaurant",
+    "Anya guests jo parichit ya pahchane jaate hain",
+    "Aadhunik upgrades ke saath haal hi mein naveenikrit rooms"
+   ]
+  },
+  {
+   "id": "30fd30d029",
+   "options": [
+    "HJR-3 ki tatkaal review",
+    "Samlaingik civil unions ke liye future ka right",
+    "Aapatkaleen vidhayi session",
+    "Samlaingik civil unions ka ban"
+   ]
+  },
+  {
+   "id": "6ab8e344ec",
+   "options": [
+    "Kuch progress video recording ke kaaran hui thi",
+    "Sahi interpretation jhooth bolne ka pata laga sakti hai",
+    "Meaning speech aur chehre ki movements mein vyakt kiya jaata hai",
+    "Yeh honesty ka assessment karne mein madad kar sakta hai"
+   ]
+  },
+  {
+   "id": "14667b0e25",
+   "options": [
+    "Danube ke kinaare cities",
+    "Erie canal ke bagal mein",
+    "Rhine valley mein",
+    "Kisi bhi antardeshiya waterway ke paas"
+   ]
+  },
+  {
+   "id": "256e0d052d",
+   "options": [
+    "Naya prime minister niyukt karen",
+    "Order bahaal karne ke liye tank ka use karen",
+    "Salary mein cut badhayen",
+    "Kuch aarthik demands ko sweekar karen"
+   ]
+  },
+  {
+   "id": "7fee11aa51",
+   "options": [
+    "Tanks ke andar thermal expansion tha",
+    "Test ke baad bijli ki failure utpann hui",
+    "Tank poori capacity tak pahunch gaye",
+    "Doosra containment area paryapt barrels nahin rakh saka"
+   ]
+  },
+  {
+   "id": "feae7eb581",
+   "options": [
+    "Cost Africa ke baahar ke sabhi places par atirikt visa ke liye hai",
+    "Africa mein departure taxes ki cost",
+    "Afriki visa ki cost",
+    "Africa ke baahar ke places tak pahunchne ke liye zameeni transport ki cost"
+   ]
+  },
+  {
+   "id": "f18fdbc588",
+   "options": [
+    "Best sahayak actress",
+    "Best director",
+    "Best actress",
+    "Best film-editing"
+   ]
+  },
+  {
+   "id": "f59b6bd30e",
+   "options": [
+    "Opening ceremony",
+    "Taizicheng skiing ki events",
+    "Closing ceremony",
+    "Indoor ice ki events"
+   ]
+  },
+  {
+   "id": "7e04c27d6e",
+   "options": [
+    "Cars mein pherbadal karne ko taiyaar tourists",
+    "Teen logon ka ek group",
+    "Do friends saath travel kar rahe hain",
+    "Paanch ka ek group"
+   ]
+  },
+  {
+   "id": "e58610907e",
+   "options": [
+    "Sunna",
+    "Dekhna",
+    "Chalna",
+    "Baat karna"
+   ]
+  },
+  {
+   "id": "a0e3a58cbc",
+   "options": [
+    "Uttari coast",
+    "Kowloon waterfront",
+    "Downtown Hong Kong",
+    "Victoria Harbour"
+   ]
+  },
+  {
+   "id": "ffffdd1d83",
+   "options": [
+    "West",
+    "South",
+    "East",
+    "North west"
+   ]
+  },
+  {
+   "id": "39ce9e3e08",
+   "options": [
+    "Khurdura, sankeerna sole",
+    "Leather",
+    "Heel",
+    "Chauda sole"
+   ]
+  },
+  {
+   "id": "c7dddbee50",
+   "options": [
+    "Shahari greenery",
+    "Hiking",
+    "Saahasik sports",
+    "Performing arts"
+   ]
+  },
+  {
+   "id": "303a0aadbd",
+   "options": [
+    "Bhootapiya hangi pit ko garm karne ke liye aag se garm stones ka use karta hai",
+    "Garm stones ka use kar hangi Wellington mein uplabdh hai",
+    "Bhuna hua dinner aksar hangi ka use karke pakaya jaata hai",
+    "Rotorua mein bhoo tapiya hangi paya ja sakta hai"
+   ]
+  },
+  {
+   "id": "cc53cd8b8d",
+   "options": [
+    "Milky Way aur moon",
+    "Earth aur Sagittarius galaxy",
+    "Earth aur moon",
+    "Sagittarius galaxy aur Milky Way"
+   ]
+  },
+  {
+   "id": "5955d1cc26",
+   "options": [
+    "Travel documents ko speed dega",
+    "Hotel deals",
+    "Package jismein sabhi shaamil hain",
+    "Reservation dhaaran karna"
+   ]
+  },
+  {
+   "id": "4e4460bb24",
+   "options": [
+    "Data connection ke baare mein worry karne ki koi need nahin hai",
+    "Paise bacha sakte hain",
+    "Rent par lene se bachne ke liye",
+    "Naye maps khareedne ki need nahin hai"
+   ]
+  },
+  {
+   "id": "153a1f6329",
+   "options": [
+    "Gambhir acting",
+    "Site ke chaaron or kahin marks chhodna",
+    "Mazaak banana",
+    "Structure ko kharonchna"
+   ]
+  },
+  {
+   "id": "8dab3a47fe",
+   "options": [
+    "Chori ki car ke cases ke liye adhik resources aavantit karen",
+    "Agency ki success rate ko badhava den",
+    "Un crimes par dhyaan den jinhen hal karna aasaan hona chahiye",
+    "Pornography cases ke liye agents ko samarpit karen"
+   ]
+  },
+  {
+   "id": "c0ddbad85c",
+   "options": [
+    "Aantarik troops",
+    "Accident",
+    "Soviet army",
+    "Lambit investigation"
+   ]
+  },
+  {
+   "id": "0121f68e4b",
+   "options": [
+    "Uttari Kivu province mein fighting jaari rahegi",
+    "Yeh kifayati mountain gorilla tracking ke liye ek achchhi place hai",
+    "Motorcycle taxi chaaron or jaane ka ek achchha way hai",
+    "Nyiragongo volcano ka nichla part city mein hai"
+   ]
+  },
+  {
+   "id": "91fd06c69c",
+   "options": [
+    "Portuguese",
+    "Spanish traders",
+    "The Marinids",
+    "Morocco ke Sultan"
+   ]
+  },
+  {
+   "id": "2edcec8b05",
+   "options": [
+    "School ka kaam",
+    "Games khelna",
+    "Cartoon dekhna",
+    "Things jinhen karne mein unhen maza aata hai"
+   ]
+  },
+  {
+   "id": "8cae941b84",
+   "options": [
+    "Ve ghaatak travel ki cost pradaan karte hain",
+    "Airline ki website par seedhe book kiya jaana",
+    "Ve antim samay ki travel ki cost pradaan karte hain",
+    "Airline ke saath, seedhe phone par aur book kiya gaya"
+   ]
+  },
+  {
+   "id": "088ee8d76f",
+   "options": [
+    "Petros Mantouvalos",
+    "Sakis Kechagioglou",
+    "George Nikolakopoulos",
+    "Makis Triantafilopoulos"
+   ]
+  },
+  {
+   "id": "a7362cbcb9",
+   "options": [
+    "Crust",
+    "Plasma",
+    "Photosphere",
+    "Beech mein"
+   ]
+  },
+  {
+   "id": "da4b99eb3f",
+   "options": [
+    "Jardin de la Union",
+    "Kiss ki gali",
+    "Templo de San Diego",
+    "Callejon del Beso"
+   ]
+  },
+  {
+   "id": "82c9402c0e",
+   "options": [
+    "Doosra containment area ko capacity se bhar diya ja raha hai",
+    "Ek niyamit fire-command system test ke chalte",
+    "Thermal expansion",
+    "Fort Greely pump stations mein se mein fire lag gayi utpann hui"
+   ]
+  },
+  {
+   "id": "02a3952580",
+   "options": [
+    "Kyonki blade ka base thoda jhuka hua hai",
+    "Kyonki ice skater ke blade par double edges hote hain",
+    "Skater ka samagra skill level",
+    "Ice ki quality"
+   ]
+  },
+  {
+   "id": "049a30e636",
+   "options": [
+    "Ek anya alliance mein ek anya airline ke tahat",
+    "Ek hi alliance ke tahat ek airline ke saath aksar travel karna uchit hai",
+    "Ek airline ke saath aksar travel karna uchit hai jo ek alag alliance ke tahat hai",
+    "Ek hi alliance mein ek anya airline ke tahat"
+   ]
+  },
+  {
+   "id": "eaf847013a",
+   "options": [
+    "Bolte samay door dekhna",
+    "Eyebrow ko jhukana",
+    "Tezi se palak jhapkana",
+    "Thumbs up karna"
+   ]
+  },
+  {
+   "id": "58c02e6ecc",
+   "options": [
+    "Storm ke majboot hone ki prediction ki gayi hai",
+    "Scientists storm ke dauraan lagaataar wind ki speed ke baare mein nishchit nahin hain",
+    "Jaisa ki storm coast ko paar kar raha hai",
+    "Jaisa ki storm Miami se door sthit hai"
+   ]
+  },
+  {
+   "id": "55bcc14f76",
+   "options": [
+    "Ve keval vishisht countries mein access kiye ja sakte hain",
+    "Toll free numbers ke madhyam se",
+    "Kone ki shop par",
+    "Pay phone ka use karke ek atirikt payment ka bhugtan karke"
+   ]
+  },
+  {
+   "id": "5e73be441f",
+   "options": [
+    "Decertification",
+    "Ek shaktishaali environment banana",
+    "Organization mein aavashyak changes",
+    "Swatantra investigation"
+   ]
+  },
+  {
+   "id": "592aa0dd94",
+   "options": [
+    "Planning",
+    "Voice ki recognition",
+    "Scheduling",
+    "Task automation"
+   ]
+  },
+  {
+   "id": "8f961ac6a0",
+   "options": [
+    "Iske revenue ko samekit karen",
+    "Naye regions mein vistaar karen",
+    "Iska profile badhayen",
+    "Iske shareholders ko santusht karen"
+   ]
+  },
+  {
+   "id": "c423405ecd",
+   "options": [
+    "9 kilometre",
+    "11 kilometre",
+    "70 kilometre",
+    "77 kilometre"
+   ]
+  },
+  {
+   "id": "9cdf1897aa",
+   "options": [
+    "Land ka khula expanse",
+    "Vanachchhadit plateau",
+    "Khadi hills ke beech sea ka entrance",
+    "Moorlands"
+   ]
+  },
+  {
+   "id": "df9574371f",
+   "options": [
+    "Governor",
+    "Children",
+    "Texas officials",
+    "Sthaniya citizens"
+   ]
+  },
+  {
+   "id": "e69c02011e",
+   "options": [
+    "Medecins Sans Frontieres",
+    "Angola",
+    "Mangola",
+    "Vishwa Swasthya Sangathan"
+   ]
+  },
+  {
+   "id": "fbdbe0f026",
+   "options": [
+    "Ve night mein achchhi tarah se shikaar kar sakte hain",
+    "Ve chupchaap chalte hain",
+    "Unki soonghne ki ability kamzor hoti hai",
+    "Ve chhote animals ka shikaar karna pasand karte hain"
+   ]
+  },
+  {
+   "id": "b669201d06",
+   "options": [
+    "Germany",
+    "Poland",
+    "Scotland",
+    "Lithuania"
+   ]
+  },
+  {
+   "id": "eae1c6395b",
+   "options": [
+    "Arteries",
+    "Capillaries",
+    "Organs",
+    "Veins"
+   ]
+  },
+  {
+   "id": "513b00e95a",
+   "options": [
+    "Eskimo tribe",
+    "Norwegians",
+    "Erik the Red",
+    "Sweden"
+   ]
+  },
+  {
+   "id": "c765b02dda",
+   "options": [
+    "November se March",
+    "Tourism ke season ke dauraan",
+    "Jab paani ki quantity adhik hoti hai",
+    "Baarish ke season ke baahar"
+   ]
+  },
+  {
+   "id": "3b772e8108",
+   "options": [
+    "Tsunami ko threat nahin di jaati hai",
+    "Taaki residents mein panic na phaile",
+    "Sthaniya business par impact daalne ke liye",
+    "Yeh earthquakes ke liye magnitude ki requirement ko poora nahin karta tha"
+   ]
+  },
+  {
+   "id": "b981a06191",
+   "options": [
+    "Donon teams se samaan level par performance ki ummeed hai",
+    "Donon teams din-pratidin ki activities mein alag-alag degree ke liye swatantra roop se kaam karti hain",
+    "Donon teams ek adrishya management team ko report karti hain",
+    "Donon teams ek hi time zone mein kaam karti hain"
+   ]
+  },
+  {
+   "id": "802b873cc3",
+   "options": [
+    "Kamoddipak pictures",
+    "Site par camp",
+    "Der raat tak bajta raha music",
+    "Jaldi aana"
+   ]
+  },
+  {
+   "id": "2d793b2364",
+   "options": [
+    "Society",
+    "Mamooli culture",
+    "City-state",
+    "Sabhyatamoolak culture"
+   ]
+  },
+  {
+   "id": "c191072fa3",
+   "options": [
+    "Traffic speed",
+    "Roadway ki planning",
+    "Roadway operation",
+    "Traffic flow"
+   ]
+  },
+  {
+   "id": "5a23a7e6ea",
+   "options": [
+    "Plane dwara city ka use kar sakte hain",
+    "Poverty se trast ki tulna mein adhik aakarshak hai",
+    "Aaspaas ke anya cities ki tulna mein Africans ki ismein kam interest hai",
+    "Tourists ko aakarshit nahin karna"
+   ]
+  },
+  {
+   "id": "0c5bbd9a2c",
+   "options": [
+    "Black Sea aur Caspian Sea",
+    "Lake Onega aur Volga river",
+    "Arctic Ocean aur Baltic Sea",
+    "Southern Ocean aur Red Sea"
+   ]
+  },
+  {
+   "id": "1ba778a950",
+   "options": [
+    "Donald Trump",
+    "Tayyip Erdogan",
+    "ISIS fighters",
+    "Press secretary"
+   ]
+  },
+  {
+   "id": "2292254d35",
+   "options": [
+    "Panic mein aaye sthaniya log",
+    "Tsunami ka threat",
+    "Jaari warning",
+    "Magnitude scale par 6.5"
+   ]
+  },
+  {
+   "id": "d425bccce4",
+   "options": [
+    "Usne attack ko anjaam dene ke liye vehicle ka use kiya",
+    "Kaha jaata hai ki usne bomb blast kiya hai",
+    "Unki race ke officials dwara jaana jaata hai",
+    "Usne chot nahin pahunchayi"
+   ]
+  },
+  {
+   "id": "3154537a7b",
+   "options": [
+    "November se aakhir se aadhe May tak har jagah",
+    "Temples mein",
+    "Temple festivals ke procession mein",
+    "Kerala ki roads par"
+   ]
+  },
+  {
+   "id": "d76b5748f9",
+   "options": [
+    "Navjaat baby ki ek pair",
+    "Teen 22 year ke boys ek saath travel karte hain",
+    "70 ke decade mein ek couple",
+    "Do families apne children ke saath travel kar rahe hain"
+   ]
+  },
+  {
+   "id": "6ad90eeada",
+   "options": [
+    "Web formatting ka practice karen",
+    "Pratishthit travel blog ke liye kai articles likhen",
+    "Apni khud ki website banayen",
+    "Apne editing skills ko sudharen"
+   ]
+  },
+  {
+   "id": "20b6b440cf",
+   "options": [
+    "Lamb",
+    "Huhne",
+    "Davey",
+    "Starmer"
+   ]
+  },
+  {
+   "id": "9bcb1d4dc3",
+   "options": [
+    "Train se utarne ke baad",
+    "Jab aap so rahe hon",
+    "Iska inspection nahin karenge",
+    "Chalti train mein"
+   ]
+  },
+  {
+   "id": "379f4445b0",
+   "options": [
+    "Separation",
+    "Recombination",
+    "Mutation",
+    "Abhivyakt"
+   ]
+  },
+  {
+   "id": "8bda977db8",
+   "options": [
+    "Animal ke pores ka colour",
+    "Feathers ki structure yeh samajh hai ki ve udaan bharne ke liye use nahin kiye jaate hain",
+    "Feathers ke evolution par intelligence",
+    "Yeh sunishchit karna ki adhikaansh dinosaurs mein feathers the"
+   ]
+  },
+  {
+   "id": "079dc6a894",
+   "options": [
+    "Ek image jo poori screen ko nahin bharti hai",
+    "Kuch subtitles kaat diye gaye hain",
+    "Screen bharne wali picture",
+    "Cut borders"
+   ]
+  },
+  {
+   "id": "070efaf9f5",
+   "options": [
+    "Pahle se jaanchen ki aapko kya filmane ki permission hai",
+    "Atirikt license prapt karna",
+    "Research ki permission",
+    "Keval bheed-bhaad wale areas mein filming jahan drone dhyaan dene yogya nahin hoga"
+   ]
+  },
+  {
+   "id": "7223e35695",
+   "options": [
+    "Crops mein diversity laana",
+    "Vikassheel countries ke liye technology laana",
+    "Flood rodhi ghar",
+    "Global warming ke impact ko kam karna"
+   ]
+  },
+  {
+   "id": "621b3da811",
+   "options": [
+    "Mainland",
+    "New Zealand",
+    "Chatham Islands",
+    "Polynesia"
+   ]
+  },
+  {
+   "id": "751ed38c4f",
+   "options": [
+    "Tourists",
+    "Elderly",
+    "Photographer",
+    "Children"
+   ]
+  },
+  {
+   "id": "7e55caf197",
+   "options": [
+    "Unki president pad ki candidacy",
+    "Senate ke liye chalane ka uska intention",
+    "Buenos Aires province ke delegation ke liye unka campaign",
+    "Vartamaan senator ke roop mein post chhodne ki unki plan"
+   ]
+  },
+  {
+   "id": "3464d65822",
+   "options": [
+    "Vibhinn yoga poses ke madhyam se",
+    "Devtaon ke darshan karne se",
+    "Mantras ki repetition",
+    "Saans lene ke exercises ka practice karna"
+   ]
+  },
+  {
+   "id": "8a5ae9232a",
+   "options": [
+    "Disk ko copy karne ke liye",
+    "Market par poorn control pradaan karne ke liye",
+    "Region ko rokne ke liye",
+    "Avaidh copy karne ke liye"
+   ]
+  },
+  {
+   "id": "8ed3b58601",
+   "options": [
+    "Kathor terrain",
+    "Shatrutapoorn fire",
+    "Parvatiya region",
+    "Kharaab weather"
+   ]
+  },
+  {
+   "id": "d8ba8168ea",
+   "options": [
+    "Taiyaar meals",
+    "Microwave oven",
+    "On-site restaurant",
+    "Sasti price par"
+   ]
+  },
+  {
+   "id": "e72cd12848",
+   "options": [
+    "Akele vaigyanik method",
+    "Observation karna",
+    "Sambhavit hypotheses ko khatm karna",
+    "Experiments ka sanchalan"
+   ]
+  },
+  {
+   "id": "ee140356a7",
+   "options": [
+    "Railway",
+    "Plane",
+    "Boat",
+    "Car"
+   ]
+  },
+  {
+   "id": "1f27d4f63f",
+   "options": [
+    "Brooks",
+    "Simon",
+    "Ullman",
+    "Groening"
+   ]
+  },
+  {
+   "id": "e736520014",
+   "options": [
+    "Vishisht countries",
+    "Railway station",
+    "Kone ki shops mein",
+    "Pay phone par"
+   ]
+  },
+  {
+   "id": "ef3b3f51c0",
+   "options": [
+    "1977",
+    "1974",
+    "1930",
+    "1970"
+   ]
+  },
+  {
+   "id": "c321cd58fe",
+   "options": [
+    "John Dunlap",
+    "George Washington",
+    "John Nixon",
+    "Charles Thomson"
+   ]
+  },
+  {
+   "id": "fdc0f8b9f5",
+   "options": [
+    "Guests pilgrimage ke liye Makka mein the",
+    "Kuch guests sthaniya citizens nahin the",
+    "Guests Hajj ki poorv sandhya ke liye vahan",
+    "Adhikaansh guests pavitra city se the"
+   ]
+  },
+  {
+   "id": "73162a9c39",
+   "options": [
+    "Use head mein injuries aayi hain",
+    "Usne ghar ke andar kisi bhi person ko chot nahin pahunchayi",
+    "Unhen Cambridge ke ek hospital se Great Yarmouth ke ek hospital mein sthanantarit kar diya gaya tha",
+    "Aapatkaleen services ne unhen apne vehicle se nikaalne mein madad ki"
+   ]
+  },
+  {
+   "id": "ab7298f194",
+   "options": [
+    "Pairon par",
+    "Bina armour ke",
+    "Ghode ki peeth par",
+    "Kam soldiers ke saath"
+   ]
+  },
+  {
+   "id": "6aaa83d2ed",
+   "options": [
+    "Internet route kiye gaye call",
+    "Vaishvik telephone number",
+    "Satellites",
+    "PSTN phone"
+   ]
+  },
+  {
+   "id": "2f32f0da73",
+   "options": [
+    "Jitni jaldi ho",
+    "II Queen Elizabeth dwitiya ke reign ke baad",
+    "Hamesha nahin",
+    "Sanghiya election ke baad"
+   ]
+  },
+  {
+   "id": "4df32424a4",
+   "options": [
+    "Bhoovaigyanik events ne unhen banaya hai ve haal hi mein ghatit hui hain",
+    "Iska matlab hai ki moon poori tarah se bhaugolik activities se vaapas le liya gaya hai",
+    "Kyonki moon dheere sikud raha hai",
+    "Unmein se bahut se moon ki surface par nahin paaye gaye the"
+   ]
+  },
+  {
+   "id": "bbc06ff15e",
+   "options": [
+    "Nayi species ki origin kahan se hui",
+    "Evolution process ki duration",
+    "Nayi species ka naam",
+    "Breeding mein sanlagn birds ke baare mein"
+   ]
+  },
+  {
+   "id": "d79ef9706a",
+   "options": [
+    "Cell phone",
+    "Internet",
+    "Theatre",
+    "Television"
+   ]
+  },
+  {
+   "id": "83a9a79e77",
+   "options": [
+    "School khatm karne se pahle army mein shaamil hon",
+    "Archaeology ka adhyayan karen",
+    "Degree arjit karen",
+    "Trinity College mein bhaag len"
+   ]
+  },
+  {
+   "id": "96e127d5d6",
+   "options": [
+    "Donon islands par kai bade hotels hain",
+    "Donon islands mein koi state ki status nahin hai",
+    "Donon islands ek hi samay -samay cycle saajha karte hain",
+    "Donon islands par koi cities nahin hain"
+   ]
+  },
+  {
+   "id": "04cdad4900",
+   "options": [
+    "Legislation",
+    "Aadhikarik communication",
+    "Dharmik ceremonies",
+    "Har roz communication"
+   ]
+  },
+  {
+   "id": "f741a1ed33",
+   "options": [
+    "Estonia",
+    "Lithuania",
+    "Scotland",
+    "Latvia"
+   ]
+  },
+  {
+   "id": "45380030ad",
+   "options": [
+    "Uchit nutrition ka practice karna",
+    "Kuleen level par lagaataar performance",
+    "Hydrating prabhavi dhang se",
+    "Ek swasth energy balance banaye rakhna"
+   ]
+  },
+  {
+   "id": "1739469fcc",
+   "options": [
+    "Vanijyik flights",
+    "Firefighting vehicles",
+    "Sthaniya media",
+    "Squadron leaders"
+   ]
+  },
+  {
+   "id": "da430f9373",
+   "options": [
+    "Kab comets earth se bahut pehle takra chuke the",
+    "Protein kaise banta hai",
+    "Karbanik matter kya hai",
+    "Earth kaise bani"
+   ]
+  },
+  {
+   "id": "b08e86f26c",
+   "options": [
+    "Festivals",
+    "Bheetari sanctuary",
+    "Events",
+    "Ziggurats"
+   ]
+  },
+  {
+   "id": "1d5dd9f605",
+   "options": [
+    "Tombs",
+    "Temples",
+    "Duniya ke saat wonders",
+    "Mahaan pyramid"
+   ]
+  },
+  {
+   "id": "9e404a5730",
+   "options": [
+    "Misr mein ships se chhutkara",
+    "Atirikt ships ka nirmaan",
+    "Troop launching pad ki sthapna",
+    "British bases ko nasht karna"
+   ]
+  },
+  {
+   "id": "518f414237",
+   "options": [
+    "Vidhayi session ke dauran",
+    "2011 mein",
+    "Monday ko",
+    "2015 mein"
+   ]
+  },
+  {
+   "id": "84cb74e2c3",
+   "options": [
+    "Lamp ka switch sahi tareeke se band hona chahiye",
+    "Electricity socket mein behti hai jahan lamp ka metal part sthit hai",
+    "Bulb mein fiber jalta hai",
+    "Socket mein electricity kam behti hai"
+   ]
+  },
+  {
+   "id": "3286af7621",
+   "options": [
+    "Paani ki shortage",
+    "Mirage",
+    "Hypothermia",
+    "Sunburn"
+   ]
+  },
+  {
+   "id": "7a6ff845cd",
+   "options": [
+    "Agar aise clothes nahin hain jo raat mein body ko garm rakhte hain",
+    "Jab canal ka paani jo paani ki magic ki presence deta hai",
+    "Yadi aap ek mirage scene dekhte hain jo energy barbaad karne wale baaki water ki tarah dikhta hai",
+    "Yadi aap ek mirage dekhte hain jo water barbaad karta hai aur baaki water ki tarah dikhta hai"
+   ]
+  },
+  {
+   "id": "2c92aa8bc8",
+   "options": [
+    "Threat level kam ho gaya hai",
+    "Koi aur threat nahin",
+    "Attack ki ummeed hai",
+    "Intelligence department ne pushti ki hai ki attack gambhir hoga"
+   ]
+  },
+  {
+   "id": "9da0ca31cc",
+   "options": [
+    "Turkey",
+    "Honey badger",
+    "Cassowary",
+    "Capercaillie"
+   ]
+  },
+  {
+   "id": "e79c51605c",
+   "options": [
+    "Chunki music, film, literature aadi ko aksar kai places par chitrit kiya jata hai",
+    "Conferences ke liye sarvashreshth facilities",
+    "Economy mein diversity aayi hai",
+    "Aagami Asiyai dishes ke liye"
+   ]
+  },
+  {
+   "id": "7e4397a6e2",
+   "options": [
+    "Bhaari elements banate hain",
+    "Fusion reactor banayen",
+    "Light aur heat do",
+    "Hydrogen atom banayen"
+   ]
+  },
+  {
+   "id": "21feca71eb",
+   "options": [
+    "Larry Nassar ke abuse par chamakdaar light",
+    "Decertification ka peechha karna",
+    "Sahaj study shuru karna",
+    "Athletes ke liye surakshit environment ko badhava dena"
+   ]
+  },
+  {
+   "id": "8057716a9f",
+   "options": [
+    "Yeh mehsoos karne ke baad ki uski apni doorbell aparyapt thi",
+    "Asafal Shark Tank appearance ke baad",
+    "Funding hasil karne ke baad",
+    "QVC ki safal appearance ke baad"
+   ]
+  },
+  {
+   "id": "cf113d2a30",
+   "options": [
+    "Iran se Armenia ja raha plane durghatnagrast ho gaya",
+    "Police helicopter durghatnagrast",
+    "Armenia se Iran ja raha plane durghatnagrast ho gaya",
+    "Mashhad mein plane durghatnagrast"
+   ]
+  },
+  {
+   "id": "e61d85b194",
+   "options": [
+    "German occupation",
+    "European Union mein shamil hona",
+    "Belgium ki revolution",
+    "Swatantra country banna"
+   ]
+  },
+  {
+   "id": "07dfa0022b",
+   "options": [
+    "Doosri direction mein target banakar current se bahar nikalne ki koshish karen, phir samanya roop se shore par vapas tairen",
+    "Current ke vipreet tezi se tairna",
+    "Vipreet direction mein tairna",
+    "Surface ke neeche tairna"
+   ]
+  },
+  {
+   "id": "81078ce619",
+   "options": [
+    "Meat",
+    "Bread",
+    "Grain",
+    "Vegetables"
+   ]
+  },
+  {
+   "id": "45026bcbda",
+   "options": [
+    "Un logon ke liye jo sabse kharab sanskritik shock ka anand lete hain",
+    "Jo videsh mein rehte hue us culture ka paalan karta hai",
+    "Un logon ke liye jo abhi bhi honeymoon phase mein hain",
+    "Kam concentration wale logon ke liye"
+   ]
+  },
+  {
+   "id": "c533fdc05b",
+   "options": [
+    "Aane wale pehle person ko preference ke aadhar par",
+    "Keval 1 January ko permission prapt ki jati hai",
+    "Keval un logon ko jo poorv dwara prapt nahin kiye jate hain, unhen permission di jati hai",
+    "Seemit number mein permit"
+   ]
+  },
+  {
+   "id": "484431e59a",
+   "options": [
+    "Antim injury count",
+    "Kin buildings ke paas bomb phate",
+    "Yadi atirikt bomb blast kiye jane the",
+    "Aadhikarik marne walon ki sankhya"
+   ]
+  },
+  {
+   "id": "0263bc19aa",
+   "options": [
+    "Paanch",
+    "Chhah",
+    "Saat",
+    "Aath"
+   ]
+  },
+  {
+   "id": "02d5f57f68",
+   "options": [
+    "Sanyukt Rajya America mein internet ke vyapak use ke karan",
+    "IM market ke use se",
+    "AOL ke swatantra roop se apne hisaab se market ko viksit karna",
+    "Yahoo aur Microsoft ki partnership"
+   ]
+  },
+  {
+   "id": "b36c1017ed",
+   "options": [
+    "Jab society par technology ke effects samajik roop se niyantrit hote hain",
+    "Takniki development culture se prabhavit nahin hua hai",
+    "Technology ka society par antarnihit effect padta hai",
+    "Takniki development rajnitik influence par aadharit nahin hai"
+   ]
+  },
+  {
+   "id": "ac2df5d005",
+   "options": [
+    "Aasan trails par din ki trip ke liye thodi preparation ki aavashyakta hoti hai",
+    "Us distance ko shamil kiya ja sakta hai jo ek din mein poori ho sakti hai jab distance bhinn hoti hai",
+    "Koi bhi log jo mamuli roop se yogya hain ve unhen kar sakte hain",
+    "Din ki lambi hike bachchon wale families ke liye ek upyukt bahari activity nahin hai"
+   ]
+  },
+  {
+   "id": "24ff273ffe",
+   "options": [
+    "Vyaktigat memory",
+    "Knowledge prapt karna",
+    "Text ko yaad karna",
+    "Information ka distribution"
+   ]
+  },
+  {
+   "id": "2789873ca1",
+   "options": [
+    "Sandbars",
+    "Humpback chub",
+    "Wildlife habitat",
+    "Sediment phail gayi"
+   ]
+  },
+  {
+   "id": "1177c111dd",
+   "options": [
+    "Assunpink Creek",
+    "Trenton",
+    "Bordentown",
+    "Princeton"
+   ]
+  },
+  {
+   "id": "302c27c8bf",
+   "options": [
+    "Athletic skills mein sarvashreshth hona",
+    "Scuba diving mein poorv experience hona chahiye",
+    "Canyoneering mein pramanit kiya gaya hoga",
+    "Swimming ke baare mein pata hona chahiye"
+   ]
+  },
+  {
+   "id": "674f3f004d",
+   "options": [
+    "Public ke support ki kami",
+    "Bahut vivadaspad",
+    "Bahut khatarnak",
+    "Adhik mehenga"
+   ]
+  },
+  {
+   "id": "df6ba0df72",
+   "options": [
+    "Food",
+    "Oxygen",
+    "Water",
+    "Carbon dioxide"
+   ]
+  },
+  {
+   "id": "b1e5052c0d",
+   "options": [
+    "War se pehle borders ke aadhar par chahta hai",
+    "Jordan valley mein military ki deployment jari",
+    "Jerusalem ke future ke liye jawab dena",
+    "Jordan valley mein paanch saal se tainat hai military"
+   ]
+  },
+  {
+   "id": "ceb128fd96",
+   "options": [
+    "Bank ke nationalisation ke baad",
+    "Jab bank asset management company se alag ho gaya",
+    "Virgin Group dwara bank ki purchase ke baad",
+    "Mortgage crisis ke dauran"
+   ]
+  },
+  {
+   "id": "f3cee32887",
+   "options": [
+    "Ve chori ho sakte hain",
+    "Aap bina jaane ek drug driver ban jayenge",
+    "Kisi aur ke saath bhramit ho sakta hai",
+    "Officials unhen sambhavit bomb threat ke roop mein dekh sakte hain"
+   ]
+  },
+  {
+   "id": "3dbc2a78bb",
+   "options": [
+    "Chhota kaala",
+    "Number ek",
+    "New Zealand se a Sauvignon Blanc",
+    "Sapaat safed"
+   ]
+  },
+  {
+   "id": "5943cdc94b",
+   "options": [
+    "Dustin Runnels",
+    "Xinhua",
+    "Luna ke manager",
+    "Tommy Dreamer"
+   ]
+  },
+  {
+   "id": "abc1e19266",
+   "options": [
+    "Aadhunik format mein",
+    "University level par",
+    "Olympic level par",
+    "Dvandvatmak format mein"
+   ]
+  },
+  {
+   "id": "c62b9254c5",
+   "options": [
+    "Aparyapt funds",
+    "Emmy awards ki kami",
+    "John Grant ki opinion",
+    "Mister Rogers Neighborhood ki success"
+   ]
+  },
+  {
+   "id": "e101ad1c46",
+   "options": [
+    "Barbules",
+    "Rachis",
+    "Vayask plumage",
+    "Peela color neeche"
+   ]
+  },
+  {
+   "id": "4c8b2d17cc",
+   "options": [
+    "Japan",
+    "Nepal",
+    "Bharat",
+    "Tibet"
+   ]
+  },
+  {
+   "id": "e42ec40e5e",
+   "options": [
+    "Cherry khilta hai",
+    "Japani aristocracy",
+    "Plum ke flowers",
+    "Imperial Court"
+   ]
+  },
+  {
+   "id": "05b1b4aa16",
+   "options": [
+    "Ephesians",
+    "Alexander the Great",
+    "Strabo",
+    "Artemis"
+   ]
+  },
+  {
+   "id": "bf3e17a930",
+   "options": [
+    "England",
+    "Germany",
+    "Portugal",
+    "Spain"
+   ]
+  },
+  {
+   "id": "fe53e7a89e",
+   "options": [
+    "Sthaniya hosts ke saath shelter",
+    "Sasta plane",
+    "Sthaniya guide dwara pesh kiye gaye tours",
+    "Anya travellers ke saath link jo ek hi destination par jate hain"
+   ]
+  },
+  {
+   "id": "fc9c130ca5",
+   "options": [
+    "Air conditioning units ke use se bachen",
+    "Andar rehna",
+    "Safed smoke ke saans lene se bachen",
+    "Tap ka paani peene se parhez karen"
+   ]
+  },
+  {
+   "id": "b14efaecdf",
+   "options": [
+    "Haitian",
+    "Spanish",
+    "English",
+    "Arawakan"
+   ]
+  },
+  {
+   "id": "8b8f253aa8",
+   "options": [
+    "Telescope",
+    "Satellites",
+    "Lamp",
+    "Rockets"
+   ]
+  },
+  {
+   "id": "732c01b105",
+   "options": [
+    "Finland",
+    "Netherlands",
+    "Australia",
+    "Mexico"
+   ]
+  },
+  {
+   "id": "6c8c50d105",
+   "options": [
+    "Censorship laws ka violation nahin kiya gaya tha",
+    "Media ko Big Brother ki website par sangrahit paya gaya tha",
+    "Censorship laws ka violation kiya gaya tha",
+    "Content ko bhautik roop se ek server par sthit paya gaya tha"
+   ]
+  },
+  {
+   "id": "c0352ab1e7",
+   "options": [
+    "Wide boulevard",
+    "Glass ke kinaron wali buildings",
+    "Shopping center",
+    "Laal tile wali roofs"
+   ]
+  },
+  {
+   "id": "fff05756a8",
+   "options": [
+    "Poore Rome mein",
+    "Vibhinn Italvi cities mein",
+    "Poland mein kuch places mein",
+    "Saint Peter Square mein"
+   ]
+  },
+  {
+   "id": "bbe5b22fae",
+   "options": [
+    "Sugandhit herbs ko le jana",
+    "Campsite se garbage nikalna",
+    "Wolves se 25 yards ki distance rakhna",
+    "Animals ko food ke scraps se rokna"
+   ]
+  },
+  {
+   "id": "951d395e99",
+   "options": [
+    "Bahut saare equipment",
+    "Ek sthapit athletic background",
+    "Bahut kam equipment",
+    "Bahut saara paisa"
+   ]
+  },
+  {
+   "id": "09541332f8",
+   "options": [
+    "The Space Race",
+    "Apollo-Soyuz",
+    "Astronaut number 11",
+    "EVA"
+   ]
+  },
+  {
+   "id": "0c1c527ec6",
+   "options": [
+    "Philippines government",
+    "Wall Street bank",
+    "Amriki aupniveshik rule",
+    "Filipino people"
+   ]
+  },
+  {
+   "id": "508ab1b08b",
+   "options": [
+    "Kisan family ki needs ko poora karne wali yield par dhyan den",
+    "Doosron ko bechne ke liye food ka production",
+    "Unnat techniques ke vipreet uchch yield par dhyan kendrit karen",
+    "Saral steps ko milayen aur yield par adhik dhyan den"
+   ]
+  },
+  {
+   "id": "cb7a5c0617",
+   "options": [
+    "Safal negotiations",
+    "Tear gas",
+    "Saathi ghayal prisoners",
+    "Fire"
+   ]
+  },
+  {
+   "id": "fa258934e2",
+   "options": [
+    "Yadi immigration checkpoint hoga",
+    "Yadi aap kanooni limits se upar goods ghoshit karna chahte hain",
+    "Yadi customs control hoga",
+    "Yadi aapke dwara laayi ja rahi kisi bhi item ko permission nahin hai"
+   ]
+  },
+  {
+   "id": "25ded30055",
+   "options": [
+    "Constitution ke khilaf hoga",
+    "Security risks hote",
+    "Constitution ki ambiguity thi",
+    "Election ke uchch cost thi"
+   ]
+  },
+  {
+   "id": "ce86d1d5b5",
+   "options": [
+    "Jaise hi yeh Singapore pahunche",
+    "Wong Kan Seng ke saath",
+    "Apne madhyavadhi election haar ke baad",
+    "Apne ek Asia tour ke dauran"
+   ]
+  },
+  {
+   "id": "c6b09c4a5b",
+   "options": [
+    "Travellers hamesha sthaniya hosts ke liye notes pradan karte hain",
+    "Halanki kuch network atirikt verification karne ke liye",
+    "Sthaniya hosts ki review kabhi travellers ke liye uplabdh hoti hai",
+    "Travellers ko destination city mein uplabdh hosts ki ek list pradan ki jayegi"
+   ]
+  },
+  {
+   "id": "767674da08",
+   "options": [
+    "Do baar ke world champion",
+    "All Japan Judo Federation ke liye committee ke chairman",
+    "Do baar ke Olympic gold medal winner",
+    "Judo expert"
+   ]
+  },
+  {
+   "id": "1e60df218d",
+   "options": [
+    "Night mein der se jana",
+    "Families ke liye area mein rehna",
+    "Camping off site",
+    "Jaldi aana"
+   ]
+  },
+  {
+   "id": "22abdc84fd",
+   "options": [
+    "Pehchanen ki iska paalan kiya jana asamanya hai",
+    "Marshal status ko darshane ke liye badi ring pahnen",
+    "Samjhen ki sanskritik differences batate hain ki aap apni ground par khade hone se bachen",
+    "Avanchhit advances ke case mein, men ko thukrane ke saath dridh rahen"
+   ]
+  },
+  {
+   "id": "5e67edf07f",
+   "options": [
+    "Aage ki comment",
+    "Photo publication",
+    "Chashmdeed witnesses ki discussion",
+    "Article publication"
+   ]
+  },
+  {
+   "id": "e1cd64a63a",
+   "options": [
+    "Summer ke months mein",
+    "Jab area utna aabaad nahin hai",
+    "Winter ke months ke dauran",
+    "Jab light pollution ki matra kam hoti hai"
+   ]
+  },
+  {
+   "id": "58534bd90c",
+   "options": [
+    "Middle Ages ke uttarardh",
+    "12 veen century",
+    "Prarambhik Middle Ages",
+    "13 veen century"
+   ]
+  },
+  {
+   "id": "f4944a18fe",
+   "options": [
+    "Gothic period",
+    "Byzantine era",
+    "Crusades",
+    "Middle Ages"
+   ]
+  },
+  {
+   "id": "65ed190d50",
+   "options": [
+    "Debris tracking kaun sambhalega",
+    "Collision ke time satellites kitni tezi se yatra kar rahe the",
+    "Plotting analysis results ko kaise saajha kiya jayega",
+    "Accident ka sateek scale"
+   ]
+  },
+  {
+   "id": "67dddee6ed",
+   "options": [
+    "Chairs mein bhojan karne wale gareeb guests",
+    "Snail ka appetizer",
+    "Dinner ke dauran lete hue ameer aadmi",
+    "Roast turkey ki platter"
+   ]
+  },
+  {
+   "id": "8783ad3eab",
+   "options": [
+    "Sabhi ashwet aur Australia",
+    "New Zealand aur Dakshin Africa",
+    "Dakshin Africa aur Australia",
+    "Springboks aur All Blacks"
+   ]
+  },
+  {
+   "id": "9d494455fc",
+   "options": [
+    "Harappa civilization",
+    "Sindhu-Saraswati civilization",
+    "Sindhu river civilization",
+    "Sindhu valley civilization"
+   ]
+  },
+  {
+   "id": "056159ea97",
+   "options": [
+    "Uttari hemisphere ke winter ke months ke dauran",
+    "Montevideo ki shushk period ke dauran",
+    "Uttari hemisphere ke summer ke months mein",
+    "Montevideo ke winter ke months mein"
+   ]
+  },
+  {
+   "id": "03f575065e",
+   "options": [
+    "State ke officials se bhaari oversight",
+    "Congress mein power ki kami",
+    "Amendment ke liye sarvasammat approval ki aavashyakta hai",
+    "Ek astitvaheen rashtriya executive"
+   ]
+  },
+  {
+   "id": "40fe12d147",
+   "options": [
+    "Saat lakh saal pehle",
+    "Do lakh saal pehle",
+    "3.9 million saal pehle",
+    "4.2 million saal pehle"
+   ]
+  },
+  {
+   "id": "4b9856e512",
+   "options": [
+    "Dexterity",
+    "Weight uthana",
+    "Speed",
+    "Knuckle chalna"
+   ]
+  },
+  {
+   "id": "a471ad8152",
+   "options": [
+    "Nicklas Backstrom",
+    "Jaromir Jagr",
+    "Mario Lemieux",
+    "Alex Ovechkin"
+   ]
+  },
+  {
+   "id": "afa540329d",
+   "options": [
+    "Business visa",
+    "Tourist visa",
+    "Asthayi visa",
+    "Student visa"
+   ]
+  },
+  {
+   "id": "b55723958d",
+   "options": [
+    "Jungle ka survival",
+    "First aid ki preparation",
+    "War zone ki preparation",
+    "Role nibhana"
+   ]
+  },
+  {
+   "id": "fc0502eda6",
+   "options": [
+    "Artist",
+    "French audience",
+    "Actor",
+    "Camille Saint-Saens"
+   ]
+  },
+  {
+   "id": "f8761a81a7",
+   "options": [
+    "Polish",
+    "Romaniyai",
+    "Ukrainian",
+    "Soviet"
+   ]
+  },
+  {
+   "id": "7518e68d99",
+   "options": [
+    "Radiation",
+    "Photons ka uttejit emission",
+    "Photon",
+    "Radiation ka uttejit emission"
+   ]
+  },
+  {
+   "id": "9c887b085a",
+   "options": [
+    "Pakane ka recipe dekhna",
+    "Ek online discussion board par post karna",
+    "Healthcare products par research",
+    "Finance management"
+   ]
+  },
+  {
+   "id": "62202a8257",
+   "options": [
+    "Vibhinn countries mein visa ke liye alag requirements hain",
+    "Car dwara exploration karna pite hue raaste se door places par jane ka achchha way hai",
+    "Dakshini Africa ke padosi countries mein se lagbhag sabhi sthir hain",
+    "Car se yatra karte samay 4x4 ki recommendation ki jati hai"
+   ]
+  },
+  {
+   "id": "14bf08d4d7",
+   "options": [
+    "Venus ke phases",
+    "Venus ka transit",
+    "Venus ke saath sun ki similarity",
+    "Moon ke saath sun ki similarity"
+   ]
+  },
+  {
+   "id": "176d07e26d",
+   "options": [
+    "Aakarshak history",
+    "Rajnitik influence",
+    "Dharmik significance",
+    "Sanskritik sites"
+   ]
+  },
+  {
+   "id": "26e020d8ed",
+   "options": [
+    "Security risks",
+    "Constitution ka contradiction",
+    "Uchch costs",
+    "Constitution ambiguity"
+   ]
+  },
+  {
+   "id": "1f5a2e6123",
+   "options": [
+    "Beech tree",
+    "Oak",
+    "Cedar",
+    "Saja-sanvara"
+   ]
+  },
+  {
+   "id": "a10a85d004",
+   "options": [
+    "Trafalgar Square",
+    "Spring Forum",
+    "Downing Street ka entrance",
+    "Grand Connaught Rooms Hotel"
+   ]
+  },
+  {
+   "id": "f96c75ab63",
+   "options": [
+    "Cuddeback",
+    "Uka",
+    "Schneider",
+    "Alden"
+   ]
+  },
+  {
+   "id": "86e4eba798",
+   "options": [
+    "Yadi churches ke wealth ka distribution uchit hai",
+    "Yadi dharmik principles ko theek kiya jana hai",
+    "Churches mein power ka centralisation",
+    "Yadi churches ke mahatvapurn principles ka paalan kiya jata hai"
+   ]
+  },
+  {
+   "id": "f842a1fa8e",
+   "options": [
+    "Thruster se ek surakshit distance banane ki announcement ki hai",
+    "Spacewalk rakhna",
+    "Jet ko sakriya karna",
+    "Samanya attitude hasil karna"
+   ]
+  },
+  {
+   "id": "1e36c9621b",
+   "options": [
+    "Keval poultry workers flu ki chapet mein aaye hain",
+    "Birds ki tulna mein humans mein adhik cases darj kiye gaye hain",
+    "Bird dekhne wale ke sankramit hone ka risk",
+    "Humans mein report kiye gaye sabhi cases ghatak rahe hain"
+   ]
+  },
+  {
+   "id": "f959b4a72a",
+   "options": [
+    "Yeh abhi bhi production mein hai",
+    "Ise digital camera formats dwara apnaya gaya tha",
+    "Isme samanya shapes ki tulna mein ek alag aspect ratio hai",
+    "Yeh duniya ka sabse aam format hai"
+   ]
+  },
+  {
+   "id": "592587e589",
+   "options": [
+    "Planes",
+    "Night sleeper trains",
+    "Ships",
+    "Border paar karne wali trains"
+   ]
+  },
+  {
+   "id": "2cb350106c",
+   "options": [
+    "Moon dheere sikud raha hai",
+    "Landform ka formation bahut pehle hua tha",
+    "Moon ki surface par keval kam stariya areas hain",
+    "Landform haal hi mein viksit hua hai"
+   ]
+  },
+  {
+   "id": "528cfc1b9a",
+   "options": [
+    "10",
+    "2",
+    "15",
+    "1"
+   ]
+  },
+  {
+   "id": "be3397006c",
+   "options": [
+    "Martelly",
+    "Protesters ne",
+    "Rashtrapati commission",
+    "CEP ke members ne swayam iska suggestion diya"
+   ]
+  },
+  {
+   "id": "14c7827523",
+   "options": [
+    "9",
+    "250",
+    "14",
+    "10"
+   ]
+  },
+  {
+   "id": "76aec1fc9b",
+   "options": [
+    "History",
+    "Phone",
+    "Company",
+    "Technology"
+   ]
+  }
+ ]
+}
