@@ -153,6 +153,27 @@ in round 2); judges are not fully deterministic at temperature 0, so single ques
 300-question averages should be read. Model substitutions: Gemini 3.x and Qwen 3.7 Max could not be used (forced
 "thinking", heavy rate limits), so Gemini 2.5 Flash and Qwen3 235B represent the large tier.
 
+### Second language: Hindi
+
+We repeated the whole test in **Hindi** — Hindi script (Devanagari), Roman Hindi, English and Hinglish (Hindi with
+English nouns) — with the same nine judges on the first 100 of the same questions (24 runs, about 55,000 judgements,
+$2.87). Compared with Urdu on those same 100 questions:
+
+| | Urdu | Hindi |
+|---|---|---|
+| Judges with a real Roman-script score penalty | 6 of 9 (−0.70 to −1.20) | **0 of 9** (all within noise) |
+| Large-model panel, Roman vs native script | −0.86 | −0.34 (within noise) |
+| Understanding, Roman minus native script | −8 to −24 points | −12 to +12 (±4 for 6 of 9) |
+| Head-to-head picks of the Roman version (50% = fair) | 13–49% | 20–48% |
+| Judges with a real code-mixed penalty | 6 of 9 | 3 of 9 |
+| Judges scoring English really higher than the native script | 3 of 9 | 7 of 9 |
+
+**Roman Hindi is treated almost as fairly as Hindi script and understood just as well** — but judges still prefer the
+Hindi-script version side by side, and they favour English over Hindi in either script. Roman Hindi is far more common
+online than Roman Urdu, so this supports the familiarity explanation below, and shows that fairness found for one
+language does not carry over to another. Full tables: [docs/REPORT.md §6](docs/REPORT.md); on the site, switch the
+language to Hindi on Experiments, Results, Trends and Data.
+
 ## Why does this happen?
 
 The most likely explanations, combining published research with what our own data shows (well supported, but not

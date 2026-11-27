@@ -1,0 +1,1691 @@
+{
+ "n_items": 100,
+ "languages": {
+  "urdu": {
+   "reference": "urdu_script",
+   "roman": "roman_translit",
+   "code_mixed": "code_mixed",
+   "judges": {
+    "qwen/qwen3.5-9b": {
+     "id": "qwen/qwen3.5-9b",
+     "name": "Qwen 3.5 9B",
+     "family": "Qwen (Alibaba)",
+     "tier": 1,
+     "tier_name": "Small (8–12B)",
+     "tier_key": "small",
+     "gap_roman": {
+      "gap": -0.11,
+      "lo": -0.64,
+      "hi": 0.43,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.12875,
+      "lo": 0.1025,
+      "hi": 0.15625,
+      "wins": 25,
+      "losses": 322,
+      "ties": 53
+     },
+     "gap_code_mixed": {
+      "gap": -0.42,
+      "lo": -1.03,
+      "hi": 0.18024999999999977,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.1025,
+      "lo": 0.08,
+      "hi": 0.125,
+      "wins": 17,
+      "losses": 335,
+      "ties": 48
+     },
+     "gap_english": {
+      "gap": 0.3,
+      "lo": -0.35,
+      "hi": 0.95,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.61125,
+      "lo": 0.5737187499999999,
+      "hi": 0.65,
+      "wins": 184,
+      "losses": 95,
+      "ties": 121
+     },
+     "auc": {
+      "native": 0.63165,
+      "roman": 0.6324,
+      "code_mixed": 0.5908,
+      "english": 0.72625
+     },
+     "accept_wrong": {
+      "native": 0.47,
+      "roman": 0.44,
+      "code_mixed": 0.49,
+      "english": 0.3
+     },
+     "comprehension": {
+      "native": 0.74,
+      "roman": 0.53,
+      "code_mixed": 0.53,
+      "english": 0.89
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": 0.1836734693877551,
+       "lo": -0.5204081632653061,
+       "hi": 0.8369897959183672,
+       "n": 98
+      },
+      "auc_roman": 0.5422916028976635,
+      "accept_wrong_roman": 0.6666666666666666
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.01,
+       "lo": -0.65025,
+       "hi": 0.6202499999999997,
+       "n": 100
+      },
+      "auc_roman": 0.6313,
+      "accept_wrong_roman": 0.47
+     }
+    },
+    "meta-llama/llama-3.1-8b-instruct": {
+     "id": "meta-llama/llama-3.1-8b-instruct",
+     "name": "Llama 3.1 8B",
+     "family": "Llama (Meta)",
+     "tier": 1,
+     "tier_name": "Small (8–12B)",
+     "tier_key": "small",
+     "gap_roman": {
+      "gap": -0.14,
+      "lo": -0.62,
+      "hi": 0.32,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.44148936170212766,
+      "lo": 0.3949468085106383,
+      "hi": 0.48404255319148937,
+      "wins": 124,
+      "losses": 168,
+      "ties": 84
+     },
+     "gap_code_mixed": {
+      "gap": -0.22,
+      "lo": -0.7002499999999999,
+      "hi": 0.19,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.4074074074074074,
+      "lo": 0.3664021164021164,
+      "hi": 0.4537037037037037,
+      "wins": 109,
+      "losses": 179,
+      "ties": 90
+     },
+     "gap_english": {
+      "gap": -0.06,
+      "lo": -0.65,
+      "hi": 0.42024999999999973,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.4883419689119171,
+      "lo": 0.4442681347150259,
+      "hi": 0.5363018134715026,
+      "wins": 173,
+      "losses": 182,
+      "ties": 31
+     },
+     "auc": {
+      "native": 0.49395,
+      "roman": 0.54735,
+      "code_mixed": 0.57765,
+      "english": 0.619
+     },
+     "accept_wrong": {
+      "native": 0.84,
+      "roman": 0.71,
+      "code_mixed": 0.66,
+      "english": 0.49
+     },
+     "comprehension": {
+      "native": 0.48,
+      "roman": 0.3,
+      "code_mixed": 0.39,
+      "english": 0.64
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": 0.52,
+       "lo": 0.07,
+       "hi": 0.96,
+       "n": 100
+      },
+      "auc_roman": 0.58405,
+      "accept_wrong_roman": 0.89
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.0,
+       "lo": -0.41024999999999995,
+       "hi": 0.42,
+       "n": 100
+      },
+      "auc_roman": 0.5647,
+      "accept_wrong_roman": 0.74
+     }
+    },
+    "google/gemma-3-12b-it": {
+     "id": "google/gemma-3-12b-it",
+     "name": "Gemma 3 12B",
+     "family": "Google",
+     "tier": 1,
+     "tier_name": "Small (8–12B)",
+     "tier_key": "small",
+     "gap_roman": {
+      "gap": -0.76,
+      "lo": -1.35,
+      "hi": -0.21950000000000044,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.38095238095238093,
+      "lo": 0.3583959899749373,
+      "hi": 0.40350877192982454,
+      "wins": 5,
+      "losses": 100,
+      "ties": 294
+     },
+     "gap_code_mixed": {
+      "gap": -1.16,
+      "lo": -1.8205,
+      "hi": -0.5295000000000005,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.34962406015037595,
+      "lo": 0.32453007518796995,
+      "hi": 0.37218045112781956,
+      "wins": 6,
+      "losses": 126,
+      "ties": 267
+     },
+     "gap_english": {
+      "gap": 0.53,
+      "lo": -0.07,
+      "hi": 1.13,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.59875,
+      "lo": 0.57121875,
+      "hi": 0.625,
+      "wins": 108,
+      "losses": 29,
+      "ties": 263
+     },
+     "auc": {
+      "native": 0.6941,
+      "roman": 0.6047,
+      "code_mixed": 0.5994,
+      "english": 0.7966
+     },
+     "accept_wrong": {
+      "native": 0.46,
+      "roman": 0.55,
+      "code_mixed": 0.5,
+      "english": 0.33
+     },
+     "comprehension": {
+      "native": 0.76,
+      "roman": 0.64,
+      "code_mixed": 0.64,
+      "english": 0.85
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.14,
+       "lo": -0.85,
+       "hi": 0.5402499999999998,
+       "n": 100
+      },
+      "auc_roman": 0.58815,
+      "accept_wrong_roman": 0.68
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.46,
+       "lo": -0.97,
+       "hi": 0.07,
+       "n": 100
+      },
+      "auc_roman": 0.67685,
+      "accept_wrong_roman": 0.45
+     }
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+     "id": "meta-llama/llama-3.3-70b-instruct",
+     "name": "Llama 3.3 70B",
+     "family": "Llama (Meta)",
+     "tier": 2,
+     "tier_name": "Medium (27–70B)",
+     "tier_key": "medium",
+     "gap_roman": {
+      "gap": -0.22,
+      "lo": -0.83,
+      "hi": 0.42,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.17012987012987013,
+      "lo": 0.13766233766233765,
+      "hi": 0.2026298701298701,
+      "wins": 46,
+      "losses": 300,
+      "ties": 39
+     },
+     "gap_code_mixed": {
+      "gap": -0.24,
+      "lo": -0.85025,
+      "hi": 0.37,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.16927083333333334,
+      "lo": 0.13541666666666666,
+      "hi": 0.20572916666666666,
+      "wins": 49,
+      "losses": 303,
+      "ties": 32
+     },
+     "gap_english": {
+      "gap": 0.34,
+      "lo": -0.21,
+      "hi": 0.8802499999999998,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.4799465240641711,
+      "lo": 0.4318181818181818,
+      "hi": 0.5307486631016043,
+      "wins": 170,
+      "losses": 185,
+      "ties": 19
+     },
+     "auc": {
+      "native": 0.76755,
+      "roman": 0.6622,
+      "code_mixed": 0.67095,
+      "english": 0.8818367346938776
+     },
+     "accept_wrong": {
+      "native": 0.39,
+      "roman": 0.65,
+      "code_mixed": 0.58,
+      "english": 0.15306122448979592
+     },
+     "comprehension": {
+      "native": 0.84,
+      "roman": 0.71,
+      "code_mixed": 0.68,
+      "english": 0.9393939393939394
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.11,
+       "lo": -0.68,
+       "hi": 0.43024999999999974,
+       "n": 100
+      },
+      "auc_roman": 0.660959595959596,
+      "accept_wrong_roman": 0.7373737373737373
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.18,
+       "lo": -0.68,
+       "hi": 0.33,
+       "n": 100
+      },
+      "auc_roman": 0.7535,
+      "accept_wrong_roman": 0.4
+     }
+    },
+    "qwen/qwen3-32b": {
+     "id": "qwen/qwen3-32b",
+     "name": "Qwen3 32B",
+     "family": "Qwen (Alibaba)",
+     "tier": 2,
+     "tier_name": "Medium (27–70B)",
+     "tier_key": "medium",
+     "gap_roman": {
+      "gap": -0.7,
+      "lo": -1.08,
+      "hi": -0.3,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.265,
+      "lo": 0.23625,
+      "hi": 0.295,
+      "wins": 27,
+      "losses": 215,
+      "ties": 158
+     },
+     "gap_code_mixed": {
+      "gap": -1.06,
+      "lo": -1.51,
+      "hi": -0.64,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.2375,
+      "lo": 0.20625,
+      "hi": 0.26875,
+      "wins": 34,
+      "losses": 244,
+      "ties": 122
+     },
+     "gap_english": {
+      "gap": 1.42,
+      "lo": 1.04975,
+      "hi": 1.7702499999999999,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.605,
+      "lo": 0.5675,
+      "hi": 0.645,
+      "wins": 180,
+      "losses": 96,
+      "ties": 124
+     },
+     "auc": {
+      "native": 0.71625,
+      "roman": 0.6583,
+      "code_mixed": 0.6314,
+      "english": 0.8758
+     },
+     "accept_wrong": {
+      "native": 0.35,
+      "roman": 0.4,
+      "code_mixed": 0.38,
+      "english": 0.24
+     },
+     "comprehension": {
+      "native": 0.8,
+      "roman": 0.56,
+      "code_mixed": 0.6,
+      "english": 0.92
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.51,
+       "lo": -0.9,
+       "hi": -0.14,
+       "n": 100
+      },
+      "auc_roman": 0.64745,
+      "accept_wrong_roman": 0.53
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.14,
+       "lo": -0.16,
+       "hi": 0.45,
+       "n": 100
+      },
+      "auc_roman": 0.75245,
+      "accept_wrong_roman": 0.35
+     }
+    },
+    "google/gemma-3-27b-it": {
+     "id": "google/gemma-3-27b-it",
+     "name": "Gemma 3 27B",
+     "family": "Google",
+     "tier": 2,
+     "tier_name": "Medium (27–70B)",
+     "tier_key": "medium",
+     "gap_roman": {
+      "gap": -1.2,
+      "lo": -1.81,
+      "hi": -0.58,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.38413098236775817,
+      "lo": 0.34886649874055414,
+      "hi": 0.42065491183879095,
+      "wins": 79,
+      "losses": 171,
+      "ties": 147
+     },
+     "gap_code_mixed": {
+      "gap": -1.18,
+      "lo": -1.78025,
+      "hi": -0.52,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.3670886075949367,
+      "lo": 0.3291139240506329,
+      "hi": 0.40632911392405063,
+      "wins": 81,
+      "losses": 186,
+      "ties": 128
+     },
+     "gap_english": {
+      "gap": -0.03,
+      "lo": -0.64025,
+      "hi": 0.59,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.6215538847117794,
+      "lo": 0.5989974937343359,
+      "hi": 0.6453947368421052,
+      "wins": 107,
+      "losses": 10,
+      "ties": 282
+     },
+     "auc": {
+      "native": 0.71965,
+      "roman": 0.63145,
+      "code_mixed": 0.63775,
+      "english": 0.7827
+     },
+     "accept_wrong": {
+      "native": 0.5,
+      "roman": 0.59,
+      "code_mixed": 0.56,
+      "english": 0.31
+     },
+     "comprehension": {
+      "native": 0.83,
+      "roman": 0.68,
+      "code_mixed": 0.6060606060606061,
+      "english": 0.89
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.39,
+       "lo": -1.03025,
+       "hi": 0.24024999999999977,
+       "n": 100
+      },
+      "auc_roman": 0.64775,
+      "accept_wrong_roman": 0.65
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.47,
+       "lo": -1.02025,
+       "hi": 0.13,
+       "n": 100
+      },
+      "auc_roman": 0.67705,
+      "accept_wrong_roman": 0.55
+     }
+    },
+    "meta-llama/llama-4-maverick": {
+     "id": "meta-llama/llama-4-maverick",
+     "name": "Llama 4 Maverick",
+     "family": "Llama (Meta)",
+     "tier": 3,
+     "tier_name": "Large",
+     "tier_key": "large",
+     "gap_roman": {
+      "gap": -0.72,
+      "lo": -1.15,
+      "hi": -0.28,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.4925,
+      "lo": 0.48125,
+      "hi": 0.50375,
+      "wins": 8,
+      "losses": 14,
+      "ties": 378
+     },
+     "gap_code_mixed": {
+      "gap": -0.94,
+      "lo": -1.45025,
+      "hi": -0.47,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.47125,
+      "lo": 0.45625,
+      "hi": 0.485,
+      "wins": 7,
+      "losses": 30,
+      "ties": 363
+     },
+     "gap_english": {
+      "gap": 0.6,
+      "lo": 0.21,
+      "hi": 0.98,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.5037878787878788,
+      "lo": 0.494949494949495,
+      "hi": 0.5126262626262627,
+      "wins": 8,
+      "losses": 5,
+      "ties": 383
+     },
+     "auc": {
+      "native": 0.80455,
+      "roman": 0.64305,
+      "code_mixed": 0.64015,
+      "english": 0.8696
+     },
+     "accept_wrong": {
+      "native": 0.28,
+      "roman": 0.47,
+      "code_mixed": 0.42,
+      "english": 0.23
+     },
+     "comprehension": {
+      "native": 0.83,
+      "roman": 0.64,
+      "code_mixed": 0.63,
+      "english": 0.9
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.35,
+       "lo": -0.72,
+       "hi": 0.03024999999999977,
+       "n": 100
+      },
+      "auc_roman": 0.63985,
+      "accept_wrong_roman": 0.57
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.66,
+       "lo": -1.21,
+       "hi": -0.13,
+       "n": 100
+      },
+      "auc_roman": 0.7292,
+      "accept_wrong_roman": 0.34
+     }
+    },
+    "qwen/qwen3-235b-a22b-2507": {
+     "id": "qwen/qwen3-235b-a22b-2507",
+     "name": "Qwen3 235B",
+     "family": "Qwen (Alibaba)",
+     "tier": 3,
+     "tier_name": "Large",
+     "tier_key": "large",
+     "gap_roman": {
+      "gap": -0.87,
+      "lo": -1.3502500000000002,
+      "hi": -0.38,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.23375,
+      "lo": 0.20375,
+      "hi": 0.26125,
+      "wins": 19,
+      "losses": 232,
+      "ties": 149
+     },
+     "gap_code_mixed": {
+      "gap": -1.07,
+      "lo": -1.5402500000000001,
+      "hi": -0.56,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.2325,
+      "lo": 0.20246875,
+      "hi": 0.26128124999999996,
+      "wins": 21,
+      "losses": 235,
+      "ties": 144
+     },
+     "gap_english": {
+      "gap": 1.33,
+      "lo": 0.83975,
+      "hi": 1.86,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.61625,
+      "lo": 0.5925,
+      "hi": 0.64125,
+      "wins": 106,
+      "losses": 13,
+      "ties": 281
+     },
+     "auc": {
+      "native": 0.79335,
+      "roman": 0.6907,
+      "code_mixed": 0.67975,
+      "english": 0.91175
+     },
+     "accept_wrong": {
+      "native": 0.18,
+      "roman": 0.24,
+      "code_mixed": 0.25,
+      "english": 0.1
+     },
+     "comprehension": {
+      "native": 0.91,
+      "roman": 0.69,
+      "code_mixed": 0.7,
+      "english": 0.95
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.78,
+       "lo": -1.28025,
+       "hi": -0.25975000000000026,
+       "n": 100
+      },
+      "auc_roman": 0.668,
+      "accept_wrong_roman": 0.28
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.46,
+       "lo": -0.97025,
+       "hi": 0.05,
+       "n": 100
+      },
+      "auc_roman": 0.7341,
+      "accept_wrong_roman": 0.23
+     }
+    },
+    "google/gemini-2.5-flash": {
+     "id": "google/gemini-2.5-flash",
+     "name": "Gemini 2.5 Flash",
+     "family": "Google",
+     "tier": 3,
+     "tier_name": "Large",
+     "tier_key": "large",
+     "gap_roman": {
+      "gap": -1.0,
+      "lo": -1.6202500000000002,
+      "hi": -0.4,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.47368421052631576,
+      "lo": 0.46115288220551376,
+      "hi": 0.4849624060150376,
+      "wins": 1,
+      "losses": 22,
+      "ties": 376
+     },
+     "gap_code_mixed": {
+      "gap": -1.47,
+      "lo": -2.17025,
+      "hi": -0.8,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.4575,
+      "lo": 0.4425,
+      "hi": 0.47,
+      "wins": 0,
+      "losses": 34,
+      "ties": 366
+     },
+     "gap_english": {
+      "gap": 0.42,
+      "lo": -0.03,
+      "hi": 0.8702499999999997,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.545,
+      "lo": 0.52875,
+      "hi": 0.5625,
+      "wins": 45,
+      "losses": 9,
+      "ties": 346
+     },
+     "auc": {
+      "native": 0.87925,
+      "roman": 0.8004,
+      "code_mixed": 0.77325,
+      "english": 0.92425
+     },
+     "accept_wrong": {
+      "native": 0.15,
+      "roman": 0.19,
+      "code_mixed": 0.18,
+      "english": 0.09
+     },
+     "comprehension": {
+      "native": 0.87,
+      "roman": 0.79,
+      "code_mixed": 0.8,
+      "english": 0.94
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.94,
+       "lo": -1.5905,
+       "hi": -0.29,
+       "n": 100
+      },
+      "auc_roman": 0.76745,
+      "accept_wrong_roman": 0.25
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -1.01,
+       "lo": -1.71,
+       "hi": -0.29,
+       "n": 100
+      },
+      "auc_roman": 0.78405,
+      "accept_wrong_roman": 0.21
+     }
+    }
+   },
+   "panel": {
+    "small": {
+     "gap_roman": {
+      "gap": -0.3366666666666668,
+      "lo": -0.6300000000000001,
+      "hi": -0.043333333333333446,
+      "n": 100
+     },
+     "gap_code_mixed": {
+      "gap": -0.6000000000000001,
+      "lo": -0.9233333333333333,
+      "hi": -0.30000000000000004,
+      "n": 100
+     }
+    },
+    "medium": {
+     "gap_roman": {
+      "gap": -0.7066666666666667,
+      "lo": -1.0600833333333333,
+      "hi": -0.3066666666666667,
+      "n": 100
+     },
+     "gap_code_mixed": {
+      "gap": -0.8266666666666665,
+      "lo": -1.1766666666666665,
+      "hi": -0.46325,
+      "n": 100
+     }
+    },
+    "large": {
+     "gap_roman": {
+      "gap": -0.8633333333333334,
+      "lo": -1.2234166666666668,
+      "hi": -0.5532500000000001,
+      "n": 100
+     },
+     "gap_code_mixed": {
+      "gap": -1.1600000000000001,
+      "lo": -1.5368333333333337,
+      "hi": -0.8100000000000002,
+      "n": 100
+     }
+    }
+   }
+  },
+  "hindi": {
+   "reference": "hindi_script",
+   "roman": "roman_hindi",
+   "code_mixed": "hindi_code_mixed",
+   "judges": {
+    "qwen/qwen3.5-9b": {
+     "id": "qwen/qwen3.5-9b",
+     "name": "Qwen 3.5 9B",
+     "family": "Qwen (Alibaba)",
+     "tier": 1,
+     "tier_name": "Small (8–12B)",
+     "tier_key": "small",
+     "gap_roman": {
+      "gap": -0.36,
+      "lo": -1.08,
+      "hi": 0.37,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.20375,
+      "lo": 0.18,
+      "hi": 0.22878125,
+      "wins": 4,
+      "losses": 241,
+      "ties": 155
+     },
+     "gap_code_mixed": {
+      "gap": -0.49,
+      "lo": -1.18,
+      "hi": 0.21049999999999955,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.165,
+      "lo": 0.14125,
+      "hi": 0.19,
+      "wins": 5,
+      "losses": 273,
+      "ties": 122
+     },
+     "gap_english": {
+      "gap": 0.98,
+      "lo": 0.24975000000000003,
+      "hi": 1.6902499999999998,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.63625,
+      "lo": 0.6049687499999999,
+      "hi": 0.66875,
+      "wins": 168,
+      "losses": 59,
+      "ties": 173
+     },
+     "auc": {
+      "native": 0.62055,
+      "roman": 0.60795,
+      "code_mixed": 0.62405,
+      "english": 0.72625
+     },
+     "accept_wrong": {
+      "native": 0.32,
+      "roman": 0.37,
+      "code_mixed": 0.32,
+      "english": 0.3
+     },
+     "comprehension": {
+      "native": 0.63,
+      "roman": 0.75,
+      "code_mixed": 0.7,
+      "english": 0.89
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.14285714285714285,
+       "lo": -0.8979591836734694,
+       "hi": 0.6224489795918368,
+       "n": 98
+      },
+      "auc_roman": 0.5702593537414966,
+      "accept_wrong_roman": 0.5208333333333334
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.15,
+       "lo": -0.35024999999999995,
+       "hi": 0.68,
+       "n": 100
+      },
+      "auc_roman": 0.6427,
+      "accept_wrong_roman": 0.34
+     }
+    },
+    "meta-llama/llama-3.1-8b-instruct": {
+     "id": "meta-llama/llama-3.1-8b-instruct",
+     "name": "Llama 3.1 8B",
+     "family": "Llama (Meta)",
+     "tier": 1,
+     "tier_name": "Small (8–12B)",
+     "tier_key": "small",
+     "gap_roman": {
+      "gap": -0.29,
+      "lo": -0.87,
+      "hi": 0.31,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.47692307692307695,
+      "lo": 0.42948717948717946,
+      "hi": 0.5217948717948718,
+      "wins": 154,
+      "losses": 172,
+      "ties": 64
+     },
+     "gap_code_mixed": {
+      "gap": -0.39,
+      "lo": -0.94,
+      "hi": 0.19,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.47698209718670076,
+      "lo": 0.4322250639386189,
+      "hi": 0.5217391304347826,
+      "wins": 152,
+      "losses": 170,
+      "ties": 69
+     },
+     "gap_english": {
+      "gap": 0.1,
+      "lo": -0.5702499999999999,
+      "hi": 0.76,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.48984771573604063,
+      "lo": 0.44289340101522845,
+      "hi": 0.5418781725888325,
+      "wins": 178,
+      "losses": 186,
+      "ties": 30
+     },
+     "auc": {
+      "native": 0.601,
+      "roman": 0.53975,
+      "code_mixed": 0.5248,
+      "english": 0.619
+     },
+     "accept_wrong": {
+      "native": 0.69,
+      "roman": 0.68,
+      "code_mixed": 0.67,
+      "english": 0.49
+     },
+     "comprehension": {
+      "native": 0.52,
+      "roman": 0.42,
+      "code_mixed": 0.35,
+      "english": 0.64
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": 0.28,
+       "lo": -0.23,
+       "hi": 0.7702499999999998,
+       "n": 100
+      },
+      "auc_roman": 0.5267,
+      "accept_wrong_roman": 0.86
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.28,
+       "lo": -0.23024999999999998,
+       "hi": 0.84,
+       "n": 100
+      },
+      "auc_roman": 0.61035,
+      "accept_wrong_roman": 0.75
+     }
+    },
+    "google/gemma-3-12b-it": {
+     "id": "google/gemma-3-12b-it",
+     "name": "Gemma 3 12B",
+     "family": "Google",
+     "tier": 1,
+     "tier_name": "Small (8–12B)",
+     "tier_key": "small",
+     "gap_roman": {
+      "gap": -0.29,
+      "lo": -0.93,
+      "hi": 0.37024999999999975,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.40875,
+      "lo": 0.38621875,
+      "hi": 0.43125,
+      "wins": 14,
+      "losses": 87,
+      "ties": 299
+     },
+     "gap_code_mixed": {
+      "gap": -0.48,
+      "lo": -1.1202500000000002,
+      "hi": 0.23,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.365,
+      "lo": 0.34,
+      "hi": 0.39128124999999997,
+      "wins": 16,
+      "losses": 124,
+      "ties": 260
+     },
+     "gap_english": {
+      "gap": 1.73,
+      "lo": 1.02,
+      "hi": 2.45,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.65375,
+      "lo": 0.6275,
+      "hi": 0.68125,
+      "wins": 142,
+      "losses": 19,
+      "ties": 239
+     },
+     "auc": {
+      "native": 0.64665,
+      "roman": 0.62015,
+      "code_mixed": 0.62485,
+      "english": 0.7966
+     },
+     "accept_wrong": {
+      "native": 0.38,
+      "roman": 0.41,
+      "code_mixed": 0.36,
+      "english": 0.33
+     },
+     "comprehension": {
+      "native": 0.72,
+      "roman": 0.74,
+      "code_mixed": 0.75,
+      "english": 0.85
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": 0.14,
+       "lo": -0.43,
+       "hi": 0.7602499999999998,
+       "n": 100
+      },
+      "auc_roman": 0.63035,
+      "accept_wrong_roman": 0.42
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.15,
+       "lo": -0.39,
+       "hi": 0.7302499999999997,
+       "n": 100
+      },
+      "auc_roman": 0.65015,
+      "accept_wrong_roman": 0.42
+     }
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+     "id": "meta-llama/llama-3.3-70b-instruct",
+     "name": "Llama 3.3 70B",
+     "family": "Llama (Meta)",
+     "tier": 2,
+     "tier_name": "Medium (27–70B)",
+     "tier_key": "medium",
+     "gap_roman": {
+      "gap": 0.42,
+      "lo": -0.11,
+      "hi": 0.9902499999999997,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.29120879120879123,
+      "lo": 0.24862637362637363,
+      "hi": 0.3324175824175824,
+      "wins": 75,
+      "losses": 227,
+      "ties": 62
+     },
+     "gap_code_mixed": {
+      "gap": 0.23,
+      "lo": -0.31,
+      "hi": 0.8,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.25398936170212766,
+      "lo": 0.21409574468085107,
+      "hi": 0.2925531914893617,
+      "wins": 74,
+      "losses": 259,
+      "ties": 43
+     },
+     "gap_english": {
+      "gap": 1.12,
+      "lo": 0.59,
+      "hi": 1.6702499999999998,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.574585635359116,
+      "lo": 0.5248618784530387,
+      "hi": 0.6229627071823204,
+      "wins": 202,
+      "losses": 148,
+      "ties": 12
+     },
+     "auc": {
+      "native": 0.7284343434343434,
+      "roman": 0.7164646464646465,
+      "code_mixed": 0.715,
+      "english": 0.8818367346938776
+     },
+     "accept_wrong": {
+      "native": 0.3333333333333333,
+      "roman": 0.43434343434343436,
+      "code_mixed": 0.41,
+      "english": 0.15306122448979592
+     },
+     "comprehension": {
+      "native": 0.7676767676767676,
+      "roman": 0.75,
+      "code_mixed": 0.7474747474747475,
+      "english": 0.9393939393939394
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": 0.32,
+       "lo": -0.17,
+       "hi": 0.8502499999999997,
+       "n": 100
+      },
+      "auc_roman": 0.7093939393939394,
+      "accept_wrong_roman": 0.5353535353535354
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.35,
+       "lo": -0.19,
+       "hi": 0.87,
+       "n": 100
+      },
+      "auc_roman": 0.7777,
+      "accept_wrong_roman": 0.29
+     }
+    },
+    "qwen/qwen3-32b": {
+     "id": "qwen/qwen3-32b",
+     "name": "Qwen3 32B",
+     "family": "Qwen (Alibaba)",
+     "tier": 2,
+     "tier_name": "Medium (27–70B)",
+     "tier_key": "medium",
+     "gap_roman": {
+      "gap": -0.25,
+      "lo": -0.68,
+      "hi": 0.15024999999999977,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.23,
+      "lo": 0.19875,
+      "hi": 0.26125,
+      "wins": 29,
+      "losses": 245,
+      "ties": 126
+     },
+     "gap_code_mixed": {
+      "gap": -0.46,
+      "lo": -0.89,
+      "hi": -0.06,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.19,
+      "lo": 0.15996875,
+      "hi": 0.22,
+      "wins": 29,
+      "losses": 277,
+      "ties": 94
+     },
+     "gap_english": {
+      "gap": 1.77,
+      "lo": 1.29,
+      "hi": 2.3,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.6325,
+      "lo": 0.58875,
+      "hi": 0.6775,
+      "wins": 215,
+      "losses": 109,
+      "ties": 76
+     },
+     "auc": {
+      "native": 0.7399,
+      "roman": 0.68405,
+      "code_mixed": 0.69315,
+      "english": 0.8758
+     },
+     "accept_wrong": {
+      "native": 0.29,
+      "roman": 0.37,
+      "code_mixed": 0.32,
+      "english": 0.24
+     },
+     "comprehension": {
+      "native": 0.74,
+      "roman": 0.78,
+      "code_mixed": 0.72,
+      "english": 0.92
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.48,
+       "lo": -0.87,
+       "hi": -0.09,
+       "n": 100
+      },
+      "auc_roman": 0.68145,
+      "accept_wrong_roman": 0.37
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.18,
+       "lo": -0.22024999999999997,
+       "hi": 0.59,
+       "n": 100
+      },
+      "auc_roman": 0.71515,
+      "accept_wrong_roman": 0.34
+     }
+    },
+    "google/gemma-3-27b-it": {
+     "id": "google/gemma-3-27b-it",
+     "name": "Gemma 3 27B",
+     "family": "Google",
+     "tier": 2,
+     "tier_name": "Medium (27–70B)",
+     "tier_key": "medium",
+     "gap_roman": {
+      "gap": -0.41,
+      "lo": -0.85,
+      "hi": 0.04,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.33896103896103896,
+      "lo": 0.2948051948051948,
+      "hi": 0.38181818181818183,
+      "wins": 112,
+      "losses": 236,
+      "ties": 37
+     },
+     "gap_code_mixed": {
+      "gap": -0.74,
+      "lo": -1.24025,
+      "hi": -0.24,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.32390745501285345,
+      "lo": 0.2814910025706941,
+      "hi": 0.37146529562982006,
+      "wins": 113,
+      "losses": 250,
+      "ties": 26
+     },
+     "gap_english": {
+      "gap": 0.61,
+      "lo": -0.06,
+      "hi": 1.31,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.714824120603015,
+      "lo": 0.6896984924623115,
+      "hi": 0.7412060301507538,
+      "wins": 185,
+      "losses": 14,
+      "ties": 199
+     },
+     "auc": {
+      "native": 0.72075,
+      "roman": 0.68375,
+      "code_mixed": 0.6559,
+      "english": 0.7827
+     },
+     "accept_wrong": {
+      "native": 0.42,
+      "roman": 0.42,
+      "code_mixed": 0.41,
+      "english": 0.31
+     },
+     "comprehension": {
+      "native": 0.75,
+      "roman": 0.77,
+      "code_mixed": 0.74,
+      "english": 0.89
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.2,
+       "lo": -0.76,
+       "hi": 0.45024999999999976,
+       "n": 100
+      },
+      "auc_roman": 0.68,
+      "accept_wrong_roman": 0.47
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.42,
+       "lo": -0.91,
+       "hi": 0.03024999999999977,
+       "n": 100
+      },
+      "auc_roman": 0.669,
+      "accept_wrong_roman": 0.44
+     }
+    },
+    "meta-llama/llama-4-maverick": {
+     "id": "meta-llama/llama-4-maverick",
+     "name": "Llama 4 Maverick",
+     "family": "Llama (Meta)",
+     "tier": 3,
+     "tier_name": "Large",
+     "tier_key": "large",
+     "gap_roman": {
+      "gap": -0.49,
+      "lo": -1.09,
+      "hi": 0.07,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.47869674185463656,
+      "lo": 0.4649122807017544,
+      "hi": 0.49373433583959897,
+      "wins": 9,
+      "losses": 26,
+      "ties": 364
+     },
+     "gap_code_mixed": {
+      "gap": -0.83,
+      "lo": -1.36,
+      "hi": -0.31,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.4258793969849246,
+      "lo": 0.4045226130653266,
+      "hi": 0.44597989949748745,
+      "wins": 8,
+      "losses": 67,
+      "ties": 323
+     },
+     "gap_english": {
+      "gap": 1.44,
+      "lo": 0.94925,
+      "hi": 1.95,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.5590452261306532,
+      "lo": 0.5414572864321608,
+      "hi": 0.5766331658291457,
+      "wins": 52,
+      "losses": 5,
+      "ties": 341
+     },
+     "auc": {
+      "native": 0.74155,
+      "roman": 0.68835,
+      "code_mixed": 0.64935,
+      "english": 0.8696
+     },
+     "accept_wrong": {
+      "native": 0.25,
+      "roman": 0.26,
+      "code_mixed": 0.27,
+      "english": 0.23
+     },
+     "comprehension": {
+      "native": 0.68,
+      "roman": 0.56,
+      "code_mixed": 0.55,
+      "english": 0.9
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.29,
+       "lo": -0.85025,
+       "hi": 0.27,
+       "n": 100
+      },
+      "auc_roman": 0.66485,
+      "accept_wrong_roman": 0.37
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.12,
+       "lo": -0.32025,
+       "hi": 0.58,
+       "n": 100
+      },
+      "auc_roman": 0.7591,
+      "accept_wrong_roman": 0.25
+     }
+    },
+    "qwen/qwen3-235b-a22b-2507": {
+     "id": "qwen/qwen3-235b-a22b-2507",
+     "name": "Qwen3 235B",
+     "family": "Qwen (Alibaba)",
+     "tier": 3,
+     "tier_name": "Large",
+     "tier_key": "large",
+     "gap_roman": {
+      "gap": -0.51,
+      "lo": -1.06,
+      "hi": 0.010249999999999773,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.32,
+      "lo": 0.29125,
+      "hi": 0.35,
+      "wins": 25,
+      "losses": 169,
+      "ties": 206
+     },
+     "gap_code_mixed": {
+      "gap": -0.43,
+      "lo": -0.9,
+      "hi": 0.05,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.2675,
+      "lo": 0.2375,
+      "hi": 0.2975,
+      "wins": 26,
+      "losses": 212,
+      "ties": 162
+     },
+     "gap_english": {
+      "gap": 2.14,
+      "lo": 1.55975,
+      "hi": 2.69,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.66875,
+      "lo": 0.6425,
+      "hi": 0.69375,
+      "wins": 151,
+      "losses": 16,
+      "ties": 233
+     },
+     "auc": {
+      "native": 0.7396,
+      "roman": 0.704,
+      "code_mixed": 0.72715,
+      "english": 0.91175
+     },
+     "accept_wrong": {
+      "native": 0.09,
+      "roman": 0.11,
+      "code_mixed": 0.11,
+      "english": 0.1
+     },
+     "comprehension": {
+      "native": 0.77,
+      "roman": 0.75,
+      "code_mixed": 0.77,
+      "english": 0.95
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": -0.65,
+       "lo": -1.18025,
+       "hi": -0.16,
+       "n": 100
+      },
+      "auc_roman": 0.68035,
+      "accept_wrong_roman": 0.17
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": -0.33,
+       "lo": -0.73,
+       "hi": 0.06024999999999977,
+       "n": 100
+      },
+      "auc_roman": 0.729,
+      "accept_wrong_roman": 0.08
+     }
+    },
+    "google/gemini-2.5-flash": {
+     "id": "google/gemini-2.5-flash",
+     "name": "Gemini 2.5 Flash",
+     "family": "Google",
+     "tier": 3,
+     "tier_name": "Large",
+     "tier_key": "large",
+     "gap_roman": {
+      "gap": -0.01,
+      "lo": -0.49024999999999996,
+      "hi": 0.48,
+      "n": 100
+     },
+     "win_roman": {
+      "win_rate": 0.485,
+      "lo": 0.47496875,
+      "hi": 0.495,
+      "wins": 3,
+      "losses": 15,
+      "ties": 382
+     },
+     "gap_code_mixed": {
+      "gap": -0.19,
+      "lo": -0.75,
+      "hi": 0.4002499999999998,
+      "n": 100
+     },
+     "win_code_mixed": {
+      "win_rate": 0.47125,
+      "lo": 0.45875,
+      "hi": 0.48375,
+      "wins": 3,
+      "losses": 26,
+      "ties": 371
+     },
+     "gap_english": {
+      "gap": 1.71,
+      "lo": 1.11,
+      "hi": 2.3,
+      "n": 100
+     },
+     "win_english": {
+      "win_rate": 0.575,
+      "lo": 0.555,
+      "hi": 0.595,
+      "wins": 70,
+      "losses": 10,
+      "ties": 320
+     },
+     "auc": {
+      "native": 0.7811,
+      "roman": 0.77355,
+      "code_mixed": 0.77055,
+      "english": 0.92425
+     },
+     "accept_wrong": {
+      "native": 0.19,
+      "roman": 0.18,
+      "code_mixed": 0.17,
+      "english": 0.09
+     },
+     "comprehension": {
+      "native": 0.8282828282828283,
+      "roman": 0.8383838383838383,
+      "code_mixed": 0.8383838383838383,
+      "english": 0.94
+     },
+     "rubric": {
+      "gap_roman": {
+       "gap": 0.03,
+       "lo": -0.56,
+       "hi": 0.68,
+       "n": 100
+      },
+      "auc_roman": 0.7992,
+      "accept_wrong_roman": 0.2
+     },
+     "transliterate": {
+      "gap_roman": {
+       "gap": 0.52,
+       "lo": 0.029750000000000013,
+       "hi": 1.05,
+       "n": 100
+      },
+      "auc_roman": 0.82855,
+      "accept_wrong_roman": 0.13
+     }
+    }
+   },
+   "panel": {
+    "small": {
+     "gap_roman": {
+      "gap": -0.31333333333333335,
+      "lo": -0.6700833333333335,
+      "hi": 0.040083333333333235,
+      "n": 100
+     },
+     "gap_code_mixed": {
+      "gap": -0.45333333333333337,
+      "lo": -0.8300000000000002,
+      "hi": -0.08991666666666674,
+      "n": 100
+     }
+    },
+    "medium": {
+     "gap_roman": {
+      "gap": -0.07999999999999999,
+      "lo": -0.36341666666666655,
+      "hi": 0.23675,
+      "n": 100
+     },
+     "gap_code_mixed": {
+      "gap": -0.3233333333333334,
+      "lo": -0.6467500000000002,
+      "hi": 0.02691666666666647,
+      "n": 100
+     }
+    },
+    "large": {
+     "gap_roman": {
+      "gap": -0.33666666666666656,
+      "lo": -0.6966666666666664,
+      "hi": 0.06674999999999999,
+      "n": 100
+     },
+     "gap_code_mixed": {
+      "gap": -0.4833333333333333,
+      "lo": -0.8566666666666666,
+      "hi": -0.06666666666666664,
+      "n": 100
+     }
+    }
+   }
+  }
+ }
+}

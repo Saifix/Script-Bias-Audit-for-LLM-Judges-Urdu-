@@ -135,13 +135,17 @@ export function useApi<T>(path: string | null, pollMs?: number) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const alive = useRef(true);
+  const seq = useRef(0);
   const load = useCallback(async () => {
     if (!path) return;
+    // only the newest request may set state: after a switch (e.g. Urdu -> Hindi) a slower reply for the old path
+    // must not overwrite the new one
+    const mine = ++seq.current;
     try {
       const d = await api<T>(path);
-      if (alive.current) { setData(d); setError(null); }
+      if (alive.current && mine === seq.current) { setData(d); setError(null); }
     } catch (e) {
-      if (alive.current) setError((e as Error).message);
+      if (alive.current && mine === seq.current) setError((e as Error).message);
     }
   }, [path]);
   useEffect(() => {

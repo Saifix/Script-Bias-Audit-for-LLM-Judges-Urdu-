@@ -16,6 +16,7 @@ export default function HomePage() {
       <div className="tile crux" style={{ marginBottom: 24 }}>
         <p className="eyebrow" style={{ marginBottom: 6 }}>What we found</p>
         <p className="crux-text">AI judges are <b>not</b> fair to Roman Urdu: the same correct answer gets <b>0.6–1.3 points lower</b> (out of 10) in Roman Urdu or English-mixed text, mistakes slip through more often, and <b>bigger, smarter models do not fix it</b>. Converting the text to Urdu script first is the best fix we found.</p>
+        <p className="muted" style={{ marginTop: 0 }}>The same test in <b>Hindi</b> came out differently: Roman Hindi is scored almost as fairly as Hindi script and understood just as well — though judges still prefer the Hindi-script version side by side. The bias follows how familiar a script is to the model.</p>
         <Link href="/findings" className="btn secondary small">Read the full findings →</Link>
       </div>
       <h2 className="section" style={{ marginTop: 0 }}>Latest numbers</h2>
