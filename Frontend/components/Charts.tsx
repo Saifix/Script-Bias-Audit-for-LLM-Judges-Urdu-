@@ -2,7 +2,7 @@
 // Small bar charts (Recharts). Neutral greys: two lightness steps (ΔE ≈ 30, ≥ 3:1 contrast) plus legend + table, never colour alone.
 import { useEffect, useState, type ReactNode } from "react";
 import { Bar, BarChart, CartesianGrid, ErrorBar, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { label, type CompRow, type PairRow, type PointRow } from "../lib/api";
+import { label, langOfReference, type CompRow, type PairRow, type PointRow } from "../lib/api";
 
 const LIGHT = { s1: "#3A3A3C", s2: "#8E8E93", ink: "#1D1D1F", ink2: "#6E6E73", grid: "#E5E5EA", tip: "#FFFFFF" };
 const DARK = { s1: "#E5E5EA", s2: "#8E8E93", ink: "#F5F5F7", ink2: "#A1A1A6", grid: "#38383A", tip: "#2C2C2E" };
@@ -148,7 +148,7 @@ export function WinRateChart({ rows, reference = "urdu_script" }: { rows: PairRo
 }
 
 export function AccuracyChart({ rows, reference = "urdu_script" }: { rows: CompRow[]; reference?: string }) {
-  const roman = reference === "hindi_script" ? "roman_hindi" : "roman_translit";
+  const roman = langOfReference(reference).roman;
   const data = rows.map((r) => ({ name: label(r.condition), acc: r.accuracy === null ? null : r.accuracy * 100 }));
   return (
     <Frame title="Comprehension accuracy" sub="The judge answers the multiple-choice question itself. 25% = chance."

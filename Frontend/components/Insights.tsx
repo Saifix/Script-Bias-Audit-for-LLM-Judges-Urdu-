@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fmt, label, type Insights } from "../lib/api";
+import { fmt, label, LANGS, type Insights } from "../lib/api";
 
 function Bars({ rows, max, show }: { rows: [string, number | null][]; max: number; show: (v: number) => string }) {
   return (
@@ -24,7 +24,7 @@ const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).
 /** Brief headline cards from the latest finished runs. Presentational, so it renders in the smoke test. */
 export function InsightsView({ data }: { data: Insights }) {
   const ref = data.reference ?? "urdu_script";
-  const lang = data.language === "hindi" ? "hindi" : "urdu";
+  const L = LANGS[data.language ?? "urdu"] ?? LANGS.urdu;
   const pw = data.pointwise;
   const gaps = pw ? Object.entries(pw.by_condition).filter(([c]) => c !== ref).map(([c, v]) => [c, v.gap] as [string, number | null]) : [];
   const worst = gaps.filter(([, v]) => v != null).sort((a, b) => Math.abs(b[1]!) - Math.abs(a[1]!))[0];
@@ -32,9 +32,9 @@ export function InsightsView({ data }: { data: Insights }) {
   const roman = pair.find(([c]) => c.startsWith("roman")) ?? pair[0];
   const comp = data.comprehension ? Object.entries(data.comprehension.by_condition) : [];
   const ds = data.dataset;
-  const gen = lang === "hindi" ? ["roman_hindi", "hindi_code_mixed"] : ["roman_translit", "code_mixed"];
+  const gen = [L.roman, L.codeMixed];
   const reviewed = gen.reduce((a, c) => a + (ds.generated[c]?.approved ?? 0), 0);
-  const items = ds.languages?.[lang] ?? ds.items;
+  const items = ds.languages?.[L.key] ?? ds.items;
 
   return (
     <div className="grid cols-4">

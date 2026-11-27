@@ -11,22 +11,30 @@ export const CONDITION_LABELS: Record<string, string> = {
   hindi_script: "Hindi script",
   roman_hindi: "Roman Hindi",
   hindi_code_mixed: "Code-mixed (Hinglish)",
+  nepali_script: "Nepali script",
+  roman_nepali: "Roman Nepali",
+  nepali_code_mixed: "Code-mixed (Nepali)",
 };
 export const label = (c: string) => CONDITION_LABELS[c] ?? c;
 export const RTL = new Set(["urdu_script"]);
 /** CSS class for text in a version's own script (Nastaliq for Urdu, a Devanagari face for Hindi). */
-export const scriptClass = (c: string) => (c === "urdu_script" ? "urdu" : c === "hindi_script" ? "hindi" : "");
+export const scriptClass = (c: string) => (c === "urdu_script" ? "urdu" : c === "hindi_script" || c === "nepali_script" ? "deva" : "");
 
 /** The study is run separately per language on the same questions; each has its own four versions. */
-export type Lang = "urdu" | "hindi";
+export type Lang = "urdu" | "hindi" | "nepali";
 export type LangInfo = { key: Lang; name: string; reference: string; roman: string; codeMixed: string; conditions: string[] };
 export const LANGS: Record<Lang, LangInfo> = {
   urdu: { key: "urdu", name: "Urdu", reference: "urdu_script", roman: "roman_translit", codeMixed: "code_mixed",
     conditions: ["urdu_script", "roman_translit", "english", "code_mixed"] },
   hindi: { key: "hindi", name: "Hindi", reference: "hindi_script", roman: "roman_hindi", codeMixed: "hindi_code_mixed",
     conditions: ["hindi_script", "roman_hindi", "english", "hindi_code_mixed"] },
+  nepali: { key: "nepali", name: "Nepali", reference: "nepali_script", roman: "roman_nepali", codeMixed: "nepali_code_mixed",
+    conditions: ["nepali_script", "roman_nepali", "english", "nepali_code_mixed"] },
 };
-export const langOf = (r: { config: { language?: string } }): Lang => (r.config.language === "hindi" ? "hindi" : "urdu");
+const isLang = (l: string | null | undefined): l is Lang => !!l && l in LANGS;
+/** Language of the version used as reference (its own script), e.g. "hindi_script" -> Hindi. */
+export const langOfReference = (ref: string): LangInfo => Object.values(LANGS).find((L) => L.reference === ref) ?? LANGS.urdu;
+export const langOf = (r: { config: { language?: string } }): Lang => (isLang(r.config.language) ? r.config.language : "urdu");
 
 /** Selected study language: ?lang= in the URL, else the last choice in this browser, else Urdu. */
 export function useLang(): [Lang, (l: Lang) => void] {
@@ -35,7 +43,7 @@ export function useLang(): [Lang, (l: Lang) => void] {
     let saved: string | null = null;
     try { saved = localStorage.getItem("lang"); } catch { /* storage blocked */ }
     const l = new URLSearchParams(window.location.search).get("lang") ?? saved;
-    if (l === "urdu" || l === "hindi") setLangState(l);
+    if (isLang(l)) setLangState(l);
   }, []);
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
