@@ -1,9 +1,11 @@
 """Run several experiment rounds on the live platform, with cost and health guards.
 
-    python3 run_rounds.py BASE ENV_PATH [LANGUAGE]
+    python3 run_rounds.py BASE ENV_PATH [LANGUAGE] [N_ITEMS]
 
 LANGUAGE is urdu (default) or hindi. Each language has its own rounds; runs are tagged with the language, so Urdu and
-Hindi runs are never reused for each other or listed together.
+Hindi runs are never reused for each other or listed together. N_ITEMS limits the main experiments (comprehension,
+scores, head-to-head and the fixes) to the first N questions of the sample; screening (20) and repeats (50) keep their
+own subsets. The Hindi study used N_ITEMS=100.
 """
 import http.cookiejar
 import json
@@ -14,6 +16,7 @@ import urllib.request
 
 BASE, ENV = sys.argv[1], sys.argv[2]
 LANGUAGE = sys.argv[3] if len(sys.argv) > 3 else "urdu"
+N_ITEMS = int(sys.argv[4]) if len(sys.argv) > 4 else None
 BUDGET_STOP = 28.0          # stop before starting anything new past this; the backend hard-caps all spend at $30
 MAX_AVG_COMPLETION = 40     # a judge replying with more tokens than this is "thinking" -> too costly, stop
 MAX_UNPARSEABLE = 0.10      # share of unreadable replies in screening -> stop
@@ -91,12 +94,15 @@ def start(body):
         c = r["config"]
         if (r["type"] == body["type"] and c["flags"] == flags and c.get("label", "Round 1") == body["label"]
                 and c.get("language", "urdu") == LANGUAGE
+                and (not N_ITEMS or body["type"] in ("screening", "repeats") or c["n_items"] == N_ITEMS)
                 and int(c.get("replicate", 0)) == body["replicate"] and sorted(c["judges"]) == sorted(body["judges"])
                 ):
             log(f"reusing #{r['id']} {body['type']} {flags} ({r['status']} {r['done']}/{r['total']})")
             if r["status"] in ("created", "stopped", "interrupted", "failed"):
                 call(f"/api/runs/{r['id']}/start", {}, run_pw=True)
             return r["id"]
+    if N_ITEMS and body["type"] not in ("screening", "repeats"):
+        body = {**body, "n_items": N_ITEMS}
     s = spend()
     if s > BUDGET_STOP:
         stop(f"spend ${s:.2f} is over the ${BUDGET_STOP} guard; not starting {body['type']}")
