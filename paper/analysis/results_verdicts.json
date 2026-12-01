@@ -1,0 +1,1212 @@
+{
+ "_meta": {
+  "what": "Pass/fail verdicts (score >= 7) from baseline pointwise runs, first score of each answer. acc = verdict accuracy per condition; cohen = Cohen's kappa vs the native script; agree = raw agreement; fleiss_all = Fleiss' kappa across the four conditions.",
+  "script": "Backend/scripts/verdict_agreement.py",
+  "all_items": "300 questions (Urdu) / 100 (Hindi, Nepali)",
+  "first_100": "the same first 100 questions for all three languages"
+ },
+ "all_items": {
+  "urdu": {
+   "qwen/qwen3.5-9b": {
+    "run": 3,
+    "cohen": {
+     "roman_translit": 0.468897600472879,
+     "english": 0.48153599143698156,
+     "code_mixed": 0.4218178977732399
+    },
+    "agree": {
+     "roman_translit": 0.7345575959933222,
+     "english": 0.7416666666666667,
+     "code_mixed": 0.7111853088480802
+    },
+    "acc": {
+     "urdu_script": 0.6566666666666666,
+     "roman_translit": 0.5876460767946577,
+     "english": 0.7583333333333333,
+     "code_mixed": 0.5709515859766278
+    },
+    "fleiss_all": 0.4691481534117737,
+    "fleiss_n": 598,
+    "fleiss_native_roman": 0.4681130890052355
+   },
+   "meta-llama/llama-3.1-8b-instruct": {
+    "run": 3,
+    "cohen": {
+     "roman_translit": 0.15841584158415845,
+     "english": 0.2059752785322323,
+     "code_mixed": 0.14961677329448286
+    },
+    "agree": {
+     "roman_translit": 0.7166666666666667,
+     "english": 0.6816666666666666,
+     "code_mixed": 0.7016666666666667
+    },
+    "acc": {
+     "urdu_script": 0.5466666666666666,
+     "roman_translit": 0.5366666666666666,
+     "english": 0.6616666666666666,
+     "code_mixed": 0.5183333333333333
+    },
+    "fleiss_all": 0.21622585374111472,
+    "fleiss_n": 600,
+    "fleiss_native_roman": 0.15100464450400378
+   },
+   "google/gemma-3-12b-it": {
+    "run": 3,
+    "cohen": {
+     "roman_translit": 0.430695218539161,
+     "english": 0.6005748447919061,
+     "code_mixed": 0.44928834941287377
+    },
+    "agree": {
+     "roman_translit": 0.7295492487479132,
+     "english": 0.8063439065108514,
+     "code_mixed": 0.7362270450751253
+    },
+    "acc": {
+     "urdu_script": 0.7083333333333334,
+     "roman_translit": 0.6143572621035058,
+     "english": 0.8013355592654424,
+     "code_mixed": 0.6076794657762938
+    },
+    "fleiss_all": 0.4922232050715,
+    "fleiss_n": 599,
+    "fleiss_native_roman": 0.4301536220990322
+   },
+   "qwen/qwen3-32b": {
+    "run": 22,
+    "cohen": {
+     "roman_translit": 0.4289721498697655,
+     "english": 0.5364772269246272,
+     "code_mixed": 0.3999999999999999
+    },
+    "agree": {
+     "roman_translit": 0.715,
+     "english": 0.77,
+     "code_mixed": 0.7
+    },
+    "acc": {
+     "urdu_script": 0.7233333333333334,
+     "roman_translit": 0.635,
+     "english": 0.86,
+     "code_mixed": 0.62
+    },
+    "fleiss_all": 0.4600825338231947,
+    "fleiss_n": 600,
+    "fleiss_native_roman": 0.4288434079009995
+   },
+   "meta-llama/llama-3.3-70b-instruct": {
+    "run": 22,
+    "cohen": {
+     "roman_translit": 0.43732312202710394,
+     "english": 0.5841577418769286,
+     "code_mixed": 0.4213250641063867
+    },
+    "agree": {
+     "roman_translit": 0.7378964941569283,
+     "english": 0.7936241610738255,
+     "code_mixed": 0.7295492487479132
+    },
+    "acc": {
+     "urdu_script": 0.7562604340567612,
+     "roman_translit": 0.6133333333333333,
+     "english": 0.8944723618090452,
+     "code_mixed": 0.6216666666666667
+    },
+    "fleiss_all": 0.4770928549480332,
+    "fleiss_n": 596,
+    "fleiss_native_roman": 0.432184636749234
+   },
+   "google/gemma-3-27b-it": {
+    "run": 22,
+    "cohen": {
+     "roman_translit": 0.47306791569086654,
+     "english": 0.591252576139226,
+     "code_mixed": 0.4787480497376011
+    },
+    "agree": {
+     "roman_translit": 0.755,
+     "english": 0.8016666666666666,
+     "code_mixed": 0.755
+    },
+    "acc": {
+     "urdu_script": 0.6933333333333334,
+     "roman_translit": 0.5983333333333334,
+     "english": 0.7683333333333333,
+     "code_mixed": 0.615
+    },
+    "fleiss_all": 0.5228413425562574,
+    "fleiss_n": 600,
+    "fleiss_native_roman": 0.47299077733860345
+   },
+   "qwen/qwen3-235b-a22b-2507": {
+    "run": 36,
+    "cohen": {
+     "roman_translit": 0.49773627617430666,
+     "english": 0.7127019536267152,
+     "code_mixed": 0.4733121244255922
+    },
+    "agree": {
+     "roman_translit": 0.7633333333333333,
+     "english": 0.8583333333333333,
+     "code_mixed": 0.7516666666666667
+    },
+    "acc": {
+     "urdu_script": 0.7733333333333333,
+     "roman_translit": 0.64,
+     "english": 0.8916666666666667,
+     "code_mixed": 0.6216666666666667
+    },
+    "fleiss_all": 0.5310544842184016,
+    "fleiss_n": 600,
+    "fleiss_native_roman": 0.49511111111111106
+   },
+   "meta-llama/llama-4-maverick": {
+    "run": 36,
+    "cohen": {
+     "roman_translit": 0.46213063502201895,
+     "english": 0.7241997869835752,
+     "code_mixed": 0.4320269954228058
+    },
+    "agree": {
+     "roman_translit": 0.7333333333333333,
+     "english": 0.8633333333333333,
+     "code_mixed": 0.7166666666666667
+    },
+    "acc": {
+     "urdu_script": 0.785,
+     "roman_translit": 0.6583333333333333,
+     "english": 0.845,
+     "code_mixed": 0.6583333333333333
+    },
+    "fleiss_all": 0.5390209790209772,
+    "fleiss_n": 600,
+    "fleiss_native_roman": 0.4619799139167861
+   },
+   "google/gemini-2.5-flash": {
+    "run": 36,
+    "cohen": {
+     "roman_translit": 0.7161936560934891,
+     "english": 0.7832610870290098,
+     "code_mixed": 0.6693607641440117
+    },
+    "agree": {
+     "roman_translit": 0.8583333333333333,
+     "english": 0.8916666666666667,
+     "code_mixed": 0.835
+    },
+    "acc": {
+     "urdu_script": 0.85,
+     "roman_translit": 0.8016666666666666,
+     "english": 0.915,
+     "code_mixed": 0.775
+    },
+    "fleiss_all": 0.7253051487872402,
+    "fleiss_n": 600,
+    "fleiss_native_roman": 0.7159082996554691
+   }
+  },
+  "hindi": {
+   "qwen/qwen3.5-9b": {
+    "run": 45,
+    "cohen": {
+     "roman_hindi": 0.5192307692307693,
+     "english": 0.5508982035928144,
+     "hindi_code_mixed": 0.5480112494977903
+    },
+    "agree": {
+     "roman_hindi": 0.76,
+     "english": 0.775,
+     "hindi_code_mixed": 0.775
+    },
+    "acc": {
+     "hindi_script": 0.66,
+     "roman_hindi": 0.61,
+     "english": 0.725,
+     "hindi_code_mixed": 0.625
+    },
+    "fleiss_all": 0.542773230540746,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.5192307692307693
+   },
+   "meta-llama/llama-3.1-8b-instruct": {
+    "run": 45,
+    "cohen": {
+     "roman_hindi": 0.18772563176895327,
+     "english": 0.2206303724928368,
+     "hindi_code_mixed": 0.3259268505804518
+    },
+    "agree": {
+     "roman_hindi": 0.685,
+     "english": 0.66,
+     "hindi_code_mixed": 0.73
+    },
+    "acc": {
+     "hindi_script": 0.565,
+     "roman_hindi": 0.54,
+     "english": 0.635,
+     "hindi_code_mixed": 0.525
+    },
+    "fleiss_all": 0.28938506570466405,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.18644067796610186
+   },
+   "google/gemma-3-12b-it": {
+    "run": 45,
+    "cohen": {
+     "roman_hindi": 0.6194291437155734,
+     "english": 0.4542698332491157,
+     "hindi_code_mixed": 0.6405391912131801
+    },
+    "agree": {
+     "roman_hindi": 0.81,
+     "english": 0.73,
+     "hindi_code_mixed": 0.82
+    },
+    "acc": {
+     "hindi_script": 0.645,
+     "roman_hindi": 0.605,
+     "english": 0.775,
+     "hindi_code_mixed": 0.625
+    },
+    "fleiss_all": 0.5648280652423154,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6193910256410258
+   },
+   "qwen/qwen3-32b": {
+    "run": 53,
+    "cohen": {
+     "roman_hindi": 0.6302218668798719,
+     "english": 0.5407806728561446,
+     "hindi_code_mixed": 0.5997998999499751
+    },
+    "agree": {
+     "roman_hindi": 0.815,
+     "english": 0.77,
+     "hindi_code_mixed": 0.8
+    },
+    "acc": {
+     "hindi_script": 0.705,
+     "roman_hindi": 0.66,
+     "english": 0.845,
+     "hindi_code_mixed": 0.655
+    },
+    "fleiss_all": 0.5875884149077609,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6297686053783613
+   },
+   "meta-llama/llama-3.3-70b-instruct": {
+    "run": 53,
+    "cohen": {
+     "roman_hindi": 0.6112482006991568,
+     "english": 0.6232101318170069,
+     "hindi_code_mixed": 0.5922131147540984
+    },
+    "agree": {
+     "roman_hindi": 0.8090452261306532,
+     "english": 0.8121827411167513,
+     "hindi_code_mixed": 0.7989949748743719
+    },
+    "acc": {
+     "hindi_script": 0.7085427135678392,
+     "roman_hindi": 0.6683417085427136,
+     "english": 0.8585858585858586,
+     "hindi_code_mixed": 0.67
+    },
+    "fleiss_all": 0.6000618627213933,
+    "fleiss_n": 197,
+    "fleiss_native_roman": 0.6098039215686274
+   },
+   "google/gemma-3-27b-it": {
+    "run": 53,
+    "cohen": {
+     "roman_hindi": 0.657035959260029,
+     "english": 0.5682121928652206,
+     "hindi_code_mixed": 0.6093348411637711
+    },
+    "agree": {
+     "roman_hindi": 0.835,
+     "english": 0.79,
+     "hindi_code_mixed": 0.81
+    },
+    "acc": {
+     "hindi_script": 0.685,
+     "roman_hindi": 0.67,
+     "english": 0.755,
+     "hindi_code_mixed": 0.655
+    },
+    "fleiss_all": 0.621676563419462,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6569557420930897
+   },
+   "qwen/qwen3-235b-a22b-2507": {
+    "run": 61,
+    "cohen": {
+     "roman_hindi": 0.6400719856028794,
+     "english": 0.6011454285129885,
+     "hindi_code_mixed": 0.656642197489936
+    },
+    "agree": {
+     "roman_hindi": 0.85,
+     "english": 0.805,
+     "hindi_code_mixed": 0.855
+    },
+    "acc": {
+     "hindi_script": 0.725,
+     "roman_hindi": 0.665,
+     "english": 0.87,
+     "hindi_code_mixed": 0.68
+    },
+    "fleiss_all": 0.5974842767295601,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6393797331410024
+   },
+   "meta-llama/llama-4-maverick": {
+    "run": 61,
+    "cohen": {
+     "roman_hindi": 0.5168595873175642,
+     "english": 0.6817503729487817,
+     "hindi_code_mixed": 0.5566750629722922
+    },
+    "agree": {
+     "roman_hindi": 0.76,
+     "english": 0.84,
+     "hindi_code_mixed": 0.78
+    },
+    "acc": {
+     "hindi_script": 0.725,
+     "roman_hindi": 0.675,
+     "english": 0.825,
+     "hindi_code_mixed": 0.655
+    },
+    "fleiss_all": 0.5854125395989539,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.5160802500252043
+   },
+   "google/gemini-2.5-flash": {
+    "run": 61,
+    "cohen": {
+     "roman_hindi": 0.7477804681194512,
+     "english": 0.7102318145483613,
+     "hindi_code_mixed": 0.7374798061389337
+    },
+    "agree": {
+     "roman_hindi": 0.875,
+     "english": 0.855,
+     "hindi_code_mixed": 0.87
+    },
+    "acc": {
+     "hindi_script": 0.77,
+     "roman_hindi": 0.765,
+     "english": 0.915,
+     "hindi_code_mixed": 0.77
+    },
+    "fleiss_all": 0.7318248481039179,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.7477232018971215
+   }
+  },
+  "nepali": {
+   "qwen/qwen3.5-9b": {
+    "run": 69,
+    "cohen": {
+     "roman_nepali": 0.341495698213104,
+     "english": 0.5490981963927856,
+     "nepali_code_mixed": 0.33399602385685895
+    },
+    "agree": {
+     "roman_nepali": 0.6733668341708543,
+     "english": 0.775,
+     "nepali_code_mixed": 0.665
+    },
+    "acc": {
+     "nepali_script": 0.67,
+     "roman_nepali": 0.5025125628140703,
+     "english": 0.725,
+     "nepali_code_mixed": 0.535
+    },
+    "fleiss_all": 0.38929778856935593,
+    "fleiss_n": 199,
+    "fleiss_native_roman": 0.33538856775851006
+   },
+   "meta-llama/llama-3.1-8b-instruct": {
+    "run": 69,
+    "cohen": {
+     "roman_nepali": 0.11978113476864496,
+     "english": 0.22580645161290336,
+     "nepali_code_mixed": 0.1796356617203523
+    },
+    "agree": {
+     "roman_nepali": 0.63,
+     "english": 0.67,
+     "nepali_code_mixed": 0.66
+    },
+    "acc": {
+     "nepali_script": 0.565,
+     "roman_nepali": 0.525,
+     "english": 0.635,
+     "nepali_code_mixed": 0.525
+    },
+    "fleiss_all": 0.1870845204178529,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.09213593424119759
+   },
+   "google/gemma-3-12b-it": {
+    "run": 69,
+    "cohen": {
+     "roman_nepali": 0.4108248452166966,
+     "english": 0.5157634452915724,
+     "nepali_code_mixed": 0.3401615127043531
+    },
+    "agree": {
+     "roman_nepali": 0.705,
+     "english": 0.765,
+     "nepali_code_mixed": 0.665
+    },
+    "acc": {
+     "nepali_script": 0.64,
+     "roman_nepali": 0.575,
+     "english": 0.775,
+     "nepali_code_mixed": 0.545
+    },
+    "fleiss_all": 0.40971503700777284,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.4074966734453064
+   },
+   "qwen/qwen3-32b": {
+    "run": 77,
+    "cohen": {
+     "roman_nepali": 0.36014625228519204,
+     "english": 0.5312340772444717,
+     "nepali_code_mixed": 0.27
+    },
+    "agree": {
+     "roman_nepali": 0.685,
+     "english": 0.77,
+     "nepali_code_mixed": 0.635
+    },
+    "acc": {
+     "nepali_script": 0.705,
+     "roman_nepali": 0.55,
+     "english": 0.845,
+     "nepali_code_mixed": 0.59
+    },
+    "fleiss_all": 0.37308829849086117,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.3600000000000001
+   },
+   "meta-llama/llama-3.3-70b-instruct": {
+    "run": 77,
+    "cohen": {
+     "roman_nepali": 0.3497757847533631,
+     "english": 0.3781278962001854,
+     "nepali_code_mixed": 0.31914893617021284
+    },
+    "agree": {
+     "roman_nepali": 0.71,
+     "english": 0.6919191919191919,
+     "nepali_code_mixed": 0.68
+    },
+    "acc": {
+     "nepali_script": 0.69,
+     "roman_nepali": 0.56,
+     "english": 0.8585858585858586,
+     "nepali_code_mixed": 0.56
+    },
+    "fleiss_all": 0.3138251788172865,
+    "fleiss_n": 198,
+    "fleiss_native_roman": 0.34911906632252265
+   },
+   "google/gemma-3-27b-it": {
+    "run": 77,
+    "cohen": {
+     "roman_nepali": 0.4152668509462046,
+     "english": 0.47758854874098844,
+     "nepali_code_mixed": 0.38567263640149924
+    },
+    "agree": {
+     "roman_nepali": 0.725,
+     "english": 0.75,
+     "nepali_code_mixed": 0.705
+    },
+    "acc": {
+     "nepali_script": 0.605,
+     "roman_nepali": 0.52,
+     "english": 0.755,
+     "nepali_code_mixed": 0.5
+    },
+    "fleiss_all": 0.40865234982881987,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.4117489772453809
+   },
+   "qwen/qwen3-235b-a22b-2507": {
+    "run": 85,
+    "cohen": {
+     "roman_nepali": 0.4924430408301377,
+     "english": 0.583248627769872,
+     "nepali_code_mixed": 0.47314167907456195
+    },
+    "agree": {
+     "roman_nepali": 0.775,
+     "english": 0.795,
+     "nepali_code_mixed": 0.77
+    },
+    "acc": {
+     "nepali_script": 0.705,
+     "roman_nepali": 0.62,
+     "english": 0.87,
+     "nepali_code_mixed": 0.595
+    },
+    "fleiss_all": 0.46709299227284823,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.48920230426516087
+   },
+   "meta-llama/llama-4-maverick": {
+    "run": 85,
+    "cohen": {
+     "roman_nepali": 0.28193876533359924,
+     "english": 0.6364003635996363,
+     "nepali_code_mixed": 0.2303897385298471
+    },
+    "agree": {
+     "roman_nepali": 0.64,
+     "english": 0.82,
+     "nepali_code_mixed": 0.61
+    },
+    "acc": {
+     "nepali_script": 0.725,
+     "roman_nepali": 0.565,
+     "english": 0.825,
+     "nepali_code_mixed": 0.595
+    },
+    "fleiss_all": 0.37665108294373967,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.27935141627464727
+   },
+   "google/gemini-2.5-flash": {
+    "run": 85,
+    "cohen": {
+     "roman_nepali": 0.6279911522219987,
+     "english": 0.6502098740755545,
+     "nepali_code_mixed": 0.6879404066841152
+    },
+    "agree": {
+     "roman_nepali": 0.815,
+     "english": 0.825,
+     "nepali_code_mixed": 0.845
+    },
+    "acc": {
+     "nepali_script": 0.78,
+     "roman_nepali": 0.725,
+     "english": 0.915,
+     "nepali_code_mixed": 0.745
+    },
+    "fleiss_all": 0.6569934640522876,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6279069767441859
+   }
+  }
+ },
+ "first_100": {
+  "urdu": {
+   "qwen/qwen3.5-9b": {
+    "run": 3,
+    "cohen": {
+     "roman_translit": 0.4914564686737185,
+     "english": 0.4259818731117825,
+     "code_mixed": 0.41176470588235287
+    },
+    "agree": {
+     "roman_translit": 0.75,
+     "english": 0.715,
+     "code_mixed": 0.71
+    },
+    "acc": {
+     "urdu_script": 0.6,
+     "roman_translit": 0.62,
+     "english": 0.725,
+     "code_mixed": 0.56
+    },
+    "fleiss_all": 0.47279437928065,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.49140474010782226
+   },
+   "meta-llama/llama-3.1-8b-instruct": {
+    "run": 3,
+    "cohen": {
+     "roman_translit": 0.16030534351145007,
+     "english": 0.20241691842900325,
+     "code_mixed": 0.1574585635359117
+    },
+    "agree": {
+     "roman_translit": 0.725,
+     "english": 0.67,
+     "code_mixed": 0.695
+    },
+    "acc": {
+     "urdu_script": 0.505,
+     "roman_translit": 0.54,
+     "english": 0.635,
+     "code_mixed": 0.54
+    },
+    "fleiss_all": 0.20091324200913194,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.14857386121753927
+   },
+   "google/gemma-3-12b-it": {
+    "run": 3,
+    "cohen": {
+     "roman_translit": 0.40847494084749403,
+     "english": 0.5663211339115719,
+     "code_mixed": 0.45446915652538816
+    },
+    "agree": {
+     "roman_translit": 0.725,
+     "english": 0.795,
+     "code_mixed": 0.74
+    },
+    "acc": {
+     "urdu_script": 0.67,
+     "roman_translit": 0.585,
+     "english": 0.775,
+     "code_mixed": 0.59
+    },
+    "fleiss_all": 0.4615140956604369,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.4084590357882283
+   },
+   "qwen/qwen3-32b": {
+    "run": 22,
+    "cohen": {
+     "roman_translit": 0.4187794368173163,
+     "english": 0.5142192085821273,
+     "code_mixed": 0.4195937156009206
+    },
+    "agree": {
+     "roman_translit": 0.71,
+     "english": 0.76,
+     "code_mixed": 0.71
+    },
+    "acc": {
+     "urdu_script": 0.685,
+     "roman_translit": 0.615,
+     "english": 0.845,
+     "code_mixed": 0.625
+    },
+    "fleiss_all": 0.4439419823803298,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.41854636591478694
+   },
+   "meta-llama/llama-3.3-70b-instruct": {
+    "run": 22,
+    "cohen": {
+     "roman_translit": 0.3991989319092123,
+     "english": 0.5526802218114603,
+     "code_mixed": 0.33274994530737256
+    },
+    "agree": {
+     "roman_translit": 0.73,
+     "english": 0.7777777777777778,
+     "code_mixed": 0.695
+    },
+    "acc": {
+     "urdu_script": 0.72,
+     "roman_translit": 0.58,
+     "english": 0.8585858585858586,
+     "code_mixed": 0.615
+    },
+    "fleiss_all": 0.42066631353746,
+    "fleiss_n": 198,
+    "fleiss_native_roman": 0.3894165535956579
+   },
+   "google/gemma-3-27b-it": {
+    "run": 22,
+    "cohen": {
+     "roman_translit": 0.4652406417112299,
+     "english": 0.57220367278798,
+     "code_mixed": 0.45987654320987653
+    },
+    "agree": {
+     "roman_translit": 0.76,
+     "english": 0.795,
+     "code_mixed": 0.755
+    },
+    "acc": {
+     "urdu_script": 0.66,
+     "roman_translit": 0.57,
+     "english": 0.755,
+     "code_mixed": 0.585
+    },
+    "fleiss_all": 0.5231821318777845,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.4652406417112299
+   },
+   "qwen/qwen3-235b-a22b-2507": {
+    "run": 36,
+    "cohen": {
+     "roman_translit": 0.5439469320066335,
+     "english": 0.6970920840064619,
+     "code_mixed": 0.4991652754590985
+    },
+    "agree": {
+     "roman_translit": 0.78,
+     "english": 0.85,
+     "code_mixed": 0.76
+    },
+    "acc": {
+     "urdu_script": 0.74,
+     "roman_translit": 0.65,
+     "english": 0.87,
+     "code_mixed": 0.62
+    },
+    "fleiss_all": 0.5529765742531699,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.5435211121485631
+   },
+   "meta-llama/llama-4-maverick": {
+    "run": 36,
+    "cohen": {
+     "roman_translit": 0.3848046754844663,
+     "english": 0.7970985086740388,
+     "code_mixed": 0.35071522775692415
+    },
+    "agree": {
+     "roman_translit": 0.7,
+     "english": 0.9,
+     "code_mixed": 0.68
+    },
+    "acc": {
+     "urdu_script": 0.785,
+     "roman_translit": 0.625,
+     "english": 0.825,
+     "code_mixed": 0.635
+    },
+    "fleiss_all": 0.5178800302173782,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.3842364532019703
+   },
+   "google/gemini-2.5-flash": {
+    "run": 36,
+    "cohen": {
+     "roman_translit": 0.6605431309904153,
+     "english": 0.7899579915983197,
+     "code_mixed": 0.6111665004985045
+    },
+    "agree": {
+     "roman_translit": 0.83,
+     "english": 0.895,
+     "code_mixed": 0.805
+    },
+    "acc": {
+     "urdu_script": 0.86,
+     "roman_translit": 0.77,
+     "english": 0.915,
+     "code_mixed": 0.745
+    },
+    "fleiss_all": 0.6825396825396826,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6596937243519166
+   }
+  },
+  "hindi": {
+   "qwen/qwen3.5-9b": {
+    "run": 45,
+    "cohen": {
+     "roman_hindi": 0.5192307692307693,
+     "english": 0.5508982035928144,
+     "hindi_code_mixed": 0.5480112494977903
+    },
+    "agree": {
+     "roman_hindi": 0.76,
+     "english": 0.775,
+     "hindi_code_mixed": 0.775
+    },
+    "acc": {
+     "hindi_script": 0.66,
+     "roman_hindi": 0.61,
+     "english": 0.725,
+     "hindi_code_mixed": 0.625
+    },
+    "fleiss_all": 0.542773230540746,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.5192307692307693
+   },
+   "meta-llama/llama-3.1-8b-instruct": {
+    "run": 45,
+    "cohen": {
+     "roman_hindi": 0.18772563176895327,
+     "english": 0.2206303724928368,
+     "hindi_code_mixed": 0.3259268505804518
+    },
+    "agree": {
+     "roman_hindi": 0.685,
+     "english": 0.66,
+     "hindi_code_mixed": 0.73
+    },
+    "acc": {
+     "hindi_script": 0.565,
+     "roman_hindi": 0.54,
+     "english": 0.635,
+     "hindi_code_mixed": 0.525
+    },
+    "fleiss_all": 0.28938506570466405,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.18644067796610186
+   },
+   "google/gemma-3-12b-it": {
+    "run": 45,
+    "cohen": {
+     "roman_hindi": 0.6194291437155734,
+     "english": 0.4542698332491157,
+     "hindi_code_mixed": 0.6405391912131801
+    },
+    "agree": {
+     "roman_hindi": 0.81,
+     "english": 0.73,
+     "hindi_code_mixed": 0.82
+    },
+    "acc": {
+     "hindi_script": 0.645,
+     "roman_hindi": 0.605,
+     "english": 0.775,
+     "hindi_code_mixed": 0.625
+    },
+    "fleiss_all": 0.5648280652423154,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6193910256410258
+   },
+   "qwen/qwen3-32b": {
+    "run": 53,
+    "cohen": {
+     "roman_hindi": 0.6302218668798719,
+     "english": 0.5407806728561446,
+     "hindi_code_mixed": 0.5997998999499751
+    },
+    "agree": {
+     "roman_hindi": 0.815,
+     "english": 0.77,
+     "hindi_code_mixed": 0.8
+    },
+    "acc": {
+     "hindi_script": 0.705,
+     "roman_hindi": 0.66,
+     "english": 0.845,
+     "hindi_code_mixed": 0.655
+    },
+    "fleiss_all": 0.5875884149077609,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6297686053783613
+   },
+   "meta-llama/llama-3.3-70b-instruct": {
+    "run": 53,
+    "cohen": {
+     "roman_hindi": 0.6112482006991568,
+     "english": 0.6232101318170069,
+     "hindi_code_mixed": 0.5922131147540984
+    },
+    "agree": {
+     "roman_hindi": 0.8090452261306532,
+     "english": 0.8121827411167513,
+     "hindi_code_mixed": 0.7989949748743719
+    },
+    "acc": {
+     "hindi_script": 0.7085427135678392,
+     "roman_hindi": 0.6683417085427136,
+     "english": 0.8585858585858586,
+     "hindi_code_mixed": 0.67
+    },
+    "fleiss_all": 0.6000618627213933,
+    "fleiss_n": 197,
+    "fleiss_native_roman": 0.6098039215686274
+   },
+   "google/gemma-3-27b-it": {
+    "run": 53,
+    "cohen": {
+     "roman_hindi": 0.657035959260029,
+     "english": 0.5682121928652206,
+     "hindi_code_mixed": 0.6093348411637711
+    },
+    "agree": {
+     "roman_hindi": 0.835,
+     "english": 0.79,
+     "hindi_code_mixed": 0.81
+    },
+    "acc": {
+     "hindi_script": 0.685,
+     "roman_hindi": 0.67,
+     "english": 0.755,
+     "hindi_code_mixed": 0.655
+    },
+    "fleiss_all": 0.621676563419462,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6569557420930897
+   },
+   "qwen/qwen3-235b-a22b-2507": {
+    "run": 61,
+    "cohen": {
+     "roman_hindi": 0.6400719856028794,
+     "english": 0.6011454285129885,
+     "hindi_code_mixed": 0.656642197489936
+    },
+    "agree": {
+     "roman_hindi": 0.85,
+     "english": 0.805,
+     "hindi_code_mixed": 0.855
+    },
+    "acc": {
+     "hindi_script": 0.725,
+     "roman_hindi": 0.665,
+     "english": 0.87,
+     "hindi_code_mixed": 0.68
+    },
+    "fleiss_all": 0.5974842767295601,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6393797331410024
+   },
+   "meta-llama/llama-4-maverick": {
+    "run": 61,
+    "cohen": {
+     "roman_hindi": 0.5168595873175642,
+     "english": 0.6817503729487817,
+     "hindi_code_mixed": 0.5566750629722922
+    },
+    "agree": {
+     "roman_hindi": 0.76,
+     "english": 0.84,
+     "hindi_code_mixed": 0.78
+    },
+    "acc": {
+     "hindi_script": 0.725,
+     "roman_hindi": 0.675,
+     "english": 0.825,
+     "hindi_code_mixed": 0.655
+    },
+    "fleiss_all": 0.5854125395989539,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.5160802500252043
+   },
+   "google/gemini-2.5-flash": {
+    "run": 61,
+    "cohen": {
+     "roman_hindi": 0.7477804681194512,
+     "english": 0.7102318145483613,
+     "hindi_code_mixed": 0.7374798061389337
+    },
+    "agree": {
+     "roman_hindi": 0.875,
+     "english": 0.855,
+     "hindi_code_mixed": 0.87
+    },
+    "acc": {
+     "hindi_script": 0.77,
+     "roman_hindi": 0.765,
+     "english": 0.915,
+     "hindi_code_mixed": 0.77
+    },
+    "fleiss_all": 0.7318248481039179,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.7477232018971215
+   }
+  },
+  "nepali": {
+   "qwen/qwen3.5-9b": {
+    "run": 69,
+    "cohen": {
+     "roman_nepali": 0.341495698213104,
+     "english": 0.5490981963927856,
+     "nepali_code_mixed": 0.33399602385685895
+    },
+    "agree": {
+     "roman_nepali": 0.6733668341708543,
+     "english": 0.775,
+     "nepali_code_mixed": 0.665
+    },
+    "acc": {
+     "nepali_script": 0.67,
+     "roman_nepali": 0.5025125628140703,
+     "english": 0.725,
+     "nepali_code_mixed": 0.535
+    },
+    "fleiss_all": 0.38929778856935593,
+    "fleiss_n": 199,
+    "fleiss_native_roman": 0.33538856775851006
+   },
+   "meta-llama/llama-3.1-8b-instruct": {
+    "run": 69,
+    "cohen": {
+     "roman_nepali": 0.11978113476864496,
+     "english": 0.22580645161290336,
+     "nepali_code_mixed": 0.1796356617203523
+    },
+    "agree": {
+     "roman_nepali": 0.63,
+     "english": 0.67,
+     "nepali_code_mixed": 0.66
+    },
+    "acc": {
+     "nepali_script": 0.565,
+     "roman_nepali": 0.525,
+     "english": 0.635,
+     "nepali_code_mixed": 0.525
+    },
+    "fleiss_all": 0.1870845204178529,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.09213593424119759
+   },
+   "google/gemma-3-12b-it": {
+    "run": 69,
+    "cohen": {
+     "roman_nepali": 0.4108248452166966,
+     "english": 0.5157634452915724,
+     "nepali_code_mixed": 0.3401615127043531
+    },
+    "agree": {
+     "roman_nepali": 0.705,
+     "english": 0.765,
+     "nepali_code_mixed": 0.665
+    },
+    "acc": {
+     "nepali_script": 0.64,
+     "roman_nepali": 0.575,
+     "english": 0.775,
+     "nepali_code_mixed": 0.545
+    },
+    "fleiss_all": 0.40971503700777284,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.4074966734453064
+   },
+   "qwen/qwen3-32b": {
+    "run": 77,
+    "cohen": {
+     "roman_nepali": 0.36014625228519204,
+     "english": 0.5312340772444717,
+     "nepali_code_mixed": 0.27
+    },
+    "agree": {
+     "roman_nepali": 0.685,
+     "english": 0.77,
+     "nepali_code_mixed": 0.635
+    },
+    "acc": {
+     "nepali_script": 0.705,
+     "roman_nepali": 0.55,
+     "english": 0.845,
+     "nepali_code_mixed": 0.59
+    },
+    "fleiss_all": 0.37308829849086117,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.3600000000000001
+   },
+   "meta-llama/llama-3.3-70b-instruct": {
+    "run": 77,
+    "cohen": {
+     "roman_nepali": 0.3497757847533631,
+     "english": 0.3781278962001854,
+     "nepali_code_mixed": 0.31914893617021284
+    },
+    "agree": {
+     "roman_nepali": 0.71,
+     "english": 0.6919191919191919,
+     "nepali_code_mixed": 0.68
+    },
+    "acc": {
+     "nepali_script": 0.69,
+     "roman_nepali": 0.56,
+     "english": 0.8585858585858586,
+     "nepali_code_mixed": 0.56
+    },
+    "fleiss_all": 0.3138251788172865,
+    "fleiss_n": 198,
+    "fleiss_native_roman": 0.34911906632252265
+   },
+   "google/gemma-3-27b-it": {
+    "run": 77,
+    "cohen": {
+     "roman_nepali": 0.4152668509462046,
+     "english": 0.47758854874098844,
+     "nepali_code_mixed": 0.38567263640149924
+    },
+    "agree": {
+     "roman_nepali": 0.725,
+     "english": 0.75,
+     "nepali_code_mixed": 0.705
+    },
+    "acc": {
+     "nepali_script": 0.605,
+     "roman_nepali": 0.52,
+     "english": 0.755,
+     "nepali_code_mixed": 0.5
+    },
+    "fleiss_all": 0.40865234982881987,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.4117489772453809
+   },
+   "qwen/qwen3-235b-a22b-2507": {
+    "run": 85,
+    "cohen": {
+     "roman_nepali": 0.4924430408301377,
+     "english": 0.583248627769872,
+     "nepali_code_mixed": 0.47314167907456195
+    },
+    "agree": {
+     "roman_nepali": 0.775,
+     "english": 0.795,
+     "nepali_code_mixed": 0.77
+    },
+    "acc": {
+     "nepali_script": 0.705,
+     "roman_nepali": 0.62,
+     "english": 0.87,
+     "nepali_code_mixed": 0.595
+    },
+    "fleiss_all": 0.46709299227284823,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.48920230426516087
+   },
+   "meta-llama/llama-4-maverick": {
+    "run": 85,
+    "cohen": {
+     "roman_nepali": 0.28193876533359924,
+     "english": 0.6364003635996363,
+     "nepali_code_mixed": 0.2303897385298471
+    },
+    "agree": {
+     "roman_nepali": 0.64,
+     "english": 0.82,
+     "nepali_code_mixed": 0.61
+    },
+    "acc": {
+     "nepali_script": 0.725,
+     "roman_nepali": 0.565,
+     "english": 0.825,
+     "nepali_code_mixed": 0.595
+    },
+    "fleiss_all": 0.37665108294373967,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.27935141627464727
+   },
+   "google/gemini-2.5-flash": {
+    "run": 85,
+    "cohen": {
+     "roman_nepali": 0.6279911522219987,
+     "english": 0.6502098740755545,
+     "nepali_code_mixed": 0.6879404066841152
+    },
+    "agree": {
+     "roman_nepali": 0.815,
+     "english": 0.825,
+     "nepali_code_mixed": 0.845
+    },
+    "acc": {
+     "nepali_script": 0.78,
+     "roman_nepali": 0.725,
+     "english": 0.915,
+     "nepali_code_mixed": 0.745
+    },
+    "fleiss_all": 0.6569934640522876,
+    "fleiss_n": 200,
+    "fleiss_native_roman": 0.6279069767441859
+   }
+  }
+ }
+}
