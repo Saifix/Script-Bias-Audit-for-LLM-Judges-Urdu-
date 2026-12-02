@@ -130,7 +130,7 @@ Zheng et al. showed that strong LLMs can agree with human preferences when judgi
 
 Judges are less reliable outside English.
 
-- **Our base paper.** Fu and Liu tested five judges on five tasks in 25 languages and found that verdicts often change
+- **Our base paper.** Fu and Liu tested six judges on five tasks in 25 languages and found that verdicts often change
   with the language, especially for low-resource languages. Bigger or multilingual models did not fix this [7].
 - **Language bias in scores.** Zhou et al. found that the same content receives different scores in different
   languages [24].
@@ -164,7 +164,8 @@ Our base paper is **Fu and Liu, "How Reliable is Multilingual LLM-as-a-Judge?"**
 
 **Their setup:**
 
-- **Judges:** five (GPT-3.5, GPT-4o, Llama-3.3-70B, Qwen-2.5-72B and Aya-Expanse-32B).
+- **Judges:** six (GPT-3.5, GPT-4o, Gemini-2.0-Flash, Llama-3.3-70B, Qwen-2.5-72B and Aya-Expanse-32B). The
+  paper's text says "five LLMs", but its tables list these six.
 - **Tasks:** five (question answering, mathematics, translation, summarisation and dialogue).
 - **Languages:** 25.
 - **Format:** each judge gave a pointwise verdict, either Yes/No or a 1–5 grade, on the same content in every language.

@@ -32,7 +32,7 @@ Every number is explained in `METRICS_EXPLAINED.md` and `RESULTS_EXPLAINED.md`.
 
 > Our base paper is **Fu and Liu, "How Reliable is Multilingual LLM-as-a-Judge?"**, Findings of **EMNLP 2025**.
 >
-> They gave the **same content in 25 languages** to five judges, across five tasks, and asked: **does the verdict stay
+> They gave the **same content in 25 languages** to six judges, across five tasks, and asked: **does the verdict stay
 > the same?** Their answer: verdicts often **change with the language**, most of all for low-resource languages, and
 > bigger models do not fix it.
 >

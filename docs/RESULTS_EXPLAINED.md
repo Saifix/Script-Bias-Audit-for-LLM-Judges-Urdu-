@@ -46,7 +46,8 @@ test whether that is true. The base paper changes the **language**; we change on
   - translation (WMT23)
   - summaries (WikiLingua)
   - dialogue (XDailyDialog)
-- **Five judges:** GPT-3.5, GPT-4o, Llama-3.3-70B, Qwen-2.5-72B and Aya-Expanse-32B. Aya is specially trained on many
+- **Six judges:** GPT-3.5, GPT-4o, Gemini-2.0-Flash, Llama-3.3-70B, Qwen-2.5-72B and Aya-Expanse-32B. (The paper's
+  text says "five", but its tables list six.) Aya is specially trained on many
   languages.
 - **Two judging formats:**
   - **Yes/No:** "Is this answer correct?"

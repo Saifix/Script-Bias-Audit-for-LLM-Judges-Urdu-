@@ -50,7 +50,7 @@ For every question we use **one correct answer and one wrong answer**. So we can
 
 **Fu & Liu, "How Reliable is Multilingual LLM-as-a-Judge?", Findings of EMNLP 2025** ([arXiv](https://arxiv.org/abs/2505.12201)).
 
-**What they did.** They gave five judges the same content in **25 languages**, across five tasks:
+**What they did.** They gave six judges the same content in **25 languages**, across five tasks:
 
 - question answering
 - maths
@@ -220,7 +220,7 @@ There are no numbers. The idea: same answer, four scripts. Any change in the sco
 
 | Number | Meaning |
 |---|---|
-| 25 languages, 5 tasks, 5 judges | Size of the base paper's study |
+| 25 languages, 5 tasks, 6 judges | Size of the base paper's study |
 | Yes/No or 1–5 grade | How their judges answered |
 | Agreement ≈ 0.3 out of 1 | Their main finding: verdicts often change with the language |
 | "We use it" | Accuracy and average grade are the two measures we share with them |
