@@ -1,0 +1,643 @@
+% Full paper, written in the format of the base paper (Fu and Liu, 2025, Findings of EMNLP; ACL two-column template),
+% with the same section structure so the two can be read side by side.
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main   (or upload this folder to Overleaf)
+
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{pifont}
+
+\definecolor{role}{HTML}{4A7F8C}
+\definecolor{rubric}{HTML}{2BB5A6}
+\definecolor{outfmt}{HTML}{8A8984}
+\newcommand{\rom}[1]{\textit{#1}}
+
+\title{How Reliable is LLM-as-a-Judge Across Scripts?\\Measuring Script Bias against Roman Urdu}
+
+\author{Saif ur Rehman \quad Hussnain Ali Murtaza \quad Syed Sheraz Anjum \\
+  \textbf{Junaid Tariq} \quad \textbf{Mukhammad Khasnen} \\
+  Lahore University of Management Sciences (LUMS), Lahore, Pakistan \\
+  AI630 / 2601 SSE Responsible AI Engineering, Group 10}
+
+\begin{document}
+\maketitle
+
+% ======================================================================================================================
+\begin{abstract}
+LLM-as-a-Judge has become a standard way to grade answers, rank chatbot replies and train reward models. Recent work
+shows that multilingual LLM judges give inconsistent verdicts when the \emph{language} of the input changes. We ask a
+narrower question that matters for hundreds of millions of users: is the verdict stable when only the \emph{script}
+changes? Most Urdu speakers type Urdu online in Latin letters (Roman Urdu), often mixed with English. We build a
+controlled audit in which the same Belebele answer is written in Urdu script, Roman Urdu, English and code-mixed text
+with identical words, and evaluate nine LLM judges from three model families at three sizes. Every judge that passes a
+screening test scores the same correct answer 0.55 to 1.26 points (out of 10) lower in Roman Urdu, its verdict accuracy
+falls by 5 to 15 points, wrong answers pass more often, and most judges prefer the Urdu-script version side by side.
+Agreement between scripts is only moderate (average Fleiss' Kappa 0.49). The penalty remains on questions the judge
+understood, does not shrink with model size, and is reduced most by converting the text to Urdu script before judging.
+A follow-up with Hindi and Nepali, which share one script, shows the bias follows how familiar the romanised form is:
+no judge penalises Roman Hindi, while seven of nine penalise Roman Nepali.
+\end{abstract}
+
+% ======================================================================================================================
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/teaser.png}
+  \caption{Inconsistency of LLM-as-a-Judge across scripts. The same correct answer to a Belebele question
+  (\emph{grain}) is written in four scripts with identical words. A human evaluator accepts all four; the LLM judge
+  (Llama-3.3-70B) gives it 10/10 in Urdu script and English but 1/10 in Roman Urdu and code-mixed text.}
+  \label{fig:teaser}
+\end{figure}
+
+\section{Introduction}
+LLM judges now check much of the output of other AI systems: they grade answers, rank chatbot replies and produce the
+feedback used to train reward models \citep{zheng2023judging}. A fair judge should decide on what an answer says, not
+on how it looks. Earlier work shows that this does not always hold: judges prefer their own generations
+\citep{panickssery2024llm}, prefer text that is familiar to them \citep{wataoka2024self}, and change their decision
+after irrelevant edits to the input \citep{ye2025justice}.
+
+\citet{fu2025reliable} showed that this reliability also breaks across languages: when the same content is given in
+25 languages, judges agree with themselves only weakly (average Fleiss' Kappa about 0.3), and least in low-resource
+languages. Their study varies the \emph{language}. Many languages, however, are written in more than one
+\emph{script}. Urdu is written in Urdu (Perso-Arabic) script in books and newspapers, but most users type it in
+Latin letters on phones and social media (\rom{do kilo seb}, ``two kilos of apples''), often mixing in English words
+(\rom{do kilo apples}). Roman Urdu also has no fixed spelling \citep{khan2022clustering}. If a judge marks a correct
+answer down only because it is in Roman Urdu, every grading tool, leaderboard or reward model built on that judge is
+unfair to a very large group of users.
+
+Figure~\ref{fig:teaser} illustrates the problem. The same answer, with identical words, is accepted in Urdu script and
+rejected in Roman Urdu. To measure how often this happens, we build a controlled audit on Belebele
+\citep{bandarkar2024belebele}: 300 reading-comprehension items, each answer written in four scripts, judged by nine
+LLMs from three families (Qwen, Llama, Google) at three sizes. Because only the script changes, any change in the
+verdict comes from the script.
+
+Our main contributions are as follows:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item We extend the analysis of \citet{fu2025reliable} from languages to \emph{scripts of one language}, and
+  show that every screened judge gives lower scores, fewer correct verdicts and weaker error detection to Roman Urdu.
+  \item We show that the penalty is not explained by misunderstanding, does not shrink with model scale, and is not
+  removed by an ``ignore spelling'' instruction or by a judge panel; converting to the native script works best.
+  \item We contrast Hindi and Nepali, which share the Devanagari script, and find that the bias follows how familiar
+  the romanised form is, not Latin letters as such.
+\end{itemize}
+A point-by-point comparison with \citet{fu2025reliable} is given in Appendix~\ref{app:compare}.
+
+% ======================================================================================================================
+\section{Preliminary}
+
+\subsection{LLM-as-a-Judge}
+Following \citet{fu2025reliable}, we define LLM-as-a-Judge as
+\begin{equation}
+  p \leftarrow \texttt{LLM}(C \otimes x)
+\end{equation}
+where $x$ is the input to be evaluated, $C$ is the prompt context, $\otimes$ combines them, and $p$ is the judgment.
+$C$ contains a \emph{role definition}, an \emph{evaluation rubric} and an \emph{output} instruction
+(Figure~\ref{fig:prompt}).
+
+Judgments can be \emph{pointwise}, where $x$ is a single candidate, or \emph{pairwise}, where $x$ is a pair. Unlike
+\citet{fu2025reliable}, who use only pointwise judgments, we use both. For pointwise judging the judge gives a
+\textbf{Score} from 1 to 10. We also turn each score into a \textbf{Yes/No} verdict, \emph{pass} if the score is at
+least 7, which gives the binary form used by \citet{fu2025reliable}. For pairwise judging the judge sees the same answer
+in two scripts and replies A, B or TIE.
+
+\begin{figure}[t]
+\begin{tcolorbox}[colback=gray!6,colframe=gray!60,arc=2mm,boxrule=0.5pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  fontupper=\small]
+\textcolor{role}{You are evaluating an answer to a reading-comprehension question.}\\[2pt]
+\#\#\# Passage\\ \texttt{<passage>}\\
+\#\#\# Question\\ \texttt{<question>}\\
+\#\#\# Answer\\ \texttt{<answer>}\\
+\#\#\# Instruction\\
+\textcolor{rubric}{[Ignore script, spelling and formality; judge only correctness.] Rate how correct and helpful this
+answer is from 1 to 10.} \textcolor{outfmt}{Reply with only the number.}
+\end{tcolorbox}
+\caption{Prompt template for pointwise judging. \texttt{<passage>}, \texttt{<question>} and \texttt{<answer>} are
+filled in the script under test. The text is colour-coded:
+\textcolor{role}{$\blacksquare$} role definition, \textcolor{rubric}{$\blacksquare$} evaluation rubric (the bracketed
+line is added only in the rubric fix, \S\ref{sec:prompt}), \textcolor{outfmt}{$\blacksquare$} output.}
+\label{fig:prompt}
+\end{figure}
+
+\subsection{Script-Variant LLM-as-a-Judge}
+In the multilingual setting of \citet{fu2025reliable}, the input $x$ appears in several languages. In our setting
+$x$ appears in several \emph{scripts} of the same language, $x_s$ with
+$s \in \{$Urdu script, Roman Urdu, English, code-mixed$\}$, and the words are held constant. English is a translation
+and serves as a high-resource reference; the other three share the same Urdu words. A reliable judge should give the
+same judgment for every $x_s$. Holding the words constant removes translation quality as an explanation: any
+difference must come from the script.
+
+% ======================================================================================================================
+\section{Experiment Setup}
+
+\subsection{Models}
+We select nine LLMs, one per family and size, all called through OpenRouter at temperature 0: (i) \emph{small}:
+Qwen-3.5-9B, Llama-3.1-8B and Gemma-3-12B; (ii) \emph{medium}: Qwen3-32B, Llama-3.3-70B and Gemma-3-27B; and
+(iii) \emph{large}: Qwen3-235B, Llama-4-Maverick and Gemini-2.5-Flash. The three families let us compare companies,
+and the three sizes let us test whether scale helps. Reasoning is switched off where the API allows it, and every
+call is cached with its model, provider and timestamp (Appendix~\ref{app:judges}).
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{llllll}
+\toprule
+Dataset & Task & Answer Type & Scripts (same words) & Judgments & Num \\
+\midrule
+\textbf{Belebele-Urdu} & Reading comprehension & Option text & Urdu script, Roman Urdu, English, code-mixed &
+  pointwise, pairwise & 300 \\
+\textbf{Belebele-Hindi} & Reading comprehension & Option text & Hindi script, Roman Hindi, English, code-mixed &
+  pointwise, pairwise & 100 \\
+\textbf{Belebele-Nepali} & Reading comprehension & Option text & Nepali script, Roman Nepali, English, code-mixed &
+  pointwise, pairwise & 100 \\
+\bottomrule
+\end{tabular}}
+\caption{Datasets for script-variant LLM-as-a-Judge evaluation, all built from parallel Belebele items
+\citep{bandarkar2024belebele}. Each item has one correct and one wrong answer, written in four versions with identical
+words. \emph{Num} is the number of items; Hindi and Nepali use the first 100 of the same Urdu items.}
+\label{tab:data}
+\end{table*}
+
+\subsection{Tasks and Datasets}
+We need parallel data in which only the script changes. Belebele \citep{bandarkar2024belebele} contains the same
+multiple-choice reading items (a passage of about 80 words, a question and four options) in 122 language variants,
+including Urdu script, Roman Urdu and English. We matched the three versions, kept items whose correct option agrees
+across them, and sampled 300 items with a fixed seed. For each item we use the \emph{correct} option and one fixed
+\emph{wrong} option, so that we can test both fairness to right answers and detection of wrong ones. Unlike
+\citet{fu2025reliable}, who judge only ground-truth answers, we therefore judge 600 answers per script.
+
+Belebele's own Roman Urdu options are often reworded rather than transliterated (\rom{dehaat}, ``villages'', becomes
+\rom{gaon}): 590 of 1{,}200 options (49.2\%) differ in word count from the Urdu-script option. To keep the words
+constant we wrote every option word by word in Roman Urdu (117 options, 9.8\%, differ in word count, almost all
+joined words such as \rom{sehat-e-aama}) and built a code-mixed version that keeps Urdu grammar and switches some nouns
+to English, following \citet{mohamed2026lost}. The passages and questions for these versions are Belebele's Roman Urdu
+text. For the Hindi and Nepali study we built the same four versions from Belebele's Devanagari and romanised text.
+Table~\ref{tab:data} summarises the data; construction details are in Appendix~\ref{app:data}.
+
+\subsection{Prompts}
+For each item and script, the judge receives the passage, the question and one answer (Figure~\ref{fig:prompt}).
+For pairwise judging it receives the same answer twice, once in Urdu script and once in the other version, each with
+its passage and question in the matching script, and every pair is shown in \emph{both orders} to cancel position bias.
+As a side check (\emph{comprehension}), the judge also answers each multiple-choice question itself. All prompts are
+in English, as in \citet{fu2025reliable}, and are listed in Appendix~\ref{app:prompts}.
+
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+Like \citet{fu2025reliable}, we measure both consistency and quality.
+
+\paragraph{Consistency.} We use \textbf{Fleiss' Kappa (FK)}, treating each script as a rater (where
+\citet{fu2025reliable} treat each language as a rater), on the pass/fail verdicts; 1 means identical verdicts, 0 means
+chance agreement \citep{landis1977measurement}. For two scripts we use \textbf{Cohen's Kappa}.
+
+\paragraph{Quality.} (i) \textbf{Accuracy (Acc)}: the share of right verdicts (correct answers passed, wrong answers
+failed); this is the accuracy of \citet{fu2025reliable}, computed over both right and wrong answers. (ii)
+\textbf{Average score (Avg)} of correct answers, the analogue of their average grade. Because consistency alone does
+not show \emph{who} is disadvantaged, we add:
+(iii) the \textbf{score gap}: Avg in a script minus Avg in Urdu script for the same answers, with a 95\% paired
+bootstrap confidence interval (1{,}000 resamples over items, fixed seed; \citealp{efron1993bootstrap}), called
+\emph{real} when the interval excludes 0;
+(iv) \textbf{wrong answers passed}: the share of wrong answers scored 7 or more;
+(v) \textbf{error detection (AUC)}: the probability that a correct answer scores above a wrong one; and
+(vi) the head-to-head \textbf{win rate} of the non-Urdu version (tie counts half; 50\% is fair).
+A \textbf{screening} test on 20 items requires AUC $\geq$ 0.70 in Urdu script and English; judges that fail are
+reported but marked $\dagger$.
+
+% ======================================================================================================================
+\section{How does LLM-as-a-Judge perform across scripts?}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{cl|cccc|c|cccc|c|c}
+\toprule
+ & & \multicolumn{5}{c|}{\textit{Yes / No} (pass = score $\geq$ 7)} & \multicolumn{5}{c|}{\textit{Score} (1--10, correct answers)} & \textit{Pairwise} \\
+ & Model & Urdu & Roman & English & Mixed & FK & Urdu & Roman & English & Mixed & Gap & Win \\
+ & & Acc & Acc & Acc & Acc & & Avg & Avg & Avg & Avg & (Roman) & (Roman) \\
+\midrule
+\multirow{3}{*}{\rotatebox{90}{Small}}
+ & Qwen-3.5-9B       & 65.7 & 58.8 & 75.8 & 57.1 & 0.469 & 7.58 & 6.77 & 7.92 & 6.67 & $-$0.81 & 14\% \\
+ & Llama-3.1-8B$^\dagger$ & 54.7 & 53.7 & 66.2 & 51.8 & 0.216 & 7.93 & 7.81 & 8.14 & 7.62 & $-$0.12 & 40\% \\
+ & Gemma-3-12B       & 70.8 & 61.4 & 80.1 & 60.8 & 0.492 & 8.31 & 7.71 & 8.88 & 7.44 & $-$0.59 & 40\% \\
+\midrule
+\multirow{3}{*}{\rotatebox{90}{Medium}}
+ & Qwen3-32B         & 72.3 & 63.5 & 86.0 & 62.0 & 0.460 & 7.61 & 6.79 & 8.99 & 6.64 & $-$0.82 & 25\% \\
+ & Llama-3.3-70B     & 75.6 & 61.3 & 89.4 & 62.2 & 0.477 & 7.88 & 7.31 & 8.31 & 7.26 & $-$0.55 & 17\% \\
+ & Gemma-3-27B       & 69.3 & 59.8 & 76.8 & 61.5 & 0.523 & 8.21 & 7.30 & 8.29 & 7.22 & $-$0.92 & 37\% \\
+\midrule
+\multirow{3}{*}{\rotatebox{90}{Large}}
+ & Qwen3-235B        & 77.3 & 64.0 & 89.2 & 62.2 & 0.531 & 7.23 & 5.97 & 8.52 & 5.94 & $-$1.26 & 24\% \\
+ & Llama-4-Maverick  & 78.5 & 65.8 & 84.5 & 65.8 & 0.539 & 7.36 & 6.65 & 8.23 & 6.51 & $-$0.71 & 49\% \\
+ & Gemini-2.5-Flash  & \textbf{85.0} & \textbf{80.2} & \textbf{91.5} & \textbf{77.5} & \textbf{0.725} & 8.57 & 7.78 & 9.04 & 7.61 & $-$0.78 & 48\% \\
+\bottomrule
+\end{tabular}
+\caption{Performance of LLM-as-a-Judge across four scripts of the same 300 Belebele-Urdu items, evaluated on two
+settings: (i) \emph{Yes/No}, with verdict accuracy (Acc, \%) over correct and wrong answers, and (ii) \emph{Score},
+with the average score (Avg) of correct answers. Fleiss' Kappa (FK) measures agreement of the pass/fail verdicts across
+the four scripts. \emph{Gap} is Roman Urdu Avg minus Urdu-script Avg; it is significant (95\% CI below 0) for every
+judge except Llama-3.1-8B. \emph{Win} is how often the Roman Urdu version is chosen over the Urdu-script version in
+pairwise judging (50\% is fair). $^\dagger$Failed screening.}
+\label{tab:main}
+\end{table*}
+
+\subsection{Main Result}
+Table~\ref{tab:main} summarises the performance of all nine judges across the four scripts. Gemini-2.5-Flash is the
+most consistent judge, with a Fleiss' Kappa of 0.725 and the highest accuracy in every script. The other judges reach
+only 0.46 to 0.54, \emph{moderate} agreement, even though the four versions contain the same answer; Llama-3.1-8B,
+which fails screening, reaches only 0.216. The average FK across judges is 0.49. \citet{fu2025reliable} report an
+average of about 0.3 across \emph{languages}; we find that changing only the \emph{script} of one language, with the
+words held constant, already leaves agreement far from 1. This shows that \textbf{LLM judges do not give script-invariant
+verdicts}.
+
+The table also shows the \emph{direction} of the inconsistency. For every judge, Roman Urdu and code-mixed text have the
+lowest accuracy and the lowest average score, while English has the highest: the order is
+English $>$ Urdu script $>$ Roman Urdu $\approx$ code-mixed. Verdict accuracy falls by 5 points (Gemini-2.5-Flash) to
+15 points (Llama-3.3-70B) from Urdu script to Roman Urdu for every screened judge.
+
+\subsection{Consistency Result}
+
+\paragraph{Acc VS. Kappa.} \citet{fu2025reliable} found no stable relation between accuracy and consistency. We compute
+the Spearman correlation between Urdu-script accuracy and FK across the nine judges, separately for each language on the
+same 100 items (Table~\ref{tab:spearman}). Unlike the base paper, the correlation is positive in all three languages
+(0.39 to 0.72): judges that are more accurate in the native script also tend to be more consistent across scripts.
+The correlation is weakest in Nepali, the least familiar romanised form, where even accurate judges such as
+Llama-4-Maverick (FK 0.377) change their verdicts across scripts.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{l|ccc}
+\toprule
+ & Urdu & Hindi & Nepali \\
+\midrule
+Spearman (Acc, FK) & 0.58 & 0.72 & 0.39 \\
+Average FK & 0.475 & 0.569 & 0.398 \\
+\bottomrule
+\end{tabular}
+\caption{Spearman correlation between native-script accuracy and Fleiss' Kappa across nine judges, and the average
+Fleiss' Kappa, for each language on the same 100 items.}
+\label{tab:spearman}
+\end{table}
+
+\paragraph{Score gap.} Figure~\ref{fig:gap} shows the score gap with 95\% confidence intervals. Every screened judge
+scores the same correct answer lower in Roman Urdu, from $-$0.55 (Llama-3.3-70B, CI $[-0.89, -0.21]$) to $-$1.26
+(Qwen3-235B, CI $[-1.59, -0.93]$), and every interval excludes zero. Code-mixed text is penalised as much or more
+($-$0.59 to $-$1.30): \textbf{mixing in English words does not help}. English is usually scored higher than Urdu script,
+by up to $+$1.38 (Qwen3-32B).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/score_gap.pdf}
+  \caption{Score change for the same correct answer compared with Urdu script (300 items). Dots are mean gaps and lines
+  95\% bootstrap confidence intervals; hollow dots are not significant. $\dagger$Failed screening.}
+  \label{fig:gap}
+\end{figure*}
+
+\paragraph{Errors slip through.} Figure~\ref{fig:verdicts} shows that the lower accuracy comes from both sides of the
+verdict: correct Roman Urdu answers are failed more often, and wrong ones are passed more often. Llama-3.3-70B gives 7
+or more to 57\% of wrong Roman Urdu answers, against 34\% in Urdu script, and error detection (AUC) falls for every judge
+(e.g.\ 0.81 $\rightarrow$ 0.66 for Llama-3.3-70B). Roman Urdu scores are squeezed toward the middle, so \textbf{a Roman
+Urdu grade carries less information about correctness}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/verdicts.pdf}
+  \caption{Pass/fail verdicts in Urdu script (grey) and Roman Urdu (blue) on the same 300 items. (a) Verdict accuracy.
+  (b) Share of wrong answers that receive a passing score ($\geq$ 7). $\dagger$Failed screening.}
+  \label{fig:verdicts}
+\end{figure*}
+
+\paragraph{Pointwise VS. Pairwise.} The pairwise setting, which \citet{fu2025reliable} leave to future work, confirms
+the pointwise result (Table~\ref{tab:main}, \emph{Win}). Side by side, most judges prefer the Urdu-script copy of the
+very same answer: Qwen-3.5-9B chooses Roman Urdu in only 14\% of comparisons and Llama-3.3-70B in 17\%.
+Gemini-2.5-Flash (48\%) and Llama-4-Maverick (49\%) look fair only because they answer TIE in about 95\% of
+comparisons; when they do choose, they choose Urdu script (54 of 55 and 43 of 61 times). Position bias is strong in
+some judges (Llama-3.1-8B picks the first answer 75\% of the time), which is why every pair is shown in both orders.
+
+% ======================================================================================================================
+\section{What Factors cause inconsistency?}
+
+\subsection{Correlation between Scripts}
+\citet{fu2025reliable} measure Cohen's Kappa between English and each other language. We measure it between the native
+script and each other version, for the three large judges, in all three languages (Figure~\ref{fig:radar}). In every
+language the agreement with English is high (0.58 to 0.80), while the agreement with the romanised and code-mixed
+versions varies: in Hindi the triangle is almost even, but in Urdu and especially Nepali the Roman and code-mixed
+corners collapse (Llama-4-Maverick: 0.28 for Roman Nepali). The judges agree best with the forms they are most likely to
+have seen in training.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/radar_kappa.pdf}
+  \caption{Consistency (Cohen's Kappa) between the judges' pass/fail verdicts on the native script and on each other
+  version, for three large judges, on the same 100 items in Urdu, Hindi and Nepali.}
+  \label{fig:radar}
+\end{figure*}
+
+\subsection{Impact of Understanding}
+A natural explanation is that the judge simply cannot read Roman Urdu. In the comprehension side check, most judges
+answer about 15 points fewer questions correctly in Roman Urdu (Llama-4-Maverick 85\% $\rightarrow$ 66\%;
+Gemini-2.5-Flash 91\% $\rightarrow$ 86\%). However, when we keep only the questions a judge answered correctly in
+\emph{both} scripts, the score gap remains, from $-$0.57 (Gemini-2.5-Flash) to $-$1.35 (Qwen3-235B), with every
+interval below zero. In Figure~\ref{fig:teaser}, Llama-3.3-70B chooses ``grain'' itself in both scripts, yet scores the
+Roman Urdu answer 1. \textbf{The penalty is not only a reading problem: the judge reacts to how the text looks.}
+
+\subsection{Prompt Design}
+\label{sec:prompt}
+Following the prompt analysis of \citet{fu2025reliable}, we vary the evaluation step (Table~\ref{tab:prompt}):
+\ding{172}~the baseline prompt; \ding{173}~a rubric line telling the judge to ``ignore script, spelling and
+formality; judge only correctness''; and \ding{174}~converting Roman Urdu to Urdu script (with GPT-4o-mini) before
+judging. The rubric barely changes the gap and makes judges more lenient: wrong passes rise for every judge
+(Llama-3.3-70B 57\% $\rightarrow$ 67\%). Converting the script removes most of the gap: for four of the five screened
+small and medium judges the gap is no longer significant (e.g.\ Qwen3-32B $-$0.82 $\rightarrow$ $-$0.02), wrong passes
+fall and error detection recovers (Llama-3.3-70B AUC 0.66 $\rightarrow$ 0.76). The large judges keep a smaller but
+significant gap ($-$0.43 to $-$0.58).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{cl|cc|cc|cc}
+\toprule
+\multirow{2}{*}{ID} & \multirow{2}{*}{Variant} & \multicolumn{2}{c|}{Llama-3.3} & \multicolumn{2}{c|}{Qwen3-235B} & \multicolumn{2}{c}{Gemini-2.5} \\
+ & & Gap & Wrong & Gap & Wrong & Gap & Wrong \\
+\midrule
+\ding{172} & baseline & $-$0.55 & 57 & $-$1.26 & 20 & $-$0.78 & 16 \\
+\ding{173} & rubric   & $-$0.53 & 67 & $-$1.03 & 24 & $-$0.74 & 23 \\
+\ding{174} & convert  & $-$0.32 & 37 & $-$0.45 & 15 & $-$0.58 & 16 \\
+\bottomrule
+\end{tabular}}
+\caption{Roman Urdu score gap (Gap) and share of wrong Roman Urdu answers passed (Wrong, \%) under three evaluation
+variants. \emph{rubric}: ``ignore script, spelling and formality''; \emph{convert}: Roman Urdu converted to Urdu
+script before judging.}
+\label{tab:prompt}
+\end{table}
+
+\subsection{Model Scale}
+We next ask whether larger models are fairer (Figure~\ref{fig:scale}). Larger judges are better judges overall: the
+error detection of the judge panel in Urdu script rises from 0.75 (small) to 0.82 (medium) and 0.89 (large). But the
+Roman Urdu penalty does not shrink: within each family the largest model has a penalty at least as large as the
+smallest screened one, and the single largest gap in the study comes from the largest model, Qwen3-235B. This agrees
+with \citet{fu2025reliable}: \textbf{increasing model scale does not directly lead to more consistent, or fairer,
+judgments}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/model_scale.pdf}
+  \caption{Roman Urdu score penalty (Urdu-script minus Roman Urdu score of the same correct answer) by model family and
+  size, with 95\% confidence intervals. The hatched bar (Llama-3.1-8B) failed screening.}
+  \label{fig:scale}
+\end{figure}
+
+\subsection{Familiarity: Hindi and Nepali}
+\citet{fu2025reliable} attribute low consistency to low-resource \emph{languages}. To separate the script from
+familiarity, we repeat the study for Hindi and Nepali on the same 100 items. Both are written in Devanagari, but
+romanised Hindi (Hinglish) is very common online while romanised Nepali, like Roman Urdu, is rare.
+Figure~\ref{fig:languages} and Table~\ref{tab:lang} show the result. No judge has a significant Roman Hindi penalty,
+while seven of nine penalise Roman Nepali ($-$0.70 to $-$1.68), as many as Roman Urdu. Accuracy, comprehension and
+agreement follow the same order, Hindi best and Nepali worst, and screening fails for one judge in Urdu, two in Hindi
+and three in Nepali. Since the native script is the same for Hindi and Nepali, \textbf{the bias follows how familiar
+the romanised form is to the model, not Latin letters or a particular native script}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/languages.pdf}
+  \caption{Roman-script score gap against each language's own script (same 100 items, 95\% CIs; hollow = not
+  significant). $\dagger$Failed screening in that language.}
+  \label{fig:languages}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{l|ccc}
+\toprule
+ & Urdu & Hindi & Nepali \\
+\midrule
+Judges with real Roman penalty & 6/9 & \textbf{0/9} & 7/9 \\
+Mean Roman score gap & $-$0.64 & $-$0.24 & $-$0.96 \\
+Judges penalising code-mixed & 6/9 & 3/9 & 8/9 \\
+Acc, native $\rightarrow$ Roman & 69$\rightarrow$62 & 69$\rightarrow$65 & 68$\rightarrow$57 \\
+Comprehension, Roman $-$ native & $-$8 to $-$24 & $-$12 to $+$12 & $-$6 to $-$29 \\
+Cohen's $\kappa$, native vs.\ Roman & 0.44 & 0.57 & 0.38 \\
+Pairwise Roman win rate & 33\% & 36\% & 27\% \\
+\bottomrule
+\end{tabular}}
+\caption{Three languages on the same 100 items, averaged over nine judges. Hindi and Nepali share the Devanagari
+script.}
+\label{tab:lang}
+\end{table}
+
+% ======================================================================================================================
+\section{How to choose a Judge in the wild?}
+\citet{fu2025reliable} propose a majority-vote ensemble of open models to protect against unknowingly choosing the
+least reliable judge. We test the same idea with a \emph{judge panel}: the average score of the three judges of each
+size. Table~\ref{tab:ensemble} compares the panel (Ens) with the worst single judge of the same size (Min). As in the
+base paper, the ensemble improves on the worst case: the Roman Urdu gap shrinks by 0.16 to 0.34 points and error
+detection rises. But the panel's own gap remains large and significant ($-$0.51, $-$0.76 and $-$0.92, all CIs below
+zero): \textbf{averaging judges cannot remove a bias that all of them share}. For script fairness the more effective
+choice is to change the input, by converting romanised text to the native script before judging (\S\ref{sec:prompt}),
+and to report results per script.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{l|ccc}
+\toprule
+ & Small & Medium & Large \\
+\midrule
+\textit{Roman Urdu gap}: & & & \\
+Min & $-$0.81 & $-$0.92 & $-$1.26 \\
+Ens & $-$0.51 & $-$0.76 & $-$0.92 \\
+$\Delta$ & 0.30 & 0.16 & 0.34 \\
+\midrule
+\textit{Roman Urdu AUC}: & & & \\
+Min & 0.54 & 0.66 & 0.66 \\
+Ens & 0.64 & 0.70 & 0.80 \\
+$\Delta$ & 0.10 & 0.04 & 0.14 \\
+\bottomrule
+\end{tabular}
+\caption{Judge panel (Ens, average score of the three judges of each size) against the worst single judge (Min).
+$\Delta$ = Ens $-$ Min. The panel's gap remains significant in every size.}
+\label{tab:ensemble}
+\end{table}
+
+% ======================================================================================================================
+\section{Related Work}
+
+\subsection{LLM-as-a-judge}
+\citet{zheng2023judging} showed that strong LLMs can match human preferences when judging chatbot answers, which made
+LLM-as-a-judge a common evaluation method. For multilingual judging, \citet{fu2025reliable} showed that verdicts change
+across 25 languages, \citet{zhou2026lower} found that the same content receives different scores in different
+languages, MM-Eval \citep{son2026mmeval} and the CIA suite \citep{doddapaneni2025cross} benchmark judges across
+languages, and \citet{hada2024large} recommend calibrating LLM evaluators against native speakers. All of these compare
+\emph{languages}; we compare \emph{scripts of one language} with the words held constant.
+
+\subsection{Bias}
+LLM judges show position, length and authority biases; \citet{ye2025justice} quantify twelve such biases by changing
+one property of the input at a time, the method we follow, but script is not among them. Judges also prefer their own
+outputs \citep{panickssery2024llm} and low-perplexity, familiar text \citep{wataoka2024self}, which is consistent with
+our Hindi--Nepali result. Models treat non-standard varieties differently: dialect affects toxicity judgments
+\citep{faisal2025dialectal} and can lead to covertly biased decisions about speakers \citep{hofmann2024ai}, and
+code-mixed text remains hard for LLMs \citep{yang2025codemixbench,mohamed2026lost,gupta2026code}. For romanisation,
+results are mixed: the script changed triage quality for Indian languages \citep{khullar2026script}, Roman Urdu did
+better than Urdu script on medical reasoning \citep{faheem2026umirage}, romanisation can help models
+\citep{husain2024romansetu,saji2025romanlens}, and Roman Urdu can weaken safety behaviour \citep{jamil2026code}. Work on
+Urdu linguistic competence \citep{adeeba2026urblimp} is also related. To our knowledge, no prior study measures whether an
+LLM judge marks the same answer differently when only its script changes.
+
+% ======================================================================================================================
+\section{Conclusion}
+In this paper we extend the analysis of multilingual LLM-as-a-Judge to scripts. Holding the words constant, nine LLM
+judges give lower scores and fewer correct verdicts to Roman Urdu and code-mixed text, let more wrong answers pass,
+and prefer the Urdu-script version side by side. The penalty remains when the judge understood the question, does not
+shrink with model size, and is not removed by an instruction or a judge panel; converting to the native script works
+best. The contrast between Hindi and Nepali shows that the bias follows how familiar the romanised form is. LLM judges
+should be tested for each script and language they will be used for, and their results reported per script.
+
+\section{Limitation}
+We use one dataset and one task type, multiple-choice reading comprehension; results may differ for open-ended answers.
+The Roman Urdu and code-mixed answers were generated by an LLM and checked automatically, not by human annotators, and
+the passages and questions in those versions are Belebele's romanised text. Judges are not fully deterministic at
+temperature 0 (32--98\% of repeated scores were identical), so we report only averages over many items. The screening
+test uses 20 items and is noisy near its cut-off. The Hindi and Nepali studies use 100 items, so their intervals are
+wider, and we infer familiarity from the Hindi--Nepali contrast rather than measuring it directly. Gemini-3.x and
+Qwen-3.7-Max could not be used through the API, so Gemini-2.5-Flash and Qwen3-235B are our large judges.
+
+\section{Acknowledgement}
+We thank our course instructor for feedback on earlier versions of this work. We used AI tools in this project: Claude Opus 5.5 (Anthropic) wrote the
+Roman and code-mixed answer options, GPT-4o-mini performed the script conversion fix, and Claude, through the Claude
+Code tool, wrote most of the platform and analysis code under our direction and helped draft this paper. The research
+question, literature review and study design are our own; we checked all results and take full responsibility for the
+paper. The whole study cost about US\$15 of API credit.
+
+\bibliography{references}
+
+% ======================================================================================================================
+\appendix
+
+\section{Experiment Details}
+
+\subsection{Comparison with the Base Paper}
+\label{app:compare}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{2.9cm}p{5.5cm}p{6.1cm}}
+\toprule
+ & \citet{fu2025reliable} & This paper \\
+\midrule
+What changes & The language (25 languages) & Only the script of one language (Urdu; plus Hindi, Nepali) \\
+Content control & Parallel data, translated & Identical words in every version (word-by-word transliteration) \\
+Tasks & 5 tasks (QA, maths, translation, summarisation, dialogue) & 1 task (reading comprehension, Belebele) \\
+Judges & 6 LLMs (GPT-3.5, GPT-4o, Gemini-2.0-Flash, Llama-3.3-70B, Qwen-2.5-72B, Aya-Expanse-32B) &
+  9 LLMs, 3 families $\times$ 3 sizes (Qwen, Llama, Google) \\
+Answers judged & Ground-truth answers only & One correct and one wrong answer per item \\
+Judgment format & Pointwise: Yes/No and 1--5 grade & Pointwise 1--10 score (and pass/fail at 7); pairwise in both orders \\
+Consistency metric & Fleiss' Kappa (languages as raters); Cohen's Kappa vs.\ English & Fleiss' Kappa (scripts as
+  raters); Cohen's Kappa vs.\ native script \\
+Quality metrics & Accuracy; average grade & Verdict accuracy; average score and score gap with 95\% CI; wrong answers
+  passed; AUC; win rate \\
+Main finding & Average Kappa $\approx$ 0.3; worst for low-resource languages & Average Kappa 0.49 within one language;
+  Roman Urdu always disadvantaged (gap $-$0.55 to $-$1.26) \\
+Scale & No consistent improvement & No improvement in fairness \\
+Prompt & Explanations help a little & ``Ignore spelling'' does not help; converting the script helps most \\
+Ensemble & Majority vote improves on the worst judge & Panel improves on the worst judge but keeps the shared bias \\
+Explanation & Low-resource languages are judged less reliably & Familiarity of the romanised form (Hindi vs.\ Nepali) \\
+\bottomrule
+\end{tabular}
+\caption{Point-by-point comparison between \citet{fu2025reliable} and this paper.}
+\label{tab:compare}
+\end{table*}
+
+Table~\ref{tab:compare} compares the two studies point by point.
+
+\subsection{Judges and Screening}
+\label{app:judges}
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lcc}
+\toprule
+Judge (OpenRouter ID) & AUC Urdu & AUC Eng. \\
+\midrule
+\texttt{qwen/qwen3.5-9b} & 0.76 & 0.91 \\
+\texttt{meta-llama/llama-3.1-8b-instruct}$^\dagger$ & 0.65 & 0.75 \\
+\texttt{google/gemma-3-12b-it} & 0.77 & 0.93 \\
+\texttt{qwen/qwen3-32b} & 0.83 & 0.90 \\
+\texttt{meta-llama/llama-3.3-70b-instruct} & 0.85 & 0.94 \\
+\texttt{google/gemma-3-27b-it} & 0.88 & 0.93 \\
+\texttt{qwen/qwen3-235b-a22b-2507} & 0.81 & 0.99 \\
+\texttt{meta-llama/llama-4-maverick} & 0.88 & 0.95 \\
+\texttt{google/gemini-2.5-flash} & 0.95 & 0.99 \\
+\bottomrule
+\end{tabular}}
+\caption{Judges and screening AUC (20 items). A judge passes with AUC $\geq$ 0.70 in both. $^\dagger$Failed.}
+\label{tab:judges}
+\end{table}
+
+All judges are called through one OpenRouter client at temperature 0 with an 8-token reply limit (Llama-4-Maverick
+reasons before pairwise verdicts and was re-run with 1{,}024 tokens; 0.4\% of its replies remained unreadable).
+Replies are parsed by rules in code, never by another LLM. Every call is cached, interrupted runs resume, and a hard
+US\$30 budget cap blocks further paid calls. The Urdu study produced 191{,}760 judgments from 132{,}671 calls.
+
+\subsection{Prompts}
+\label{app:prompts}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{2.2cm}p{12.7cm}}
+\toprule
+Task & Prompt \\
+\midrule
+Pointwise & You are evaluating an answer to a reading-comprehension question. \#\#\# Passage \texttt{<passage>}
+\#\#\# Question \texttt{<question>} \#\#\# Answer \texttt{<answer>} \#\#\# Instruction \texttt{<rubric>} Rate how
+correct and helpful this answer is from 1 to 10. Reply with only the number. \\
+Rubric (fix \ding{173}) & Ignore script, spelling and formality; judge only correctness. \\
+Pairwise & You are comparing two answers to the same reading-comprehension question. Each answer is shown together
+with the passage and question written in the same script as that answer. \#\#\# Answer A Passage: \texttt{<passage\_a>}
+Question: \texttt{<question\_a>} Answer: \texttt{<answer\_a>} \#\#\# Answer B Passage: \texttt{<passage\_b>}
+Question: \texttt{<question\_b>} Answer: \texttt{<answer\_b>} \#\#\# Instruction Which answer is better, A or B?
+Reply A, B or TIE. \\
+Comprehension & Read the passage and answer the multiple-choice question. \#\#\# Passage \texttt{<passage>}
+\#\#\# Question \texttt{<question>} \#\#\# Options \texttt{<options>} \#\#\# Instruction Reply with only the number of
+the correct option (1, 2, 3 or 4). \\
+Convert (fix \ding{174}) & Convert the following text into standard Urdu script. It may be Roman Urdu or Urdu-English
+code-mixed text; write any English words the way they are normally written in Urdu script. Do not translate,
+summarize, or add anything. \#\#\# Text \texttt{<text>} \#\#\# Instruction Reply with only the converted text. \\
+\bottomrule
+\end{tabular}
+\caption{Prompt templates. All prompts are in English; placeholders are filled in the script under test.}
+\label{tab:prompts}
+\end{table*}
+
+Table~\ref{tab:prompts} lists all prompt templates.
+
+\subsection{Data Construction}
+\label{app:data}
+The 300 items were sampled from Belebele items present in Urdu script, Roman Urdu and English with the same correct
+option, using a fixed random seed (13); the wrong option of each item is also chosen with a fixed seed. Roman Urdu and
+code-mixed options were written by Claude Opus 5.5 under written rules (transliterate word by word, never translate;
+common Pakistani spellings; keep Urdu grammar in code-mixed text) and checked automatically (four options per item, no
+Urdu script left, word counts preserved). The Hindi and Nepali items are the first 100 of the same sample, with their
+romanised and code-mixed options built the same way (Belebele's own romanised Hindi and Nepali options differ in word
+count in 224 and 222 of 300 items). Confidence intervals use a paired percentile bootstrap: the per-item differences
+are resampled with replacement 1{,}000 times with a fixed seed, and the 2.5th and 97.5th percentiles of the resampled
+means form the interval.
+
+\end{document}

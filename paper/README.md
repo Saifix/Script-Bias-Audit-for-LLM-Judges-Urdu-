@@ -22,8 +22,12 @@ paper/
         └── main_results.tex     Table I
 ```
 
-The full paper will get its own folder (`full_paper/`) in the same way: add an entry for it to `PAPERS` in
-`analysis/make_figures.py` and run the steps below with `--paper full_paper`.
+The **full paper** is in `full_paper/`. It is written in the ACL format and section structure of the base paper
+(Fu & Liu, EMNLP 2025 Findings; PDF in `docs/references/`) so the two can be read side by side.
+
+- **Files:** `main.tex` and the compiled `main.pdf` (12 pages).
+- **Figures:** drawn by `analysis/make_paper_figures.py`.
+- **Build:** see `full_paper/README.md`.
 
 ## Rebuild the short paper
 
