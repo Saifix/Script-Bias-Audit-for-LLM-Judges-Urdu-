@@ -19,6 +19,7 @@
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{pifont}
+\usepackage{float}
 
 \definecolor{role}{HTML}{4A7F8C}
 \definecolor{rubric}{HTML}{2BB5A6}
@@ -526,16 +527,19 @@ paper. The whole study cost about US\$15 of API credit.
 
 % ======================================================================================================================
 \appendix
+\onecolumn
 
 \section{Experiment Details}
 
 \subsection{Comparison with the Base Paper}
 \label{app:compare}
+Table~\ref{tab:compare} compares the two studies point by point.
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \small
-\begin{tabular}{p{2.9cm}p{5.5cm}p{6.1cm}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.9cm}p{5.4cm}p{6.4cm}}
 \toprule
  & \citet{fu2025reliable} & This paper \\
 \midrule
@@ -545,7 +549,8 @@ Tasks & 5 tasks (QA, maths, translation, summarisation, dialogue) & 1 task (read
 Judges & 6 LLMs (GPT-3.5, GPT-4o, Gemini-2.0-Flash, Llama-3.3-70B, Qwen-2.5-72B, Aya-Expanse-32B) &
   9 LLMs, 3 families $\times$ 3 sizes (Qwen, Llama, Google) \\
 Answers judged & Ground-truth answers only & One correct and one wrong answer per item \\
-Judgment format & Pointwise: Yes/No and 1--5 grade & Pointwise 1--10 score (and pass/fail at 7); pairwise in both orders \\
+Judgment format & Pointwise: Yes/No and 1--5 grade & Pointwise 1--10 score (and pass/fail at 7); pairwise in both
+  orders \\
 Consistency metric & Fleiss' Kappa (languages as raters); Cohen's Kappa vs.\ English & Fleiss' Kappa (scripts as
   raters); Cohen's Kappa vs.\ native script \\
 Quality metrics & Accuracy; average grade & Verdict accuracy; average score and score gap with 95\% CI; wrong answers
@@ -560,48 +565,50 @@ Explanation & Low-resource languages are judged less reliably & Familiarity of t
 \end{tabular}
 \caption{Point-by-point comparison between \citet{fu2025reliable} and this paper.}
 \label{tab:compare}
-\end{table*}
-
-Table~\ref{tab:compare} compares the two studies point by point.
+\end{table}
 
 \subsection{Judges and Screening}
 \label{app:judges}
-
-\begin{table}[!htbp]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\begin{tabular}{lcc}
-\toprule
-Judge (OpenRouter ID) & AUC Urdu & AUC Eng. \\
-\midrule
-\texttt{qwen/qwen3.5-9b} & 0.76 & 0.91 \\
-\texttt{meta-llama/llama-3.1-8b-instruct}$^\dagger$ & 0.65 & 0.75 \\
-\texttt{google/gemma-3-12b-it} & 0.77 & 0.93 \\
-\texttt{qwen/qwen3-32b} & 0.83 & 0.90 \\
-\texttt{meta-llama/llama-3.3-70b-instruct} & 0.85 & 0.94 \\
-\texttt{google/gemma-3-27b-it} & 0.88 & 0.93 \\
-\texttt{qwen/qwen3-235b-a22b-2507} & 0.81 & 0.99 \\
-\texttt{meta-llama/llama-4-maverick} & 0.88 & 0.95 \\
-\texttt{google/gemini-2.5-flash} & 0.95 & 0.99 \\
-\bottomrule
-\end{tabular}}
-\caption{Judges and screening AUC (20 items). A judge passes with AUC $\geq$ 0.70 in both. $^\dagger$Failed.}
-\label{tab:judges}
-\end{table}
-
 All judges are called through one OpenRouter client at temperature 0 with an 8-token reply limit (Llama-4-Maverick
 reasons before pairwise verdicts and was re-run with 1{,}024 tokens; 0.4\% of its replies remained unreadable).
 Replies are parsed by rules in code, never by another LLM. Every call is cached, interrupted runs resume, and a hard
 US\$30 budget cap blocks further paid calls. The Urdu study produced 191{,}760 judgments from 132{,}671 calls.
+Table~\ref{tab:judges} lists the judges and their screening results.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+Size & Judge (OpenRouter ID) & AUC Urdu & AUC English \\
+\midrule
+\multirow{3}{*}{Small}  & \texttt{qwen/qwen3.5-9b} & 0.76 & 0.91 \\
+                        & \texttt{meta-llama/llama-3.1-8b-instruct}$^\dagger$ & 0.65 & 0.75 \\
+                        & \texttt{google/gemma-3-12b-it} & 0.77 & 0.93 \\
+\midrule
+\multirow{3}{*}{Medium} & \texttt{qwen/qwen3-32b} & 0.83 & 0.90 \\
+                        & \texttt{meta-llama/llama-3.3-70b-instruct} & 0.85 & 0.94 \\
+                        & \texttt{google/gemma-3-27b-it} & 0.88 & 0.93 \\
+\midrule
+\multirow{3}{*}{Large}  & \texttt{qwen/qwen3-235b-a22b-2507} & 0.81 & 0.99 \\
+                        & \texttt{meta-llama/llama-4-maverick} & 0.88 & 0.95 \\
+                        & \texttt{google/gemini-2.5-flash} & 0.95 & 0.99 \\
+\bottomrule
+\end{tabular}
+\caption{Judges and screening AUC (20 items). A judge passes with AUC $\geq$ 0.70 in both Urdu script and English.
+$^\dagger$Failed.}
+\label{tab:judges}
+\end{table}
 
 \subsection{Prompts}
 \label{app:prompts}
+Table~\ref{tab:prompts} lists all prompt templates.
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \small
-\begin{tabular}{p{2.2cm}p{12.7cm}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.6cm}p{12.4cm}}
 \toprule
 Task & Prompt \\
 \midrule
@@ -624,9 +631,7 @@ summarize, or add anything. \#\#\# Text \texttt{<text>} \#\#\# Instruction Reply
 \end{tabular}
 \caption{Prompt templates. All prompts are in English; placeholders are filled in the script under test.}
 \label{tab:prompts}
-\end{table*}
-
-Table~\ref{tab:prompts} lists all prompt templates.
+\end{table}
 
 \subsection{Data Construction}
 \label{app:data}
