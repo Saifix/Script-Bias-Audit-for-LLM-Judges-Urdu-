@@ -37,6 +37,9 @@ The table and figure numbers differ slightly between the two papers because ours
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
+The compiler writes `main.pdf`. The repo keeps it as
+`Group10_How_Reliable_is_LLM-as-a-Judge_Across_Scripts.pdf`, so rename it after building.
+
 ## Regenerate the figures
 
 The figures are drawn from the saved result files:
